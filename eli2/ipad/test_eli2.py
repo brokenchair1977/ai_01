@@ -147,3 +147,18 @@ def test_neuron_variants_off_is_e0():
     G, TH, PH, LUT = REF.load(GENOME)
     r, y, _, _, w = NR.world_life(1, 1, G, TH, PH, LUT, 25, Q32(.3), Q32(.02), 0, 0, 0, 10, 0, 1, NR.X_OFF)
     assert hashlib.sha256(r.tobytes() + y.tobytes() + w.tobytes()).hexdigest() == E0_HASH
+
+
+# ---------- v0.4 candidate RG (N5 winner) + TH[7]=0: frozen hash ----------
+RG_HASH = 'bd0c1b2611ee1b25dc51b36d29dc25a68b5e5d20e989f57486c40e19c356f783'
+
+
+def test_rg_candidate_hash():
+    sys.path.insert(0, os.path.join(HERE, 'neuron'))
+    import eli2_neuron as NR, eli2_body as REF
+    G, TH, PH, LUT = REF.load(GENOME)
+    G = G.copy(); G[18], G[19], G[20] = 98304, 65208, 49152
+    TH = TH.copy(); TH[7] = 0
+    X = np.array([32768, 0, 0, 65536, 0], np.int64)
+    r, y, _, _, w = NR.world_life(1, 1, G, TH, PH, LUT, 25, Q32(.3), Q32(.02), 0, 0, 0, 10, 0, 1, X)
+    assert hashlib.sha256(r.tobytes() + y.tobytes() + w.tobytes()).hexdigest() == RG_HASH

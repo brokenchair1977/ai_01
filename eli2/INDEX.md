@@ -25,6 +25,15 @@
 | `E2_RESULT_ASTER.md` | E2: kill -9 test, lifelong relearning over 100 reshuffles, first continuous life. |
 | Mac E0 (in chat, not in repo) | x86 = ARM bit-exact; independent Mac port same hash; M5 speeds. |
 
+## iPad neuron benches
+| File | What |
+|---|---|
+| `ipad/neuron/NEURON_DERIVATION.md` | What each part of the neuron does, with predictions P1-P3 |
+| `ipad/neuron/N1_PLATEAU_RESULT.md` | Plateau strength grid (B) and past the edge (N1b) |
+| `ipad/neuron/N4_FORM_RESULT.md` | Input-reset (R), gate-as-gain fails, shift decay free |
+| `ipad/neuron/N5_GATE_RESULT.md` | Learning gate RG: clean win, v0.4 candidate |
+| `ipad/neuron/eli2_neuron.py` | Integer neuron with X genes [rst, gg, shift, gl, go]; X=0 is E0 |
+
 ## Old evolution (CELL_EVO), stopped 12-09
 | File | What |
 |---|---|
@@ -36,6 +45,7 @@
 |---|---|---|---|---|
 | E0 body, world 1, 10 trials | 2f40f71c…c6bb5 | ✓ | ✓ (2 ports) | ✓ numba + ✓ numpy |
 | E2 life, 2000 blocks | 223ea472…0bb2a | ✓ | – | ✓ |
+| v0.4 candidate RG + TH7_0, world 1, 10 trials | bd0c1b26…56f783 | ✓ (bench kernel) | – | ✓ |
 
 ## Running the harness
 ```
