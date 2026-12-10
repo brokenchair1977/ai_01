@@ -29,6 +29,16 @@ def mtz(a, b):
     # E1: decay rounded toward zero, so quiet traces reach exactly 0 (no +-0.5/(1-a) dead band)
     return (np.int64(a) * b) >> 16 if b >= 0 else -((np.int64(a) * (-b)) >> 16)
 
+@njit(cache=True, inline='always')
+def floor_(x, mode, F):
+    # TRACE FLOOR (iPad 12-10): mode 1 subtractive (x -> sign(x) max(|x|-F, 0)), mode 2 hard cut (|x| < F -> 0), 0 = off
+    if mode == 1:
+        if x > F: return x - F
+        if x < -F: return x + F
+        return np.int64(0)
+    if mode == 2 and -F < x < F: return np.int64(0)
+    return x
+
 @njit(cache=True)
 def birth(s, seed, G, N, epoch):
     """line order (re-drawn per epoch = the world's meaning reshuffles), claws, weights. epoch 0 = E0 birth."""
@@ -62,7 +72,9 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
     gpl, ap, kih, gti, eta = G[18], G[19], G[20], G[21], G[22]
     KMAX = 600; NT = KMAX // 10
     rst, gg, shf, gl, go, tz, det = X[0], X[1], X[2], X[3], X[4], X[5], X[6]
-    thP, thS, thA = X[7], X[8], X[9]                                       # THRUM: period (0=off), rate scale flag, as-needed mode (1: spike|food, 2: food only)
+    thP, thS, thA = X[7], X[8], X[9]
+    flm = X[10] if X.shape[0] > 10 else 0; flF = X[11] if X.shape[0] > 11 else 0     # TRACE FLOOR mode, F (LSB) on xbar and e
+    awk = X[12] if X.shape[0] > 12 else 0                                  # diagnostic: touched counts AWAKE contacts (xbar|e != 0)                                       # THRUM: period (0=off), rate scale flag, as-needed mode (1: spike|food, 2: food only)
     rem = np.zeros(KMAX, np.int64)                                         # E2: per-contact carry (low 32 bits of a Q48 weight)
     neg = (s % 2) == 0
     v, dth, h, sp, spl, xbar, e = U[0], U[1], U[2], U[3], U[4], U[5], U[6]
@@ -97,7 +109,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
                 for n in range(N):
                     if x[n]: acc += Wc[k, n]
                 u[k] = acc
-            touched += KMAX * N
+            if not awk: touched += KMAX * N
             # 3-4. pools from last tick
             nsl = np.int64(0)
             for k in range(KMAX): nsl += spl[k]
@@ -143,10 +155,14 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
             if thA == 2 and food == 0: learn_now = False                            # as-needed: food only
             for k in range(KMAX):
                 xk = 65536 * sp[k]
-                xb = (mtz(ax, xbar[k]) if tz else m16(ax, xbar[k])) + xk; xbar[k] = xb
+                xd = mtz(ax, xbar[k]) if tz else m16(ax, xbar[k])
+                if flm != 0: xd = floor_(xd, flm, flF)
+                xb = xd + xk; xbar[k] = xb
                 if gl != 0: xb = xb + m16(gl, h[k])                               # N5a: a held unit stays ELIGIBLE (learning only, not drive)
                 so = 65536 * spo
-                ek = (mtz(ae, e[k]) if tz else m16(ae, e[k])) + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, ybar)) + m16(PH[2], m16(xb, ybar)) + m16(PH[3], xk)
+                ed = mtz(ae, e[k]) if tz else m16(ae, e[k])
+                if flm != 0: ed = floor_(ed, flm, flF)
+                ek = ed + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, ybar)) + m16(PH[2], m16(xb, ybar)) + m16(PH[3], xk)
                 ek = clamp(ek, -655360, 655360); e[k] = ek
                 if plast and learn_now:
                     wk = w[k]
@@ -164,6 +180,10 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
                         if (prod & 0xFFFFFFFF) > rng32(seed, s, tick, 1_000_000 + k): dlt += 1
                         w[k] = clamp(wk + dlt, 0, 65536)
             touched += KMAX
+            if awk:
+                touched -= KMAX
+                for k in range(KMAX):
+                    if xbar[k] != 0 or e[k] != 0: touched += 1
             for k in range(KMAX): spl[k] = sp[k]
         resp[tr] = r; types[tr] = ty
     sc[0], sc[1], sc[2], sc[3], sc[4], sc[5], sc[6], sc[7] = vo, ao, ybar, c, apl, tick, events, touched
