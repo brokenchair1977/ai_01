@@ -1,0 +1,44 @@
+{
+ "holdout": {
+  "gap45": [
+   0.133,
+   0.539,
+   0.0
+  ],
+  "cue10": [
+   0.156,
+   0.758,
+   0.0
+  ],
+  "decoy": [
+   0.656,
+   0.875,
+   0.0
+  ],
+  "burst": [
+   1.0,
+   0.953,
+   0.0
+  ],
+  "cue10_dec": [
+   0.195,
+   0.688,
+   0.0
+  ]
+ },
+ "battery": {
+  "pass_base_neg": 1.0,
+  "pass_base_pos": 0.977,
+  "pass_wk_jit_neg": 0.992,
+  "pass_wk_jit_pos": 0.719,
+  "pass_wk_dis_neg": 0.594,
+  "pass_wk_dis_pos": 0.891,
+  "pass_jit_swp_neg": 0.992,
+  "pass_jit_swp_pos": 0.922,
+  "pass_dis_swp_neg": 0.992,
+  "pass_dis_swp_pos": 1.0,
+  "pass_combo_neg": 0.578,
+  "pass_combo_pos": 0.922,
+  "pass_assoc": 1.0
+ }
+}

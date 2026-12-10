@@ -1,0 +1,14 @@
+# ELI2 E2 forever runtime, Aster (12-09/10)
+- **eli2_live.py:** one organism lives continuously; blocks of 30 trials, never reset. Its world's meaning reshuffles every 20 blocks (600 trials). Atomic saves every 60 s (tmp, fsync, rename, dir fsync). Heartbeat file; a KILL file means clean save then exit. The OS CPU seconds granted are logged next to in-program events and bytes.
+- **The body code was refactored** into birth() + trials(). The E0 hash is unchanged: 2f40f71c…c6bb5.
+- **KILL -9 TEST: PASS.**
+  - The life was killed with -9 at block 1233; its last save was block 1230, so it lost 3 blocks (partial death).
+  - It resumed, and its state at block 2000 is IDENTICAL to an uninterrupted life (sha256 223ea472…0bb2a).
+- **Lifelong relearning over 100 world reshuffles (2.1 M ticks):**
+  - P(pass) by block after a reshuffle: .22, .68, .93, .97, .98, 1.0… so it relearns in 60-90 trials.
+  - Epochs 0-10, 10-50 and 50-100 all show ok .94 and d ~4.4-4.5. There is no aging or lock-in.
+  - Mean weight drifts .009 → .014 (to watch).
+- **Speed:** ~250k ticks/s on one core (dense E0 form).
+- **FIRST CONTINUOUS LIFE RUNNING:** lives/life_001, systemd user service eli2-life (enabled, linger on, survives reboot). One log line per 1000 blocks.
+  - Stop cleanly: `touch lives/life_001/KILL`.
+- **Not yet:** alive tests (a) bounded activity with no input, (b) scarcity / real budget, (d) tile loss. Also the event-driven form.
