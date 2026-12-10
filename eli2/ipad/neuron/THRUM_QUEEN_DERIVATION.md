@@ -25,3 +25,11 @@ with s ∈ {1, P} (s = P preserves the mean rate).
 
 ## Rule (pre-registered in `n6_thrum.py`)
 A thrum PAYS if: score within .01 of RG, every NEG discrimination row (cue10, decoy, cue10_dec) within .03 of RG, learning cost down ≥ 20% (ns/tick).
+
+## Addendum (written after commit b77c385, BEFORE any N6 result was read): the cost prediction is wrong
+Measured on the same job (gap45, S=64, 90 trials, cloud x86 shared with M2): learning fully OFF vs ON differs by only ~0-10% wall
+(4.65/5.18 and 4.93/4.50 s, noise from 3 jobs on 4 cores). So the dw + weight write is NOT the dominant cost. The earlier "~10 of 12 µs is
+learning" lumped in the input sum (600 × 25 every tick) and the per-tick trace updates (xbar, e). Consequence: a thrum that only gates the
+dw step can save at most ~10%, so N6's ≥20% cost clause will likely FAIL for every row. The rule stays as registered.
+What WOULD pay on cost: the Queen also owning the traces' timing (E3-style closed form between thrum ticks) or a sparse input sum (M1: sparse
+is ~25% faster below 40% activity). Those go in a later grid. N6 still answers the learning question: does an as-needed thrum keep RG's learning?
