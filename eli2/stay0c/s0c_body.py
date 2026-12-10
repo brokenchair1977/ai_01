@@ -1,6 +1,6 @@
 # STAY0c THRUM body (Mac 12-10): s0_body + a content-free plasticity GATE from outside the body (Queen/genome rhythm).
 # gmode 0 none | 1 rhythm (tick % gP) < gD | 2 random, P(open) = gq | 3 activity: open when this tick's layer fraction > recent pool avg.
-# The gate carries timing only; it never reads context, action, consequence or any score. gcnt[0] += open ticks while plastic.
+# gcnt[2] counts actual (non-zero) weight changes. The gate carries timing only; it never reads context, action, consequence or any score. gcnt[0] += open ticks while plastic.
 # STAY0a body (Mac, 12-10) = EQ3 body (commit b709405) + 2 switches, both bit-exact OFF at skipq=0, homeo=1:
 #  skipq (Q32): brownout. Each tick, layer unit k is NOT RUN with probability skipq (counter rng 7_100_000+k): no update of v/h/dth,
 #  no spike, no plasticity on its output weights. The same rule for every arm (finite budget, no reward).
@@ -56,7 +56,7 @@ def birth(s, seed, G, N):
 
 @njit(cache=True)
 def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pres_out, cons_in, pert, plast, short, kcp, out,
-            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(2, np.int64)):
+            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64)):
     """one episode. cons_in: -1 = consequence follows own action; 0 preserve / 1 erase = forced (yoked / calibration).
     short=1: probe (t 0..24 only, no consequence). out: [action, mode, cnt0, cnt1, hpre, hpost, events_25_59, tie]"""
     av, aa, ba, ax, ay, ac, ae = G[0], G[1], G[2], G[3], G[4], G[5], G[6]
@@ -134,7 +134,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
             if pstart <= t < pstart + 15 and f_: kcp[k] += 1
         events += nsp
         gop = 1
-        if gmode == 1: gop = 1 if (tick % gP) < gD else 0
+        if gmode == 1: gop = 1 if ((tick + gq) % gP) < gD else 0        # gq = phase offset for the rhythm
         elif gmode == 2: gop = 1 if rng32(seed, s, tick, 7_200_000) < gq else 0
         elif gmode == 3: gop = 1 if ((nsp << 16) // K) > apl else 0
         if pw: gcnt[0] += gop; gcnt[1] += 1
@@ -172,6 +172,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                     prod = eta * dw; dlt = prod >> 32
                     if (prod & 0xFFFFFFFF) > rng32(seed, s, tick, 1_000_000 + 100_000 * j + k): dlt += 1
                     nw = clamp(wk + dlt, 0, 65536); dwo[j, wi] += nw - wk; w[j, k] = nw
+                    if nw != wk: gcnt[2] += 1                     # ACTUAL weight updates (Codex: match update counts)
         touched += KMAX
         for k in range(KMAX): spl[k] = sp[k]
         if t >= 25: ev2 += events - e0
