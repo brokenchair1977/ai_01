@@ -7,11 +7,12 @@
 # - The real budget it was granted (CPU seconds per block, from the OS) is logged next to its in-program energy (events, bytes).
 #   Nothing in the body reads either yet.
 # Usage: python eli2_live.py RUN_DIR [blocks] [s]     (blocks 0 = forever)
-import os, sys, json, time, hashlib, numpy as np
+import os, sys, json, time, hashlib, fcntl, numpy as np
 import eli2_body as B
 
 TR, EPOCH = 30, 20                                   # trials per block, blocks per world-meaning epoch
-SAVE_S = float(os.environ.get('SAVE_S', 60)); LOGN = int(os.environ.get('LOGN', 1))   # save every SAVE_S wall seconds; log one line per LOGN blocks
+SAVE_S = float(os.environ.get('SAVE_S', 60)); SAVE_B = int(os.environ.get('SAVE_B', 2000));   # save on whichever comes first: SAVE_S seconds or SAVE_B blocks
+LOGN = int(os.environ.get('LOGN', 1))                # log one line per LOGN blocks
 SEED = 77_000_001
 run = sys.argv[1]; nblk = int(sys.argv[2]) if len(sys.argv) > 2 else 0; s = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 os.makedirs(run, exist_ok=True)
@@ -23,6 +24,7 @@ def save(st, blk, epoch):
     tmp = os.path.join(run, 'state.tmp.npz')
     with open(tmp, 'wb') as fh:
         np.savez(fh, blk=blk, epoch=epoch, **st); fh.flush(); os.fsync(fh.fileno())
+        if hasattr(fcntl, 'F_FULLFSYNC'): fcntl.fcntl(fh.fileno(), fcntl.F_FULLFSYNC)   # macOS: fsync alone doesn't reach the disk
     os.replace(tmp, sf)
     d = os.open(run, os.O_RDONLY); os.fsync(d); os.close(d)
 
@@ -59,5 +61,5 @@ while nblk == 0 or blk < nblk:
                                        cpu_s=round(sum(r['cpu_s'] for r in agg), 3), wall_s=round(sum(r['wall_s'] for r in agg), 3))
         log.write(json.dumps(out) + '\n'); log.flush(); agg = []
         with open(os.path.join(run, 'heartbeat'), 'w') as fh: fh.write(f'{time.time():.0f} {blk} {rec["tick"]}\n')
-    if time.time() - last_save >= SAVE_S: save(st, blk, epoch); last_save = time.time()
+    if time.time() - last_save >= SAVE_S or blk % SAVE_B == 0: save(st, blk, epoch); last_save = time.time()
 save(st, blk, epoch); print('stopped at block', blk, 'state', state_hash(st), flush=True)
