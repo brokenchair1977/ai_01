@@ -138,3 +138,12 @@ def test_cross_port_wide(g, name, plast):
 def test_e2_live_hash(tmp_path):
     out = subprocess.run([sys.executable, 'eli2_live.py', str(tmp_path / 'x'), '2000'], cwd=ELI2, capture_output=True, text=True, timeout=900)
     assert E2_STATE in out.stdout, out.stdout[-500:]
+
+
+# ---------- iPad neuron variants: genes off = E0 exactly ----------
+def test_neuron_variants_off_is_e0():
+    sys.path.insert(0, os.path.join(HERE, 'neuron'))
+    import eli2_neuron as NR, eli2_body as REF
+    G, TH, PH, LUT = REF.load(GENOME)
+    r, y, _, _, w = NR.world_life(1, 1, G, TH, PH, LUT, 25, Q32(.3), Q32(.02), 0, 0, 0, 10, 0, 1, NR.X_OFF)
+    assert hashlib.sha256(r.tobytes() + y.tobytes() + w.tobytes()).hexdigest() == E0_HASH
