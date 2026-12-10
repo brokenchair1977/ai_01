@@ -1,0 +1,46 @@
+{
+"host": {
+"label": "cloud x86 container (iPad session)",
+"node": "vm",
+"os": "Linux",
+"arch": "x86_64",
+"cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+"cores": 4,
+"loadavg_at_start": [
+0.56,
+0.8,
+1.56
+],
+"python": "3.13.18",
+"numpy": "2.5.3"
+},
+"E": {
+"gap45": [
+0.453,
+0.875
+],
+"cue10": [
+0.195,
+0.742
+],
+"decoy": [
+0.633,
+0.875
+],
+"burst": [
+0.984,
+0.953
+],
+"cue10_dec": [
+0.164,
+0.648
+],
+"base": [
+1.0,
+0.984
+],
+"score": 0.7088,
+"awake": 0.5605,
+"sec64": 2.352
+}
+}
