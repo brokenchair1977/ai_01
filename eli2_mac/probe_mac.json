@@ -1,0 +1,92 @@
+{
+ "machine": "arm64",
+ "os": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+ "cpu": "Apple M5 Pro",
+ "ncpu": 15,
+ "ram_bytes": 25769803776,
+ "page": 16384,
+ "cacheline": 128,
+ "l1d": 65536,
+ "clusters": [
+  {
+   "level": 0,
+   "name": "Super",
+   "cores": 5,
+   "l2": 16777216,
+   "cores_per_l2": 5
+  },
+  {
+   "level": 1,
+   "name": "Performance",
+   "cores": 10,
+   "l2": 8388608,
+   "cores_per_l2": 5
+  }
+ ],
+ "unified_memory": true,
+ "mem_pressure": "System-wide memory free percentage: 59%",
+ "bandwidth_GBps": 77.6,
+ "rand_read_ns": 11.29,
+ "events": {
+  "10000": {
+   "cpu": {
+    "units": 10000,
+    "events_per_s": 40504623,
+    "contacts_per_s": 445550848,
+    "bytes_per_event": 99,
+    "ns_per_byte": 0.249
+   },
+   "mps": {
+    "units": 10000,
+    "events_per_s": 58426145,
+    "contacts_per_s": 642687599,
+    "ns_per_byte": 0.173
+   }
+  },
+  "100000": {
+   "cpu": {
+    "units": 100000,
+    "events_per_s": 39095907,
+    "contacts_per_s": 430054975,
+    "bytes_per_event": 99,
+    "ns_per_byte": 0.258
+   },
+   "mps": {
+    "units": 100000,
+    "events_per_s": 125868649,
+    "contacts_per_s": 1384555140,
+    "ns_per_byte": 0.08
+   }
+  },
+  "1000000": {
+   "cpu": {
+    "units": 1000000,
+    "events_per_s": 15173548,
+    "contacts_per_s": 166909026,
+    "bytes_per_event": 99,
+    "ns_per_byte": 0.666
+   },
+   "mps": {
+    "units": 1000000,
+    "events_per_s": 101688436,
+    "contacts_per_s": 1118572791,
+    "ns_per_byte": 0.099
+   }
+  },
+  "10000000": {
+   "cpu": {
+    "units": 10000000,
+    "events_per_s": 7927254,
+    "contacts_per_s": 87199796,
+    "bytes_per_event": 99,
+    "ns_per_byte": 1.274
+   },
+   "mps": {
+    "units": 10000000,
+    "events_per_s": 100961200,
+    "contacts_per_s": 1110573195,
+    "ns_per_byte": 0.1
+   }
+  }
+ }
+}
