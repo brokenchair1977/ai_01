@@ -1,0 +1,127 @@
+{
+ "host": {
+  "host": "vm",
+  "kind": "cloud x86 container (NOT the iPad)",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cores": 4,
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "check": {
+  "dense": {
+   "hash": "bd0c1b2611ee1b25dc51b36d29dc25a68b5e5d20e989f57486c40e19c356f783",
+   "hash_ok": true,
+   "holdout_arrays_equal_dense": true
+  },
+  "sparse": {
+   "hash": "bd0c1b2611ee1b25dc51b36d29dc25a68b5e5d20e989f57486c40e19c356f783",
+   "hash_ok": true,
+   "holdout_arrays_equal_dense": true
+  },
+  "tile": {
+   "hash": "bd0c1b2611ee1b25dc51b36d29dc25a68b5e5d20e989f57486c40e19c356f783",
+   "hash_ok": true,
+   "holdout_arrays_equal_dense": true
+  }
+ },
+ "timing": {
+  "bg0.005": {
+   "dense": {
+    "ticks_per_s": 77653,
+    "ns_per_tick": 12878
+   },
+   "sparse": {
+    "ticks_per_s": 102915,
+    "ns_per_tick": 9717
+   },
+   "tile": {
+    "ticks_per_s": 42073,
+    "ns_per_tick": 23768
+   }
+  },
+  "bg0.02": {
+   "dense": {
+    "ticks_per_s": 75989,
+    "ns_per_tick": 13160
+   },
+   "sparse": {
+    "ticks_per_s": 94583,
+    "ns_per_tick": 10573
+   },
+   "tile": {
+    "ticks_per_s": 41430,
+    "ns_per_tick": 24137
+   }
+  },
+  "bg0.05": {
+   "dense": {
+    "ticks_per_s": 75630,
+    "ns_per_tick": 13222
+   },
+   "sparse": {
+    "ticks_per_s": 98898,
+    "ns_per_tick": 10111
+   },
+   "tile": {
+    "ticks_per_s": 42284,
+    "ns_per_tick": 23649
+   }
+  },
+  "bg0.1": {
+   "dense": {
+    "ticks_per_s": 77078,
+    "ns_per_tick": 12974
+   },
+   "sparse": {
+    "ticks_per_s": 97738,
+    "ns_per_tick": 10231
+   },
+   "tile": {
+    "ticks_per_s": 42314,
+    "ns_per_tick": 23633
+   }
+  },
+  "bg0.2": {
+   "dense": {
+    "ticks_per_s": 79112,
+    "ns_per_tick": 12640
+   },
+   "sparse": {
+    "ticks_per_s": 93324,
+    "ns_per_tick": 10715
+   },
+   "tile": {
+    "ticks_per_s": 42131,
+    "ns_per_tick": 23735
+   }
+  },
+  "bg0.4": {
+   "dense": {
+    "ticks_per_s": 80735,
+    "ns_per_tick": 12386
+   },
+   "sparse": {
+    "ticks_per_s": 81948,
+    "ns_per_tick": 12203
+   },
+   "tile": {
+    "ticks_per_s": 43851,
+    "ns_per_tick": 22804
+   }
+  },
+  "bg0.8": {
+   "dense": {
+    "ticks_per_s": 79918,
+    "ns_per_tick": 12513
+   },
+   "sparse": {
+    "ticks_per_s": 67373,
+    "ns_per_tick": 14843
+   },
+   "tile": {
+    "ticks_per_s": 43800,
+    "ns_per_tick": 22831
+   }
+  }
+ }
+}
