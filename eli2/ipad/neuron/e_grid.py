@@ -21,7 +21,7 @@ if __name__ == '__main__':
     G0, TH0, PH, LUT = B.load(os.path.join(ELI2, 'genome.npz'))
     TH = TH0.copy(); TH[7] = 0; G = genome(G0, RG_LAW); out = {}
     for name, (tz, det) in ROWS:
-        X = np.array([32768, 0, 0, 65536, 0, tz, det], np.int64)
+        X = np.array([32768, 0, 0, 65536, 0, tz, det, 0, 0, 0], np.int64)
         t = time.time(); out[name] = dict(on=bench(G, TH, PH, LUT, X, 1024, 107_000_000))
         if name == 'RG+tz+det': out[name]['off'] = bench(G, TH, PH, LUT, X, 1024, 107_000_000, 0)
         print(name, json.dumps(out[name]), round(time.time() - t), flush=True)

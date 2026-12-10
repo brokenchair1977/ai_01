@@ -62,6 +62,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
     gpl, ap, kih, gti, eta = G[18], G[19], G[20], G[21], G[22]
     KMAX = 600; NT = KMAX // 10
     rst, gg, shf, gl, go, tz, det = X[0], X[1], X[2], X[3], X[4], X[5], X[6]
+    thP, thS, thA = X[7], X[8], X[9]                                       # THRUM: period (0=off), rate scale flag, as-needed mode (1: spike|food, 2: food only)
     rem = np.zeros(KMAX, np.int64)                                         # E2: per-contact carry (low 32 bits of a Q48 weight)
     neg = (s % 2) == 0
     v, dth, h, sp, spl, xbar, e = U[0], U[1], U[2], U[3], U[4], U[5], U[6]
@@ -136,6 +137,10 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
             # 7. traces + learning
             ybar = m16(ay, ybar) + 65536 * spo
             c = m16(ac, c) + (65536 - ac) * spo
+            learn_now = True
+            if thP > 0 and (tick % thP) != 0: learn_now = False                     # periodic Queen thrum
+            if thA == 1 and spo == 0 and food == 0: learn_now = False               # as-needed: something happened
+            if thA == 2 and food == 0: learn_now = False                            # as-needed: food only
             for k in range(KMAX):
                 xk = 65536 * sp[k]
                 xb = (mtz(ax, xbar[k]) if tz else m16(ax, xbar[k])) + xk; xbar[k] = xb
@@ -143,14 +148,14 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
                 so = 65536 * spo
                 ek = (mtz(ae, e[k]) if tz else m16(ae, e[k])) + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, ybar)) + m16(PH[2], m16(xb, ybar)) + m16(PH[3], xk)
                 ek = clamp(ek, -655360, 655360); e[k] = ek
-                if plast:
+                if plast and learn_now:
                     wk = w[k]
                     dw = (m16(TH[0], m16(xb, so)) + m16(TH[1], m16(xk, ybar)) + m16(TH[2], m16(xb, ybar)) + m16(TH[3], xk)
                           + m16(TH[4], xb) + m16(TH[5], so) + m16(TH[6], ybar) + m16(TH[7], wk)
                           + m16(TH[8], m16(xb, c)) + m16(TH[9], m16(m16(xb, c), c)) + m16(TH[10], m16(food, ek))
                           + m16(TH[11], m16(food, xb)) + m16(TH[12], m16(food, ybar)) + m16(TH[13], food)
                           + m16(TH[14], m16(food, wk)) + m16(TH[15], ek))
-                    prod = eta * dw
+                    prod = eta * dw * (thP if (thS and thP > 0) else 1)
                     if det:                                                    # E2: deterministic carry, no per-tick random rounding
                         tot = clamp((wk << 32) + rem[k] + prod, 0, 65536 << 32)
                         w[k] = tot >> 32; rem[k] = tot & 0xFFFFFFFF
@@ -178,4 +183,4 @@ def run_worlds(S, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, n
         R[s] = r; Y[s] = y
     return R, Y
 
-X_OFF = np.zeros(7, np.int64)
+X_OFF = np.zeros(10, np.int64)

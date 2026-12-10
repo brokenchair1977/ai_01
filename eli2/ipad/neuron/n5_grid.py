@@ -25,7 +25,7 @@ for base_name, law in (('R', R_LAW), ('NP', NOPUSH)):
 
 
 def xvec(x):
-    return np.array([Q16(x[0]), Q16(x[1]), int(x[2]), Q16(x[3]), Q16(x[4]), 0, 0], np.int64)
+    return np.array([Q16(x[0]), Q16(x[1]), int(x[2]), Q16(x[3]), Q16(x[4]), 0, 0, 0, 0, 0], np.int64)
 
 
 if __name__ == '__main__':

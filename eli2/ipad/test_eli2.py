@@ -159,6 +159,6 @@ def test_rg_candidate_hash():
     G, TH, PH, LUT = REF.load(GENOME)
     G = G.copy(); G[18], G[19], G[20] = 98304, 65208, 49152
     TH = TH.copy(); TH[7] = 0
-    X = np.array([32768, 0, 0, 65536, 0, 0, 0], np.int64)
+    X = np.array([32768, 0, 0, 65536, 0, 0, 0, 0, 0, 0], np.int64)
     r, y, _, _, w = NR.world_life(1, 1, G, TH, PH, LUT, 25, Q32(.3), Q32(.02), 0, 0, 0, 10, 0, 1, X)
     assert hashlib.sha256(r.tobytes() + y.tobytes() + w.tobytes()).hexdigest() == RG_HASH

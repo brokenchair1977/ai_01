@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import eli2_body as B, eli2_neuron as NR, e3_event as E3
 G, TH, PH, LUT = B.load(os.path.join(HERE, '..', '..', 'genome.npz'))
 G = G.copy(); G[18], G[19], G[20] = 98304, 65208, 49152; TH = TH.copy(); TH[7] = 0
-X = np.array([32768, 0, 0, 65536, 0, 1, 1], np.int64)
+X = np.array([32768, 0, 0, 65536, 0, 1, 1, 0, 0, 0], np.int64)
 H = lambda r, y, w: hashlib.sha256(r.tobytes() + y.tobytes() + w.tobytes()).hexdigest()
 nworld = int(sys.argv[1]) if len(sys.argv) > 1 else 3; ntr = int(sys.argv[2]) if len(sys.argv) > 2 else 10; R = int(sys.argv[3]) if len(sys.argv) > 3 else 4096
 bad = 0; stat_tot = np.zeros(4, np.int64); td = te = 0.0; ticks = 0
