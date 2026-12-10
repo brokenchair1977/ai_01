@@ -1,0 +1,79 @@
+{
+"host": {
+"label": "cloud x86 container (iPad session), shared with M2 run",
+"node": "vm",
+"os": "Linux",
+"arch": "x86_64",
+"cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+"cores": 4,
+"loadavg_at_start": [
+1.6,
+1.68,
+1.93
+],
+"python": "3.13.18",
+"numpy": "2.5.3"
+},
+"RG": {
+"gap45": [
+0.438,
+0.859
+],
+"cue10": [
+0.203,
+0.695
+],
+"decoy": [
+0.633,
+0.898
+],
+"burst": [
+0.977,
+0.977
+],
+"cue10_dec": [
+0.242,
+0.695
+],
+"base": [
+1.0,
+0.953
+],
+"score": 0.7142,
+"timing": {
+"sec": 2.334,
+"ns_tick": 4712
+}
+},
+"P2_s": {
+"gap45": [
+0.438,
+0.859
+],
+"cue10": [
+0.188,
+0.711
+],
+"decoy": [
+0.609,
+0.906
+],
+"burst": [
+0.977,
+0.977
+],
+"cue10_dec": [
+0.266,
+0.711
+],
+"base": [
+1.0,
+0.945
+],
+"score": 0.7156,
+"timing": {
+"sec": 2.419,
+"ns_tick": 4883
+}
+}
+}
