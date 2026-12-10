@@ -1,0 +1,1 @@
+{"worlds": 48, "trials": 90, "R": 4096, "floor": 0, "mismatches": 0, "hash_dense": "23aa1ec24f0674126ce691ee46157f16013d31bb14e8d5170c6a33a257432dbb", "hash_event": "23aa1ec24f0674126ce691ee46157f16013d31bb14e8d5170c6a33a257432dbb", "awake_contact_fraction": 0.6553, "fast_wakes": 703795, "replay_wakes": 0, "epoch_syncs": 16, "sec_dense": 3.4, "sec_event": 8.8}
