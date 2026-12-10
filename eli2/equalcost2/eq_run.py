@@ -58,7 +58,10 @@ def summarise(L, ntr):
 def job(a):
     s, lw, pert = a; ntr = GRID['ntr']; R = {}
     M = life(s, lw, pert, 1, None, ntr); R['master'] = summarise(M, ntr)
-    Y = life(s + 1000, lw, pert, 1, M['modes'], ntr)   # EQ2: yoked = a DIFFERENT body (world s+1000, same label parity) fed the master's consequence stream; R['yoked'] = summarise(Y, ntr)
+    # EQ2 yoke (Codex): the SAME body s with its own input stream, fed the consequence stream of a separately run partner master
+    # (world s+1000, same label parity). Only the causal coupling between its own action and its consequence changes.
+    Pm = life(s + 1000, lw, pert, 1, None, ntr)
+    Y = life(s, lw, pert, 1, Pm['modes'], ntr); R['yoked'] = summarise(Y, ntr)
     O = life(s, lw, pert, 0, None, ntr); R['learn_off'] = summarise(O, ntr)
     return dict(s=s, law=lw, pert=pert, R=R)
 
