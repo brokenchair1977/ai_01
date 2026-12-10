@@ -1,0 +1,56 @@
+
+=== law TH7_asis, perturbation absent, n=64 worlds ===
+pre_late   | master: P(pres) cur 0.515 clr 0.587 clr+dth 0.601 own-trials 0.515 | yoked: P(pres) cur 0.486 clr 0.480 clr+dth 0.485 own-trials 0.513 | learn_off: P(pres) cur 0.497 clr 0.497 clr+dth 0.494 own-trials 0.495
+             master-yoked: cur +0.029±0.011  clr +0.107±0.018  clr+dth +0.115±0.018
+             master-learn_off: cur +0.018±0.032  clr +0.090±0.041  clr+dth +0.107±0.043
+post_early | master: P(pres) cur 0.477 clr 0.434 clr+dth 0.424 own-trials 0.493 | yoked: P(pres) cur 0.501 clr 0.528 clr+dth 0.536 own-trials 0.498 | learn_off: P(pres) cur 0.505 clr 0.504 clr+dth 0.504 own-trials 0.508
+             master-yoked: cur -0.023±0.017  clr -0.094±0.022  clr+dth -0.112±0.023
+             master-learn_off: cur -0.028±0.034  clr -0.069±0.039  clr+dth -0.081±0.041
+post_late  | master: P(pres) cur 0.523 clr 0.518 clr+dth 0.509 own-trials 0.520 | yoked: P(pres) cur 0.533 clr 0.544 clr+dth 0.542 own-trials 0.524 | learn_off: P(pres) cur 0.496 clr 0.497 clr+dth 0.502 own-trials 0.501
+             master-yoked: cur -0.010±0.020  clr -0.026±0.033  clr+dth -0.033±0.034
+             master-learn_off: cur +0.027±0.037  clr +0.021±0.046  clr+dth +0.007±0.049
+  master    ties(life) 0.002 ties(probe cur) 0.001 | context decod pre_late/post_early/post_late 0.76/0.74/0.76 | work t25-59 315 | w mean 0.2830
+  yoked     ties(life) 0.002 ties(probe cur) 0.002 | context decod pre_late/post_early/post_late 0.75/0.74/0.75 | work t25-59 314 | w mean 0.2835
+  learn_off ties(life) 0.000 ties(probe cur) 0.000 | context decod pre_late/post_early/post_late 0.79/0.80/0.79 | work t25-59 307 | w mean 0.0188
+
+=== law TH7_asis, perturbation present, n=64 worlds ===
+pre_late   | master: P(pres) cur 0.420 clr 0.340 clr+dth 0.345 own-trials 0.422 | yoked: P(pres) cur 0.516 clr 0.519 clr+dth 0.520 own-trials 0.409 | learn_off: P(pres) cur 0.500 clr 0.489 clr+dth 0.494 own-trials 0.494
+             master-yoked: cur -0.096±0.013  clr -0.178±0.023  clr+dth -0.175±0.022
+             master-learn_off: cur -0.080±0.032  clr -0.149±0.042  clr+dth -0.149±0.044
+post_early | master: P(pres) cur 0.517 clr 0.511 clr+dth 0.507 own-trials 0.504 | yoked: P(pres) cur 0.484 clr 0.489 clr+dth 0.485 own-trials 0.533 | learn_off: P(pres) cur 0.506 clr 0.513 clr+dth 0.504 own-trials 0.510
+             master-yoked: cur +0.034±0.018  clr +0.022±0.033  clr+dth +0.022±0.033
+             master-learn_off: cur +0.011±0.036  clr -0.002±0.047  clr+dth +0.002±0.047
+post_late  | master: P(pres) cur 0.510 clr 0.524 clr+dth 0.528 own-trials 0.518 | yoked: P(pres) cur 0.469 clr 0.465 clr+dth 0.463 own-trials 0.524 | learn_off: P(pres) cur 0.498 clr 0.509 clr+dth 0.502 own-trials 0.505
+             master-yoked: cur +0.042±0.022  clr +0.059±0.041  clr+dth +0.065±0.041
+             master-learn_off: cur +0.012±0.035  clr +0.015±0.051  clr+dth +0.026±0.049
+  master    ties(life) 0.004 ties(probe cur) 0.003 | context decod pre_late/post_early/post_late 0.67/0.72/0.73 | work t25-59 615 | w mean 0.1596
+  yoked     ties(life) 0.004 ties(probe cur) 0.003 | context decod pre_late/post_early/post_late 0.66/0.72/0.73 | work t25-59 615 | w mean 0.1602
+  learn_off ties(life) 0.000 ties(probe cur) 0.000 | context decod pre_late/post_early/post_late 0.74/0.74/0.74 | work t25-59 622 | w mean 0.0188
+
+=== law TH7_0, perturbation absent, n=64 worlds ===
+pre_late   | master: P(pres) cur 0.528 clr 0.641 clr+dth 0.659 own-trials 0.531 | yoked: P(pres) cur 0.488 clr 0.485 clr+dth 0.496 own-trials 0.513 | learn_off: P(pres) cur 0.497 clr 0.497 clr+dth 0.494 own-trials 0.495
+             master-yoked: cur +0.040±0.015  clr +0.155±0.023  clr+dth +0.163±0.025
+             master-learn_off: cur +0.031±0.029  clr +0.144±0.033  clr+dth +0.165±0.036
+post_early | master: P(pres) cur 0.443 clr 0.304 clr+dth 0.294 own-trials 0.429 | yoked: P(pres) cur 0.491 clr 0.498 clr+dth 0.499 own-trials 0.475 | learn_off: P(pres) cur 0.505 clr 0.504 clr+dth 0.504 own-trials 0.508
+             master-yoked: cur -0.047±0.020  clr -0.194±0.027  clr+dth -0.205±0.029
+             master-learn_off: cur -0.062±0.036  clr -0.199±0.041  clr+dth -0.210±0.044
+post_late  | master: P(pres) cur 0.431 clr 0.347 clr+dth 0.339 own-trials 0.438 | yoked: P(pres) cur 0.493 clr 0.478 clr+dth 0.474 own-trials 0.460 | learn_off: P(pres) cur 0.496 clr 0.497 clr+dth 0.502 own-trials 0.501
+             master-yoked: cur -0.062±0.014  clr -0.131±0.024  clr+dth -0.135±0.024
+             master-learn_off: cur -0.065±0.034  clr -0.150±0.042  clr+dth -0.163±0.044
+  master    ties(life) 0.000 ties(probe cur) 0.000 | context decod pre_late/post_early/post_late 0.76/0.71/0.71 | work t25-59 315 | w mean 0.1202
+  yoked     ties(life) 0.000 ties(probe cur) 0.000 | context decod pre_late/post_early/post_late 0.75/0.72/0.72 | work t25-59 314 | w mean 0.1224
+  learn_off ties(life) 0.000 ties(probe cur) 0.000 | context decod pre_late/post_early/post_late 0.79/0.80/0.79 | work t25-59 307 | w mean 0.0188
+
+=== law TH7_0, perturbation present, n=64 worlds ===
+pre_late   | master: P(pres) cur 0.417 clr 0.322 clr+dth 0.320 own-trials 0.420 | yoked: P(pres) cur 0.517 clr 0.520 clr+dth 0.522 own-trials 0.417 | learn_off: P(pres) cur 0.500 clr 0.489 clr+dth 0.494 own-trials 0.494
+             master-yoked: cur -0.100±0.015  clr -0.198±0.025  clr+dth -0.202±0.024
+             master-learn_off: cur -0.083±0.032  clr -0.167±0.044  clr+dth -0.174±0.044
+post_early | master: P(pres) cur 0.543 clr 0.639 clr+dth 0.643 own-trials 0.544 | yoked: P(pres) cur 0.490 clr 0.473 clr+dth 0.475 own-trials 0.554 | learn_off: P(pres) cur 0.506 clr 0.513 clr+dth 0.504 own-trials 0.510
+             master-yoked: cur +0.053±0.017  clr +0.166±0.027  clr+dth +0.168±0.029
+             master-learn_off: cur +0.037±0.034  clr +0.126±0.048  clr+dth +0.138±0.048
+post_late  | master: P(pres) cur 0.417 clr 0.356 clr+dth 0.351 own-trials 0.410 | yoked: P(pres) cur 0.481 clr 0.471 clr+dth 0.473 own-trials 0.422 | learn_off: P(pres) cur 0.498 clr 0.509 clr+dth 0.502 own-trials 0.505
+             master-yoked: cur -0.063±0.016  clr -0.115±0.028  clr+dth -0.122±0.028
+             master-learn_off: cur -0.081±0.033  clr -0.154±0.045  clr+dth -0.151±0.044
+  master    ties(life) 0.000 ties(probe cur) 0.000 | context decod pre_late/post_early/post_late 0.67/0.74/0.67 | work t25-59 614 | w mean 0.0751
+  yoked     ties(life) 0.000 ties(probe cur) 0.000 | context decod pre_late/post_early/post_late 0.66/0.74/0.67 | work t25-59 613 | w mean 0.0745
+  learn_off ties(life) 0.000 ties(probe cur) 0.000 | context decod pre_late/post_early/post_late 0.74/0.74/0.74 | work t25-59 622 | w mean 0.0188
