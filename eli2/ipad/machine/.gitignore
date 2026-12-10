@@ -1,1 +1,3 @@
+__pycache__/
 _gen_*.py
+*.log

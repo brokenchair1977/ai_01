@@ -128,9 +128,10 @@ def make(layout):
     # close the SET_ assignments: 'ST[..] = (expr)' -> the original ')' of SET_ closes the paren we opened
     ns = {}
     code = 'import numpy as np\nfrom numba import njit\nfrom eli2_body import rng32, m16, clamp\n' + src
-    path = os.path.join(HERE, f'_gen_{layout}.py'); open(path, 'w').write(code)
-    exec(compile(code, path, 'exec'), ns)
-    return ns[f'trials_{layout}']
+    path = os.path.join(HERE, f'_gen_{layout}.py')
+    if not os.path.exists(path) or open(path).read() != code: open(path, 'w').write(code)
+    import importlib; sys.path.insert(0, HERE)
+    return getattr(importlib.import_module(f'_gen_{layout}'), f'trials_{layout}')
 
 
 TRIALS = {L: make(L) for L in DRIVE}

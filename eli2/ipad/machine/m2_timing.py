@@ -33,8 +33,9 @@ for a, b_ in (('so)', 'so_)'), ('ybar)', 'yb_)'), ('m16(xb, c)', 'm16(xb, c_)'),
 SRC2 = body[0] + '            for k in range(600):\n                xk = 65536' + tail
 SRC2 = SRC2.replace('trials_LAYOUT', 'trials_delay')
 code = 'import numpy as np\nfrom numba import njit\nfrom eli2_body import rng32, m16, clamp\n' + SRC2
-open(os.path.join(HERE, '_gen_delay.py'), 'w').write(code)
-ns = {}; exec(compile(code, os.path.join(HERE, '_gen_delay.py'), 'exec'), ns); TR = ns['trials_delay']
+_p = os.path.join(HERE, '_gen_delay.py')
+if not os.path.exists(_p) or open(_p).read() != code: open(_p, 'w').write(code)
+import importlib; TR = importlib.import_module('_gen_delay').trials_delay
 
 
 def life(s, seed, law, N, cue, bg, gap, dec, bur, ntr, Tf, plast, dpool, dbc):
