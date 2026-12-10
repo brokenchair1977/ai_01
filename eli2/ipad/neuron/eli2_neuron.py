@@ -1,4 +1,4 @@
-# iPad neuron variants (N4/N1c). Generated from eli2_body.py (E0) + extra genes X = [rst Q16, gg Q16, shift bits]; X = 0 is the exact E0 law.
+# iPad neuron variants (N4/N1c). Generated from eli2_body.py (E0) + extra genes X = [rst Q16, gg Q16, shift bits, gl Q16, go Q16]; X = 0 is the exact E0 law.
 # ELI2 E0, x86 port (12-09). Integer machine body per eli2_kernel_spec.md v0.2 (§5 overrides): every state is i32 Q16, int64 math,
 # mulR16 rounding, counter RNG (splitmix64) so ports on other machines can be bit-exact. No torch, no float in the tick.
 # genome.npz (built by genome_build.py from the float reference) holds the integer law; the body reads only that.
@@ -56,7 +56,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
     K, thr, akc, hk, gapl = G[10], G[13], G[15], G[16], G[17]
     gpl, ap, kih, gti, eta = G[18], G[19], G[20], G[21], G[22]
     KMAX = 600; NT = KMAX // 10
-    rst, gg, shf = X[0], X[1], X[2]
+    rst, gg, shf, gl, go = X[0], X[1], X[2], X[3], X[4]
     neg = (s % 2) == 0
     v, dth, h, sp, spl, xbar, e = U[0], U[1], U[2], U[3], U[4], U[5], U[6]
     vo, ao, ybar, c, apl, tick, events, touched = sc[0], sc[1], sc[2], sc[3], sc[4], sc[5], sc[6], sc[7]
@@ -118,6 +118,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
             uo = np.int64(0)
             for k in range(KMAX):
                 if sp[k]: uo += w[k]
+                if go != 0: uo += m16(m16(go, h[k]), w[k])                       # N5b: a held unit drives its output contact without firing
             idx = uo >> 8
             fo = LUT[idx] if idx <= 16383 else LUT[16383] + m16(bsl, uo - (16383 << 8))
             vo = m16(av, vo) + fo + m16(wus, food)
@@ -132,6 +133,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
             for k in range(KMAX):
                 xk = 65536 * sp[k]
                 xb = m16(ax, xbar[k]) + xk; xbar[k] = xb
+                if gl != 0: xb = xb + m16(gl, h[k])                               # N5a: a held unit stays ELIGIBLE (learning only, not drive)
                 so = 65536 * spo
                 ek = m16(ae, e[k]) + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, ybar)) + m16(PH[2], m16(xb, ybar)) + m16(PH[3], xk)
                 ek = clamp(ek, -655360, 655360); e[k] = ek
@@ -166,4 +168,4 @@ def run_worlds(S, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, n
         R[s] = r; Y[s] = y
     return R, Y
 
-X_OFF = np.zeros(3, np.int64)
+X_OFF = np.zeros(5, np.int64)
