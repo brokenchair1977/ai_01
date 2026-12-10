@@ -1,0 +1,19 @@
+{
+ "host": {
+  "label": "cloud x86 container (iPad session; not the iPad)",
+  "node": "vm",
+  "os": "Linux",
+  "arch": "x86_64",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cores": 4,
+  "loadavg_at_start": [
+   4.25,
+   4.3,
+   2.61
+  ],
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "dense_ns_per_tick": 12436,
+ "event_ns_per_tick": 37373
+}

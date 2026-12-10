@@ -2,4 +2,3 @@ __pycache__/
 *.pyc
 .pytest_cache/
 eli2/ipad/neuron/*.log
-eli2/ipad/neuron/e_result.json
