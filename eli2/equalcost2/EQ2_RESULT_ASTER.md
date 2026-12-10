@@ -17,8 +17,8 @@
    - "Differential persistence of preserving" fails: there's no flip when absent, and the sign reverses when present.
    - "Capability use" fails: the sign is opposite to the prediction.
    - The attractor and threshold-history explanations are excluded (cleared and dth-reset probes give the same result).
-   - What survives: the body consolidates whichever action is followed by the most activity that is coactive with the chosen output's trace. With the perturbation present that is ERASE, plausibly because a wiped layer responds afresh to the perturbation while the chosen output's trace is still high. That last part is a conjecture for the next test, not shown.
-4. **Cost:** later work is equal between master and yoked (615 vs 615), so the cost ledger does not explain the bias.
+   - What survives: the body consolidates actions through what follows them, by a route not yet identified. My first guess (coactivity with the chosen output's decision trace) is unlikely: the output trace and eligibility decay factors are .0246 and .0193 per tick (G[4], G[6]), so they are negligible after the 10-tick gap. Candidate routes still open: freshly reactivated output activity after t 35, a plateau or trace persisting from the context into the perturbation window, or action-specific eligibility.
+4. **Cost:** later work is equal between master and yoked (615 vs 615), so the cost ledger does not explain the bias. Wording correction (Codex): the two actions use matched immediate write slots (600 writes each), NOT equal total work. Later events are 598 (preserve) vs 679 (erase) under forced exposure, replicated on the Mac.
 
 ## Next (not run)
 A mechanism check:
