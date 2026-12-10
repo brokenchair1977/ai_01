@@ -36,7 +36,7 @@ def genome(G0, law):
 
 
 def xvec(x):
-    return np.array([Q16(x[0]), Q16(x[1]), int(x[2]), 0, 0], np.int64)
+    return np.array([Q16(x[0]), Q16(x[1]), int(x[2]), 0, 0, 0, 0], np.int64)
 
 
 def bench(G, TH, PH, LUT, X, S, seed0, plast=1):

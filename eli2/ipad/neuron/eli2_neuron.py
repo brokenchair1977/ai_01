@@ -1,4 +1,4 @@
-# iPad neuron variants (N4/N1c). Generated from eli2_body.py (E0) + extra genes X = [rst Q16, gg Q16, shift bits, gl Q16, go Q16]; X = 0 is the exact E0 law.
+# iPad neuron variants (N4/N1c). Generated from eli2_body.py (E0) + extra genes X = [rst Q16, gg Q16, shift bits, gl Q16, go Q16, tz 0/1, det 0/1]; X = 0 is the exact E0 law.
 # ELI2 E0, x86 port (12-09). Integer machine body per eli2_kernel_spec.md v0.2 (§5 overrides): every state is i32 Q16, int64 math,
 # mulR16 rounding, counter RNG (splitmix64) so ports on other machines can be bit-exact. No torch, no float in the tick.
 # genome.npz (built by genome_build.py from the float reference) holds the integer law; the body reads only that.
@@ -23,6 +23,11 @@ def m16(a, b):
 @njit(inline='always')
 def clamp(x, lo, hi):
     return lo if x < lo else (hi if x > hi else x)
+
+@njit(inline='always')
+def mtz(a, b):
+    # E1: decay rounded toward zero, so quiet traces reach exactly 0 (no +-0.5/(1-a) dead band)
+    return (np.int64(a) * b) >> 16 if b >= 0 else -((np.int64(a) * (-b)) >> 16)
 
 @njit(cache=True)
 def birth(s, seed, G, N, epoch):
@@ -56,7 +61,8 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
     K, thr, akc, hk, gapl = G[10], G[13], G[15], G[16], G[17]
     gpl, ap, kih, gti, eta = G[18], G[19], G[20], G[21], G[22]
     KMAX = 600; NT = KMAX // 10
-    rst, gg, shf, gl, go = X[0], X[1], X[2], X[3], X[4]
+    rst, gg, shf, gl, go, tz, det = X[0], X[1], X[2], X[3], X[4], X[5], X[6]
+    rem = np.zeros(KMAX, np.int64)                                         # E2: per-contact carry (low 32 bits of a Q48 weight)
     neg = (s % 2) == 0
     v, dth, h, sp, spl, xbar, e = U[0], U[1], U[2], U[3], U[4], U[5], U[6]
     vo, ao, ybar, c, apl, tick, events, touched = sc[0], sc[1], sc[2], sc[3], sc[4], sc[5], sc[6], sc[7]
@@ -110,7 +116,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
                 v[k] = vk; sp[k] = f_; nsp += f_
                 hk_ = h[k]
                 if rst != 0 and u[k] > 0: hk_ = hk_ - m16(rst, hk_)               # N4 input-reset: own claws see input -> let go
-                hdec = (hk_ - (hk_ >> shf)) if shf > 0 else m16(ap, hk_)            # N1c shift decay
+                hdec = (hk_ - (hk_ >> shf)) if shf > 0 else (mtz(ap, hk_) if tz else m16(ap, hk_))            # N1c shift decay
                 h[k] = clamp(hdec + 65536 * f_ - m16(kih, apl + tk), 0, 65536)
                 dth[k] = clamp(dth[k] + m16(hk, f_ * 65536 - 2621), -m16(58982, thr), 20 * 65536)
             events += nsp
@@ -132,10 +138,10 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
             c = m16(ac, c) + (65536 - ac) * spo
             for k in range(KMAX):
                 xk = 65536 * sp[k]
-                xb = m16(ax, xbar[k]) + xk; xbar[k] = xb
+                xb = (mtz(ax, xbar[k]) if tz else m16(ax, xbar[k])) + xk; xbar[k] = xb
                 if gl != 0: xb = xb + m16(gl, h[k])                               # N5a: a held unit stays ELIGIBLE (learning only, not drive)
                 so = 65536 * spo
-                ek = m16(ae, e[k]) + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, ybar)) + m16(PH[2], m16(xb, ybar)) + m16(PH[3], xk)
+                ek = (mtz(ae, e[k]) if tz else m16(ae, e[k])) + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, ybar)) + m16(PH[2], m16(xb, ybar)) + m16(PH[3], xk)
                 ek = clamp(ek, -655360, 655360); e[k] = ek
                 if plast:
                     wk = w[k]
@@ -145,9 +151,13 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
                           + m16(TH[11], m16(food, xb)) + m16(TH[12], m16(food, ybar)) + m16(TH[13], food)
                           + m16(TH[14], m16(food, wk)) + m16(TH[15], ek))
                     prod = eta * dw
-                    dlt = prod >> 32
-                    if (prod & 0xFFFFFFFF) > rng32(seed, s, tick, 1_000_000 + k): dlt += 1
-                    w[k] = clamp(wk + dlt, 0, 65536)
+                    if det:                                                    # E2: deterministic carry, no per-tick random rounding
+                        tot = clamp((wk << 32) + rem[k] + prod, 0, 65536 << 32)
+                        w[k] = tot >> 32; rem[k] = tot & 0xFFFFFFFF
+                    else:
+                        dlt = prod >> 32
+                        if (prod & 0xFFFFFFFF) > rng32(seed, s, tick, 1_000_000 + k): dlt += 1
+                        w[k] = clamp(wk + dlt, 0, 65536)
             touched += KMAX
             for k in range(KMAX): spl[k] = sp[k]
         resp[tr] = r; types[tr] = ty
@@ -168,4 +178,4 @@ def run_worlds(S, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, n
         R[s] = r; Y[s] = y
     return R, Y
 
-X_OFF = np.zeros(5, np.int64)
+X_OFF = np.zeros(7, np.int64)

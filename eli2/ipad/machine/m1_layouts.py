@@ -169,10 +169,21 @@ def life(layout, s, seed, law, N, cue, bg, gap, dec, bur, ntr, Tf, plast=1):
 
 
 def host():
-    cpu = [l.split(':', 1)[1].strip() for l in subprocess.run(['lscpu'], capture_output=True, text=True).stdout.splitlines() if l.startswith('Model name')]
-    return dict(host=platform.node(), kind='cloud x86 container (NOT the iPad)', cpu=cpu[0] if cpu else platform.processor(),
-                cores=os.cpu_count(), python=platform.python_version(), numpy=np.__version__)
-
+    """Portable host description (Linux lscpu, macOS sysctl, else platform). Set ELI_HOST_LABEL to name the machine (e.g. 'Aster1', 'Mac M5', 'iPad')."""
+    cpu = ''
+    try:
+        if platform.system() == 'Darwin':
+            cpu = subprocess.run(['sysctl', '-n', 'machdep.cpu.brand_string'], capture_output=True, text=True).stdout.strip()
+        else:
+            cpu = next((l.split(':', 1)[1].strip() for l in subprocess.run(['lscpu'], capture_output=True, text=True).stdout.splitlines()
+                        if l.startswith('Model name')), '')
+    except Exception:
+        pass
+    try: load = [round(x, 2) for x in os.getloadavg()]
+    except Exception: load = None
+    return dict(label=os.environ.get('ELI_HOST_LABEL', 'unlabelled (set ELI_HOST_LABEL)'), node=platform.node(), os=platform.system(),
+                arch=platform.machine(), cpu=cpu or platform.processor(), cores=os.cpu_count(), loadavg_at_start=load,
+                python=platform.python_version(), numpy=np.__version__)
 
 if __name__ == '__main__':
     law = rg_law(); out = dict(host=host(), check={}, timing={})
