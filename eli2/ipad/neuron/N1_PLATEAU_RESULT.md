@@ -25,3 +25,27 @@ Plateau OFF (gpl = 0, phase 1, S=256): score .645, gap45 .055/.273. The off valu
 ## Proposal to the kernel
 Plateau genes B (gpl 98304, ap 65208, kih 98304 in Q16) as the v0.4 candidate, together with TH[7]=0. It needs its own hash and a drift-bench run on Aster.
 Machine-native note: ap .995 is close to 1 − 2⁻⁸ (.9961), so the plateau decay can become `h -= h >> 8`: a shift, no multiply (derivation §3.2). N1c checks that form.
+
+## N1b (past the gpl edge): result
+Grid gpl {1.5, 2, 3} × ap {.99, .995, .998} × kih {1, 1.5, 2}, fixed in advance (51c3c74), S=256 seeds 98M. Fresh re-score S=1024 seeds 99M (`plateau_N1b_*.json`).
+
+| law (fresh, S=1024) | score | gap45 | cue10 | decoy | burst | cue10_dec | base |
+|---|---|---|---|---|---|---|---|
+| baseline | .666 | .111/.582 | .207/.740 | .652/.916 | .986/.947 | .229/.654 | 1/.971 |
+| gpl 2, ap .998, kih 1.5 | .706 | .527/.809 | .133/.756 | .602/.904 | .975/.926 | .174/.676 | 1/.984 |
+| gpl 3, ap .99, kih 2 | .709 | .625/.758 | .107/.797 | .561/.912 | .975/.922 | .121/.738 | 1/.996 |
+| gpl 3, ap .995, kih 2 | .704 | .641/.721 | .100/.781 | .559/.904 | .977/.930 | .121/.721 | 1/.990 |
+| learning OFF (all) | .26-.28 | 0 NEG | 0 | ≤.002 | 0 | ≤.002 | ≤.03 |
+| TH[7]=0 (all) | within .004 of "on" | | | | | | |
+B (gpl 1.5, ap .995, kih 1.5) in the N1b phase-1 grid: .704, gap45 .367/.812, decoy .641/.883.
+
+**Reading: the decoy cost can NOT be bought back by moving these three genes.** Past the edge the overall score rises (.70-.71), but only
+by trading more discrimination (cue10 NEG −.07 to −.10, decoy NEG −.05 to −.09, cue10_dec NEG −.05 to −.11) for more memory. Across
+both grids every point sits on one memory-vs-discrimination front. No point improves gap45 while holding every NEG
+discrimination row. A stronger inhibitory wipe (kih 2) protects discrimination only by shortening memory again.
+So B stays the clean pick. The front itself is a property of THIS plateau form: h adds drive no matter what the input is now.
+
+**Next derivation (N4): a plateau that knows when to let go.** Candidates, each with an exact off value:
+1. Input-reset: h is wiped when the unit's own claws see NEW input (cue change), not only by global and tile inhibition. Memory then holds through silence, but a decoy or second cue clears it.
+2. Gate, not push: h multiplies the unit's input gain (h·u) instead of adding gpl·thr·h. A held unit is primed, not firing.
+3. Shift decay h -= h >> 8 (N1c), at B's setting.
