@@ -1,0 +1,127 @@
+{
+ "host": {
+  "kind": "Apple M5 Pro Mac (ARM64), run by Mac Claude 12-10; NOT the iPad, NOT a cloud container",
+  "cpu": "Apple M5 Pro",
+  "cores": 15,
+  "python": "3.13.18",
+  "numpy": "2.5.5"
+ },
+ "check": {
+  "dense": {
+   "hash": "bd0c1b2611ee1b25dc51b36d29dc25a68b5e5d20e989f57486c40e19c356f783",
+   "hash_ok": true,
+   "holdout_arrays_equal_dense": true
+  },
+  "sparse": {
+   "hash": "bd0c1b2611ee1b25dc51b36d29dc25a68b5e5d20e989f57486c40e19c356f783",
+   "hash_ok": true,
+   "holdout_arrays_equal_dense": true
+  },
+  "tile": {
+   "hash": "bd0c1b2611ee1b25dc51b36d29dc25a68b5e5d20e989f57486c40e19c356f783",
+   "hash_ok": true,
+   "holdout_arrays_equal_dense": true
+  }
+ },
+ "timing": {
+  "bg0.005": {
+   "dense": {
+    "ticks_per_s": 104931,
+    "ns_per_tick": 9530
+   },
+   "sparse": {
+    "ticks_per_s": 183456,
+    "ns_per_tick": 5451
+   },
+   "tile": {
+    "ticks_per_s": 76995,
+    "ns_per_tick": 12988
+   }
+  },
+  "bg0.02": {
+   "dense": {
+    "ticks_per_s": 105610,
+    "ns_per_tick": 9469
+   },
+   "sparse": {
+    "ticks_per_s": 182403,
+    "ns_per_tick": 5482
+   },
+   "tile": {
+    "ticks_per_s": 71376,
+    "ns_per_tick": 14010
+   }
+  },
+  "bg0.05": {
+   "dense": {
+    "ticks_per_s": 107156,
+    "ns_per_tick": 9332
+   },
+   "sparse": {
+    "ticks_per_s": 176639,
+    "ns_per_tick": 5661
+   },
+   "tile": {
+    "ticks_per_s": 60642,
+    "ns_per_tick": 16490
+   }
+  },
+  "bg0.1": {
+   "dense": {
+    "ticks_per_s": 108220,
+    "ns_per_tick": 9240
+   },
+   "sparse": {
+    "ticks_per_s": 168674,
+    "ns_per_tick": 5929
+   },
+   "tile": {
+    "ticks_per_s": 48774,
+    "ns_per_tick": 20502
+   }
+  },
+  "bg0.2": {
+   "dense": {
+    "ticks_per_s": 111508,
+    "ns_per_tick": 8968
+   },
+   "sparse": {
+    "ticks_per_s": 155091,
+    "ns_per_tick": 6448
+   },
+   "tile": {
+    "ticks_per_s": 36631,
+    "ns_per_tick": 27299
+   }
+  },
+  "bg0.4": {
+   "dense": {
+    "ticks_per_s": 117834,
+    "ns_per_tick": 8486
+   },
+   "sparse": {
+    "ticks_per_s": 134012,
+    "ns_per_tick": 7462
+   },
+   "tile": {
+    "ticks_per_s": 28168,
+    "ns_per_tick": 35501
+   }
+  },
+  "bg0.8": {
+   "dense": {
+    "ticks_per_s": 125733,
+    "ns_per_tick": 7953
+   },
+   "sparse": {
+    "ticks_per_s": 107397,
+    "ns_per_tick": 9311
+   },
+   "tile": {
+    "ticks_per_s": 40689,
+    "ns_per_tick": 24576
+   }
+  }
+ },
+ "note": "Run on an extracted copy of HEAD with ONE local patch to host(): lscpu does not exist on macOS, so the CPU name falls back to sysctl machdep.cpu.brand_string. Timing code unchanged. A STAY1 calibration job was using 3 background cores during the run."
+}
