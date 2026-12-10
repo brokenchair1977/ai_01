@@ -105,7 +105,9 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
                 f_ = 1 if (k < K and vk > thr + dth[k]) else 0
                 if f_: vk = 0
                 v[k] = vk; sp[k] = f_; nsp += f_
-                h[k] = clamp(m16(ap, h[k]) + 65536 * f_ - m16(kih, apl + tk), 0, 65536)
+                hk_ = h[k]
+                if len(G) > 23 and G[23] != 0 and u[k] > 0: hk_ = hk_ - m16(G[23], hk_)   # iPad N4 input-reset (G[23] = rst; absent = E0)
+                h[k] = clamp(m16(ap, hk_) + 65536 * f_ - m16(kih, apl + tk), 0, 65536)
                 dth[k] = clamp(dth[k] + m16(hk, f_ * 65536 - 2621), -m16(58982, thr), 20 * 65536)
             events += nsp
             # 6. output cell
@@ -126,6 +128,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
             for k in range(KMAX):
                 xk = 65536 * sp[k]
                 xb = m16(ax, xbar[k]) + xk; xbar[k] = xb
+                if len(G) > 24 and G[24] != 0: xb = xb + m16(G[24], h[k])       # iPad N5 learning gate (G[24] = gl): held unit stays eligible
                 so = 65536 * spo
                 ek = m16(ae, e[k]) + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, ybar)) + m16(PH[2], m16(xb, ybar)) + m16(PH[3], xk)
                 ek = clamp(ek, -655360, 655360); e[k] = ek
@@ -156,17 +159,17 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
     sc[0], sc[1], sc[2], sc[3], sc[4], sc[5], sc[6], sc[7] = vo, ao, ybar, c, apl, tick, events, touched
 
 @njit(cache=True)
-def world_life(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, T_fixed, plast):
+def world_life(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, T_fixed, plast, hv):
     lines, Wc, w, U, sc = birth(s, seed, G, N, 0)
     resp = np.zeros(ntr, np.int64); types = np.zeros(ntr, np.int64)
-    trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, T_fixed, plast, lines, Wc, w, U, sc, resp, types, np.zeros(3, np.int64))
+    trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, T_fixed, plast, lines, Wc, w, U, sc, resp, types, hv)
     return resp, types, sc[6], sc[7], w
 
 @njit(parallel=True, cache=True)
-def run_worlds(S, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, T_fixed, plast):
+def run_worlds(S, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, T_fixed, plast, hv):
     R = np.zeros((S, ntr), np.int64); Y = np.zeros((S, ntr), np.int64); EV = np.zeros(S, np.int64); TO = np.zeros(S, np.int64)
     for s in prange(S):
-        r, y, ev, to, _ = world_life(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, T_fixed, plast)
+        r, y, ev, to, _ = world_life(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, T_fixed, plast, hv)
         R[s] = r; Y[s] = y; EV[s] = ev; TO[s] = to
     return R, Y, EV, TO
 
