@@ -1,0 +1,2 @@
+host {"label": "unlabelled (set ELI_HOST_LABEL)", "node": "vm", "os": "Linux", "arch": "x86_64", "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz", "cores": 4, "loadavg_at_start": [0.53, 0.21, 0.08], "python": "3.13.18", "numpy": "2.5.3"}
+setup sha256 e976fad863f72a044d43eec719abdfaeca209842476616f0a0f81f0e3c9e6d4e
