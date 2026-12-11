@@ -1,0 +1,11 @@
+# Brian's standing rules (refresh 12-11), kept by the iPad session
+1. No hidden programming that fakes, mimics or creates the look or "function" of being smart, learning, sentient or conscious.
+2. Make it work. This is functional, not science for its own sake. The goal is a true intelligent being: mimic true, real biology.
+3. Simple, elegant, dumb little things that add up in purpose and function, placed on RAM/VRAM/hardware: biology's function laid over
+   machine physics. Fundamentally faster than any CPU, thought, brain or mind.
+4. Save money. Save every possible AI token. Use all authorized hardware before using AI.
+5. Keep busy, and combine unconnected systems across logic, physics and every domain. We never know what turns up.
+6. Run experiments while the main ones are idle or waiting for input from Brian or another AI (still saving money).
+7. Grow the Queen/genome/cell (or what comes later) that supports the body and synapses. Target: a human-scale mind
+   in 64-256 GB of RAM, if ever possible. Connections seem to be key: find out.
+Also: derive first, then test small, then evolve bigger; if it's one vs the other, try both now; never shelve without Brian's OK.
