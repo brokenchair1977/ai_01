@@ -74,6 +74,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
     rst, gg, shf, gl, go, tz, det = X[0], X[1], X[2], X[3], X[4], X[5], X[6]
     thP, thS, thA = X[7], X[8], X[9]
     flm = X[10] if X.shape[0] > 10 else 0; flF = X[11] if X.shape[0] > 11 else 0     # TRACE FLOOR mode, F (LSB) on xbar and e
+    flh = X[13] if X.shape[0] > 13 else 0                                  # H FLOOR (iPad 12-11): subtractive floor F (LSB) on the plateau h's decay
     awk = X[12] if X.shape[0] > 12 else 0                                  # diagnostic: touched counts AWAKE contacts (xbar|e != 0)                                       # THRUM: period (0=off), rate scale flag, as-needed mode (1: spike|food, 2: food only)
     rem = np.zeros(KMAX, np.int64)                                         # E2: per-contact carry (low 32 bits of a Q48 weight)
     neg = (s % 2) == 0
@@ -130,6 +131,7 @@ def trials(s, seed, G, TH, PH, LUT, N, cue_q32, bg_q32, gap, decoy, burst, ntr, 
                 hk_ = h[k]
                 if rst != 0 and u[k] > 0: hk_ = hk_ - m16(rst, hk_)               # N4 input-reset: own claws see input -> let go
                 hdec = (hk_ - (hk_ >> shf)) if shf > 0 else (mtz(ap, hk_) if tz else m16(ap, hk_))            # N1c shift decay
+                if flh != 0: hdec = floor_(hdec, 1, flh)
                 h[k] = clamp(hdec + 65536 * f_ - m16(kih, apl + tk), 0, 65536)
                 dth[k] = clamp(dth[k] + m16(hk, f_ * 65536 - 2621), -m16(58982, thr), 20 * 65536)
             events += nsp
