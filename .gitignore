@@ -2,4 +2,5 @@ __pycache__/
 *.pyc
 .pytest_cache/
 eli2/ipad/neuron/*.log
-eli2/ipad/dcr/dcr5_phase*.log
+eli2/ipad/dcr/dcr5_phase1.json
+eli2/ipad/dcr/dcr5_phase2.json
