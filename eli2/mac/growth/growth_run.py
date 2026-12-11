@@ -85,12 +85,12 @@ def w2(args):
     d0 = score(0)
     for d in range(GRID['IDLE']): ep(0, 0, -1, 0, 1)
     return dict(s=s, arm=a, inrange=float(np.mean(inr)), e1=e1, D0=d0, D1000=score(GRID['IDLE']), live=stat(st))
-def job(x): return (w1 if x[0] == 1 else w2)(x[1:])
+def job(x): GRID.update(x[4]); return (w1 if x[0] == 1 else w2)(x[1:4])   # GRID passed explicitly (spawn-safe)
 if __name__ == '__main__':
     mode = sys.argv[1]; NP = int(os.environ.get('NPROC', 4)); S = int(os.environ.get('S', GRID['S'])); seed = int(os.environ.get('SEED', GRID['seed']))
     if mode == 'smoke': S = 1; GRID.update(NTRAIN=100, DQ=(50, 100), DN=100, NFLIP=100, IDLE=100, rep=2); seed = 999_000_000
     print('setup sha256', hashlib.sha256(open(__file__, 'rb').read() + open(os.path.join(HERE, 'tis_body.py'), 'rb').read()).hexdigest(), flush=True)
-    with Pool(NP) as pool: RR = pool.map(job, [(wd, s, a, seed) for a in ARMS for wd in (1, 2) for s in range(S)], chunksize=1)
+    with Pool(NP) as pool: RR = pool.map(job, [(wd, s, a, seed, dict(GRID)) for a in ARMS for wd in (1, 2) for s in range(S)], chunksize=1)
     R1 = {a: [r for r in RR if r['arm'] == a and 'P' in r] for a in ARMS}; R2 = {a: [r for r in RR if r['arm'] == a and 'inrange' in r] for a in ARMS}
     json.dump(dict(W1=R1, W2=R2), open(os.path.join(HERE, f'growth_{mode}.json'), 'w'))
     m = lambda v: f'{np.mean(v):+.3f}±{np.std(v, ddof=1) / np.sqrt(len(v)) if len(v) > 1 else 0:.3f}'
