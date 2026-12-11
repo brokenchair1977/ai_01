@@ -1,0 +1,21 @@
+== turnover (births, deaths, mean population, generations = births / mean population)
+  FLOW      births      1400  deaths      1373  pop  41.0  generations   34.3
+  YOKED     births      3148  deaths      3123  pop  38.4  generations   82.3
+  COPYERR0  births      3658  deaths      3652  pop  21.6  generations  169.0
+  NOWORLD   births         0  deaths         1  pop  15.0  generations    0.0
+== income matching: YOKED lost share 0.074 (range 0.050-0.109); delivered / source FLOW inflow 0.926
+== DECISION RULE (last 20% of H)
+  gi: FLOW - YOKED    4/8 positive, mean -32766512.9 ± 169567783.1 -> not supported
+  gi: FLOW - COPYERR0 6/8 positive, mean -53638615.7 ± 159923925.9 -> not supported
+  gi sign in FLOW: 6/8 positive, mean -53638615.7 ± 159923925.9 -> not supported
+  gi descriptive: FLOW median +905691 | NOWORLD +0
+  gd: FLOW - YOKED    4/8 positive, mean -2484356.5 ± 3496029.8 -> not supported
+  gd: FLOW - COPYERR0 8/8 positive, mean +1683807.5 ± 813540.6 -> SUPPORTED
+  gd descriptive: FLOW median +582395 | NOWORLD +0
+  gk: FLOW - YOKED    3/8 positive, mean -74159535.3 ± 66303830.9 -> not supported
+  gk: FLOW - COPYERR0 8/8 positive, mean +1834578.9 ± 1413831.7 -> not supported
+  gk descriptive: FLOW median +257814 | NOWORLD +0
+== flip-position log (flips per gene, mean per seed; same process in every arm, so a FLOW-only rise against equal flips = selection)
+  gi: FLOW 51.1  YOKED 120.8  COPYERR0 0.0
+  gd: FLOW 58.5  YOKED 129.5  COPYERR0 0.0
+  gk: FLOW 54.4  YOKED 125.0  COPYERR0 0.0
