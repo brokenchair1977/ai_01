@@ -9,3 +9,6 @@
 7. Grow the Queen/genome/cell (or what comes later) that supports the body and synapses. Target: a human-scale mind
    in 64-256 GB of RAM, if ever possible. Connections seem to be key: find out.
 Also: derive first, then test small, then evolve bigger; if it's one vs the other, try both now; never shelve without Brian's OK.
+8. (12-11) Hive design: ELI is a hive of neurons, and possibly a hive within a hive (fractal tiles). Plan for EMBODIMENT now:
+   ELI will live IN the computer (camera, fans, computer control, robot arms). Senses and actions are machine streams,
+   not just words. The LLM is a library or sense (it speaks machine languages too); it is never the controller.
