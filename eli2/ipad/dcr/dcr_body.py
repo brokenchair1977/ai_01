@@ -4,6 +4,10 @@
 #  gmode 4 = YOKED random: per-episode budget ybd[0] of ACTUAL nonzero w changes (from the activity arm, deficit carried by the runner).
 #    Gate opens on random ticks with p = min(1, 1.5 * need / (ticks_left * r_est)), r_est = recency-weighted updates per open tick (halved each episode by the runner);
 #    a hard cap inside the contact loop makes the count never exceed the budget. ybd = [need, upd_sum, open_ticks].
+#  gmode 5 (rung 2a, absolute floor): open if layer fraction > pool avg AND > gq (Q16, a genome constant).
+#  gmode 6 (rung 2b, afferent): open if this tick's excitatory input drive utot > its own running average gst[0] (decay gq, Q16).
+#  gmode 7 (rung 2b, Mac form): open if the number of input-line spikes this tick >= gq.
+#  gst = [afferent running avg, layer-fraction sum, tick count, -]; diagnostics never change dynamics.
 #  dly=1 (DCR delay episode, chat 14 / Mac edit): bg on ALL lines, no ctx cue, NO consequence window (no preserve/erase, no zero-input
 #    t25-34, no action used). gcnt[2] counts actual nonzero w changes (as s0c); gcnt[0] open ticks. No food or reward anywhere (as s0c). Live ELI untouched: this is a copy.
 # STAY0c THRUM body (Mac 12-10): s0_body + a content-free plasticity GATE from outside the body (Queen/genome rhythm).
@@ -65,7 +69,7 @@ def birth(s, seed, G, N):
 
 @njit(cache=True)
 def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pres_out, cons_in, pert, plast, short, kcp, out,
-            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0):
+            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64)):
     """one episode. cons_in: -1 = consequence follows own action; 0 preserve / 1 erase = forced (yoked / calibration).
     short=1: probe (t 0..24 only, no consequence). out: [action, mode, cnt0, cnt1, hpre, hpost, events_25_59, tie]"""
     av, aa, ba, ax, ay, ac, ae = G[0], G[1], G[2], G[3], G[4], G[5], G[6]
@@ -106,6 +110,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
         if t == 35:
             for k in range(KMAX): hpost += h[k]
         e0 = events
+        nin = np.int64(0)
         for n in range(N):
             rl = role[n]
             if 25 <= t < 35 and dly == 0:                                 # consequence: exactly 50 input spikes either way, no background
@@ -115,12 +120,15 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                 if dly == 0 and t < 15 and ((ctx == 0 and rl < 8) or (ctx == 1 and 8 <= rl < 16)): rate += cue
                 if dly == 0 and pert and pstart <= t < pstart + 15 and rl >= 16: rate += cue
                 x[n] = 1 if rng32(seed, s, tick, n) < rate else 0
-            events += x[n]
+            events += x[n]; nin += x[n]
         for k in range(KMAX):
             acc = np.int64(0)
             for n in range(N):
                 if x[n]: acc += Wc[k, n]
             u[k] = acc
+        utot = np.int64(0)
+        for k in range(KMAX):
+            if u[k] > 0: utot += u[k]                                 # afferent drive this tick (excitatory input only)
         touched += KMAX * N
         nsl = np.int64(0)
         for k in range(KMAX): nsl += spl[k]
@@ -149,6 +157,10 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
         if gmode == 1: gop = 1 if ((tick + gq) % gP) < gD else 0        # gq = phase offset for the rhythm
         elif gmode == 2: gop = 1 if rng32(seed, s, tick, 7_200_000) < gq else 0
         elif gmode == 3: gop = 1 if ((nsp << 16) // K) > apl else 0
+        elif gmode == 5: gop = 1 if (((nsp << 16) // K) > apl and ((nsp << 16) // K) > gq) else 0     # DCR rung 2a: ABSOLUTE floor gq (Q16 layer fraction)
+        elif gmode == 6:                                                                           # DCR rung 2b: AFFERENT gate, gq = avg decay (Q16)
+            gop = 1 if utot > gst[0] else 0
+        elif gmode == 7: gop = 1 if nin >= gq else 0                                                 # rung 2b (Mac form): >= gq input spikes this tick
         elif gmode == 4:
             gop = 0
             if pw != 0 and ybd[0] > 0:
@@ -157,6 +169,9 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                 den = (TT - t) * r_est
                 num = (3 * ybd[0]) // 2
                 gop = 1 if num >= den else (1 if rng32(seed, s, tick, 7_300_000) < (num << 32) // den else 0)
+        if gmode == 6:
+            gst[0] = m16(gq, gst[0]) + m16(65536 - gq, utot)          # update AFTER the gate decision
+        gst[1] += (nsp << 16) // K; gst[2] += 1                                                   # diagnostic: layer-fraction sum, ticks (no effect)
         u0 = gcnt[2]
         if pw: gcnt[0] += gop; gcnt[1] += 1
         for j in range(2):
