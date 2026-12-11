@@ -4,3 +4,4 @@ __pycache__/
 eli2/ipad/neuron/*.log
 eli2/ipad/dcr/dcr5_phase1.json
 eli2/ipad/dcr/dcr5_phase2.json
+eli2/ipad/dcr/dcr6_result.json
