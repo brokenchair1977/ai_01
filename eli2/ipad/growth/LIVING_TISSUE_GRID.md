@@ -42,3 +42,12 @@ Entry = (pre k, post j, w Q16, store, stable bit). Start SPARSE: 5% of the 1200 
 
 WINNER = the passing GROW arm with the highest W1 D10000. If GROW_PRES passes and GROW_COIN fails, the run waits for Brian's L3 ruling;
 if both pass, COIN moves on (no ruling needed).
+
+## v1 note (12-11, after the Mac's 1-world read): my constants were wrong
+Pool 24 split over ~tens of eligible contacts gives about 0 per contact per episode, at or below upkeep 1, so the store never reaches 32
+and STABLE = 0 in every arm. GROW decays to -.10; FIXED stays perfect. v1 still runs in full on Aster for the record.
+v2 is OK'd from the grid owner. Tag-and-capture stabilization (Frey & Morris 1997) is biologically faithful. Conditions:
+- constants are picked on SMOKE seeds only (not 138M/139M);
+- the v2 grid is frozen in git BEFORE its full run;
+- all arms and lesions are kept, the no-competition lesion included, together with the PASS rules above;
+- the pool stays FINITE (a conservation law).
