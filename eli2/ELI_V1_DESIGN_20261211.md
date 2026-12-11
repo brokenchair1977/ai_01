@@ -37,3 +37,15 @@ Bit-exact off-switch checks first.
 
 ## Audit asks
 Find anything that is a hidden program, faked smarts, or unbiological without a functional reason. Find missing laws, and cheaper hardware mappings.
+
+## AUDIT v1 (iPad, 12-11) — ACCEPTED, these override the text above
+1. Add a control: random sense codes at the same sparsity. Report ELI transfer minus that control.
+2. NO "potentiate the alternative" when K>2 (it would be a hidden teacher). Depress the chosen output only, or potentiate all non-chosen outputs equally. Test both.
+3. Top-5% and output readout must come from inhibition dynamics only: no host sort or argmax.
+4. Waking is by the tile's own activity threshold, driven by the cue. No host index.
+5. Reconsolidation: the result conflicts. It works under quiet conditions (Mac, .986), but under noise (iPad DCR9) p.05 D10000 gives +.11 vs +.49 for the permanent lock. Default: PERMANENT lock, with growth as the revision path (songbird crystallization). Recon stays a test arm.
+6. E2/E3 are dropped as third factors (non-contingent, OS-timed). E1-type world-contingent events only; E2/E3 are logged.
+7. Law 4b added: fast plasticity on unlocked contacts with H1000 decay plus the activity gate.
+8. Growth is capped by a genome gene (max tiles), plus a later pruning law.
+9. The GPU event word uses a fixed reduction order.
+10. Locked weights are packed to 4-8 bits, with lock bits as a bitset.
