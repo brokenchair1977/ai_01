@@ -16,4 +16,4 @@ Base learning-OFF .2682.
 - KEEPS: Fh 64, 128 pass; Fh 256 at the edge (gap45 POS −.030); **Fh 1024 FAILS** (gap45 NEG −.086). Matches the predicted horizon.
 - **The mechanism prediction FAILED: the awake fraction did not move (.337 for every Fh).** h is not what keeps contacts awake; my
   N7/E3 attribution was wrong. Event form stays exact (0 mismatches, new hashes per row) and stays slower than dense. **PAYS: none.**
-- Decision: the event-form line is shelved on this body. Dense is the shipping form; the floors stay available genes, off by default.
+- Status: **PAUSED: dense ships; event form not faster yet** (not shelved: Brian decides on shelving). The floors stay available genes, off by default.

@@ -7,6 +7,10 @@
 #  gmode 5 (rung 2a, absolute floor): open if layer fraction > pool avg AND > gq (Q16, a genome constant).
 #  gmode 6 (rung 2b, afferent): open if this tick's excitatory input drive utot > its own running average gst[0] (decay gq, Q16).
 #  gmode 7 (rung 2b, Mac form): open if the number of input-line spikes this tick >= gq.
+#  mem = [mode, p1, p2] (DCR rung 3, memory keeping in the CONTACT; MEMORY_KEEPING_DERIVATION.md):
+#    mode 1 M1 LATCH: every p1-th plastic tick each output w moves 1 LSB toward the nearer of two levels w0/2, 3w0/2 (mid w0). Not counted
+#    as a learning update (contact physics, same for a yoked twin). mode 2 M2 CASCADE: visible change dlt >> depth; depth (0..p2) +1 after
+#    p1 same-direction actual changes, -1 after p1 opposite ones (direction flips at depth 0). ms = [depth, run, direction] per contact.
 #  gst = [afferent running avg, layer-fraction sum, tick count, -]; diagnostics never change dynamics.
 #  dly=1 (DCR delay episode, chat 14 / Mac edit): bg on ALL lines, no ctx cue, NO consequence window (no preserve/erase, no zero-input
 #    t25-34, no action used). gcnt[2] counts actual nonzero w changes (as s0c); gcnt[0] open ticks. No food or reward anywhere (as s0c). Live ELI untouched: this is a copy.
@@ -69,7 +73,7 @@ def birth(s, seed, G, N):
 
 @njit(cache=True)
 def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pres_out, cons_in, pert, plast, short, kcp, out,
-            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64)):
+            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64)):
     """one episode. cons_in: -1 = consequence follows own action; 0 preserve / 1 erase = forced (yoked / calibration).
     short=1: probe (t 0..24 only, no consequence). out: [action, mode, cnt0, cnt1, hpre, hpost, events_25_59, tie]"""
     av, aa, ba, ax, ay, ac, ae = G[0], G[1], G[2], G[3], G[4], G[5], G[6]
@@ -208,12 +212,36 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                           + m16(TH[8], m16(xb, cc)) + m16(TH[9], m16(m16(xb, cc), cc)) + m16(TH[15], ek))   # food terms 10-14: food = 0
                     prod = eta * dw; dlt = prod >> 32
                     if (prod & 0xFFFFFFFF) > rng32(seed, s, tick, 1_000_000 + 100_000 * j + k): dlt += 1
+                    if mem[0] == 2:                                           # M2 CASCADE: visible change scaled by 2^-depth
+                        dd = ms[0, j, k]
+                        dlt = (dlt >> dd) if dlt >= 0 else -((-dlt) >> dd)
                     nw = clamp(wk + dlt, 0, 65536)
                     if gmode == 4 and nw != wk:
                         if ybd[0] <= 0: nw = wk                            # hard cap: never exceed the yoked budget
                         else: ybd[0] -= 1
                     dwo[j, wi] += nw - wk; w[j, k] = nw
                     if nw != wk: gcnt[2] += 1                     # ACTUAL weight updates (Codex: match update counts)
+                    if mem[0] == 2 and nw != wk:                          # depth grows on K same-direction changes, falls on K opposite
+                        sg = 1 if nw > wk else -1
+                        if ms[2, j, k] == 0: ms[2, j, k] = sg
+                        if sg == ms[2, j, k]:
+                            ms[1, j, k] = (ms[1, j, k] if ms[1, j, k] > 0 else 0) + 1
+                            if ms[1, j, k] >= mem[1]:
+                                if ms[0, j, k] < mem[2]: ms[0, j, k] += 1
+                                ms[1, j, k] = 0
+                        else:
+                            ms[1, j, k] = (ms[1, j, k] if ms[1, j, k] < 0 else 0) - 1
+                            if ms[1, j, k] <= -mem[1]:
+                                if ms[0, j, k] > 0: ms[0, j, k] -= 1
+                                else: ms[2, j, k] = sg
+                                ms[1, j, k] = 0
+        if mem[0] == 1 and pw != 0 and (tick % mem[1]) == 0:           # M1 LATCH: contact physics, every plastic tick, gate-independent
+            wlo = G[8] >> 1; whi = G[8] + (G[8] >> 1)
+            for j in range(2):
+                for k in range(KMAX):
+                    wk = w[j, k]
+                    if wk > whi or (wk < G[8] and wk > wlo): w[j, k] = wk - 1     # above hi, or in the lower basin: toward the nearer level
+                    elif wk < wlo or (wk >= G[8] and wk < whi): w[j, k] = wk + 1
         if gmode == 4 and pw != 0 and gop != 0: ybd[1] += gcnt[2] - u0; ybd[2] += 1
         touched += KMAX
         for k in range(KMAX): spl[k] = sp[k]
