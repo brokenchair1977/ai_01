@@ -1,0 +1,2 @@
+host {"label": "cloud x86 container (iPad session), NOT the iPad; shared with N9 run", "node": "vm", "os": "Linux", "arch": "x86_64", "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz", "cores": 4, "loadavg_at_start": [5.32, 5.02, 3.6], "python": "3.13.18", "numpy": "2.5.3"}
+setup sha256 02cbb6e1a10f6121225adb438bf8975daa4abf0de376f3284702e3b07ca2a2bf c_q16 1643

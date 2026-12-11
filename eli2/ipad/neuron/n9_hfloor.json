@@ -1,0 +1,89 @@
+{
+ "host": {
+  "label": "cloud x86 container (iPad session), NOT the iPad",
+  "node": "vm",
+  "os": "Linux",
+  "arch": "x86_64",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "loadavg_at_start": [
+   3.71,
+   3.7,
+   2.71
+  ],
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "base": {
+  "on": {
+   "gap45": [
+    0.363,
+    0.805
+   ],
+   "cue10": [
+    0.203,
+    0.742
+   ],
+   "decoy": [
+    0.648,
+    0.922
+   ],
+   "burst": [
+    0.98,
+    0.957
+   ],
+   "cue10_dec": [
+    0.225,
+    0.703
+   ],
+   "base": [
+    1.0,
+    0.98
+   ],
+   "score": 0.7107
+  },
+  "off": {
+   "gap45": [
+    0.0,
+    0.596
+   ],
+   "cue10": [
+    0.0,
+    0.75
+   ],
+   "decoy": [
+    0.0,
+    0.674
+   ],
+   "burst": [
+    0.0,
+    0.596
+   ],
+   "cue10_dec": [
+    0.004,
+    0.553
+   ],
+   "base": [
+    0.037,
+    0.008
+   ],
+   "score": 0.2682
+  },
+  "e3": {
+   "worlds": 48,
+   "trials": 90,
+   "R": 4096,
+   "floor": 1024,
+   "hfloor": 0,
+   "mismatches": 0,
+   "hash_dense": "3c32c307087ebdda9ae6ebedf1ffe2bfb920ad02649da40de4ba4dd3721434a4",
+   "hash_event": "3c32c307087ebdda9ae6ebedf1ffe2bfb920ad02649da40de4ba4dd3721434a4",
+   "awake_contact_fraction": 0.337,
+   "fast_wakes": 1468950,
+   "replay_wakes": 0,
+   "epoch_syncs": 16,
+   "sec_dense": 3.95,
+   "sec_event": 15.06
+  }
+ }
+}
