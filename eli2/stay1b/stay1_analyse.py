@@ -32,7 +32,7 @@ if __name__ == '__main__':
         for X in ('YOKED', 'COPYERR0'):
             print(f'  {g}: FLOW - {X:8s}', rule(F - np.array([late(by[(s, X)], q) for s in seeds]))[1])
         if g == 'gi': print('  gi sign in FLOW:', rule(F)[1])
-        print(f'  {g} descriptive: FLOW median {np.median(F):+.0f} | NOWORLD {np.mean([late(by[(s, "NOWORLD")], q) for s in seeds]):+.0f} | LATE {np.mean([late(by[(s, "LATE")], q) for s in seeds]):+.0f}')
+        print(f'  {g} descriptive: FLOW median {np.median(F):+.0f} | NOWORLD {np.mean([late(by[(s, "NOWORLD")], q) for s in seeds]):+.0f}')
     print('== flip-position log (flips per gene, mean per seed; same process in every arm, so a FLOW-only rise against equal flips = selection)')
     for g, q in GENES.items():
         print(f'  {g}: ' + '  '.join(f'{a} {np.mean([np.array(by[(s, a)]["FL"])[q].sum() for s in seeds]):.1f}' for a in ('FLOW', 'YOKED', 'COPYERR0')))
