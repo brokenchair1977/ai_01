@@ -94,6 +94,8 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
     if etd != 0 and short == 0:
         for j in range(2):
             for k in range(KMAX): elg[j, k] = (elp[j, k] * etd) >> 16
+    cnj = tf[11] if tf.shape[0] > 11 else 0                # CONJUNCTION SENSE (12-11): 1 -> one 6-line block per (temp ctx x RPM band) state,
+                                                           # lines 6c..6c+5, c = 2 ctx + sn2 - 1 (needs sn2 1|2); 0 = separate senses (old, bit-exact)
     sn2 = tf[9] if tf.shape[0] > 9 else 0                  # SECOND SENSE (machine): 1 -> lines 16-19, 2 -> lines 20-23, during t<15
     pnn = tf[7] if tf.shape[0] > 7 else 0                  # PNN lock: 0 off, -1 permanent, N > 0 leaks after N episodes with no erase write
     sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
@@ -147,8 +149,10 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                 x[n] = 0                                         # consequence window: NO input for either action
             else:
                 rate = bg
-                if dly == 0 and t < 15 and ((ctx == 0 and rl < 8) or (ctx == 1 and 8 <= rl < 16)): rate += cue
-                if dly == 0 and t < 15 and sn2 != 0 and ((sn2 == 1 and 16 <= rl < 20) or (sn2 == 2 and 20 <= rl < 24)): rate += cue
+                if cnj == 0:
+                    if dly == 0 and t < 15 and ((ctx == 0 and rl < 8) or (ctx == 1 and 8 <= rl < 16)): rate += cue
+                    if dly == 0 and t < 15 and sn2 != 0 and ((sn2 == 1 and 16 <= rl < 20) or (sn2 == 2 and 20 <= rl < 24)): rate += cue
+                elif dly == 0 and t < 15 and 6 * (2 * ctx + sn2 - 1) <= rl < 6 * (2 * ctx + sn2): rate += cue   # CONJUNCTION code
                 if dly == 0 and pert and pstart <= t < pstart + 15 and rl >= 16: rate += cue
                 x[n] = 1 if rng32(seed, s, tick, n) < rate else 0
             events += x[n]; nin += x[n]
