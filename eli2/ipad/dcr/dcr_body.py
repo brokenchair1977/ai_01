@@ -89,6 +89,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
     TT = 25 if short else Tn
     elg = np.zeros((2, KMAX), np.int64); dsj = np.zeros(2, np.int64); tfS = tf[0]
     fsm = tf[4] if tf.shape[0] > 5 else 0; fsp = tf[5] if tf.shape[0] > 5 else 0
+    rcn = tf[8] if tf.shape[0] > 8 else 0; pak = np.zeros(KMAX, np.int64)   # RECONSOLIDATION: reactivated locked contacts go labile at an erase
     pnn = tf[7] if tf.shape[0] > 7 else 0                  # PNN lock: 0 off, -1 permanent, N > 0 leaks after N episodes with no erase write
     sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
     for t in range(TT):
@@ -113,6 +114,10 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                     for k in range(KMAX):
                         if tf[6] == 1: w[j2, k] = wsl[j2, k]
                         else: wsl[j2, k] = w[j2, k]
+            if mode == 1 and pnn != 0 and rcn != 0:          # retrieval + surprise: an erase unlocks every locked contact whose cell was
+                for j2 in range(2):                          # active in t<25 (reactivated); route (a) below rewrites and relocks the chosen ones
+                    for k in range(KMAX):
+                        if pak[k] != 0: lkb[j2, k] = 0
             if mode == 1 and tfS > 0:                        # ROUTE (a) (Mac pure_body): a physical erase depresses the chosen output's
                 for k in range(KMAX):                        # contacts by tfS x pre-post coincidences (ticks t<25 where cell k AND it spiked)
                     if elg[act, k] > 0:
@@ -265,6 +270,9 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
         if gmode == 4 and pw != 0 and gop != 0: ybd[1] += gcnt[2] - u0; ybd[2] += 1
         touched += KMAX
         for k in range(KMAX): spl[k] = sp[k]
+        if rcn != 0 and t < 25:
+            for k in range(KMAX):
+                if sp[k]: pak[k] = 1
         if t >= 25: ev2 += events - e0
     if short and act < 0:
         if drv[0] > drv[1]: act = 0
