@@ -85,5 +85,230 @@
    "sec_dense": 3.95,
    "sec_event": 15.06
   }
+ },
+ "Fh64": {
+  "on": {
+   "gap45": [
+    0.344,
+    0.795
+   ],
+   "cue10": [
+    0.195,
+    0.758
+   ],
+   "decoy": [
+    0.65,
+    0.928
+   ],
+   "burst": [
+    0.98,
+    0.955
+   ],
+   "cue10_dec": [
+    0.221,
+    0.691
+   ],
+   "base": [
+    1.0,
+    0.979
+   ],
+   "score": 0.708
+  },
+  "e3": {
+   "worlds": 48,
+   "trials": 90,
+   "R": 4096,
+   "floor": 1024,
+   "hfloor": 64,
+   "mismatches": 0,
+   "hash_dense": "2c07541ca729d5928de305a71652b90f4508c3098f05809a54f4871aa8aa80f1",
+   "hash_event": "2c07541ca729d5928de305a71652b90f4508c3098f05809a54f4871aa8aa80f1",
+   "awake_contact_fraction": 0.3372,
+   "fast_wakes": 1469378,
+   "replay_wakes": 0,
+   "epoch_syncs": 16,
+   "sec_dense": 4.18,
+   "sec_event": 6.96
+  }
+ },
+ "Fh128": {
+  "on": {
+   "gap45": [
+    0.348,
+    0.777
+   ],
+   "cue10": [
+    0.197,
+    0.748
+   ],
+   "decoy": [
+    0.639,
+    0.932
+   ],
+   "burst": [
+    0.984,
+    0.953
+   ],
+   "cue10_dec": [
+    0.225,
+    0.705
+   ],
+   "base": [
+    1.0,
+    0.979
+   ],
+   "score": 0.7073
+  },
+  "e3": {
+   "worlds": 48,
+   "trials": 90,
+   "R": 4096,
+   "floor": 1024,
+   "hfloor": 128,
+   "mismatches": 0,
+   "hash_dense": "86053c864944719ea316e3a1cf9ad30274e1eb410283929576dbd64233bbac51",
+   "hash_event": "86053c864944719ea316e3a1cf9ad30274e1eb410283929576dbd64233bbac51",
+   "awake_contact_fraction": 0.3372,
+   "fast_wakes": 1469731,
+   "replay_wakes": 0,
+   "epoch_syncs": 16,
+   "sec_dense": 3.86,
+   "sec_event": 6.56
+  }
+ },
+ "Fh256": {
+  "on": {
+   "gap45": [
+    0.326,
+    0.775
+   ],
+   "cue10": [
+    0.195,
+    0.748
+   ],
+   "decoy": [
+    0.646,
+    0.93
+   ],
+   "burst": [
+    0.984,
+    0.961
+   ],
+   "cue10_dec": [
+    0.215,
+    0.693
+   ],
+   "base": [
+    1.0,
+    0.982
+   ],
+   "score": 0.7046
+  },
+  "e3": {
+   "worlds": 48,
+   "trials": 90,
+   "R": 4096,
+   "floor": 1024,
+   "hfloor": 256,
+   "mismatches": 0,
+   "hash_dense": "07976c37cfbb52e1ccf9767b9ee66dc5d765ae49e0a8763ae8b27a576998be2c",
+   "hash_event": "07976c37cfbb52e1ccf9767b9ee66dc5d765ae49e0a8763ae8b27a576998be2c",
+   "awake_contact_fraction": 0.3374,
+   "fast_wakes": 1470362,
+   "replay_wakes": 0,
+   "epoch_syncs": 16,
+   "sec_dense": 3.97,
+   "sec_event": 6.65
+  }
+ },
+ "Fh1024": {
+  "on": {
+   "gap45": [
+    0.277,
+    0.75
+   ],
+   "cue10": [
+    0.203,
+    0.777
+   ],
+   "decoy": [
+    0.678,
+    0.926
+   ],
+   "burst": [
+    0.986,
+    0.959
+   ],
+   "cue10_dec": [
+    0.238,
+    0.713
+   ],
+   "base": [
+    1.0,
+    0.977
+   ],
+   "score": 0.707
+  },
+  "e3": {
+   "worlds": 48,
+   "trials": 90,
+   "R": 4096,
+   "floor": 1024,
+   "hfloor": 1024,
+   "mismatches": 0,
+   "hash_dense": "3d5d2c654761486e357331a1c055b093fe0f9ac8203fcb8937a3f53ddffaa247",
+   "hash_event": "3d5d2c654761486e357331a1c055b093fe0f9ac8203fcb8937a3f53ddffaa247",
+   "awake_contact_fraction": 0.3385,
+   "fast_wakes": 1474120,
+   "replay_wakes": 0,
+   "epoch_syncs": 16,
+   "sec_dense": 3.97,
+   "sec_event": 6.71
+  }
+ },
+ "E": {
+  "on": {
+   "gap45": [
+    0.432,
+    0.838
+   ],
+   "cue10": [
+    0.205,
+    0.719
+   ],
+   "decoy": [
+    0.646,
+    0.902
+   ],
+   "burst": [
+    0.971,
+    0.939
+   ],
+   "cue10_dec": [
+    0.211,
+    0.662
+   ],
+   "base": [
+    1.0,
+    0.961
+   ],
+   "score": 0.7072
+  },
+  "e3": {
+   "worlds": 48,
+   "trials": 90,
+   "R": 4096,
+   "floor": 0,
+   "hfloor": 0,
+   "mismatches": 0,
+   "hash_dense": "23aa1ec24f0674126ce691ee46157f16013d31bb14e8d5170c6a33a257432dbb",
+   "hash_event": "23aa1ec24f0674126ce691ee46157f16013d31bb14e8d5170c6a33a257432dbb",
+   "awake_contact_fraction": 0.6553,
+   "fast_wakes": 703795,
+   "replay_wakes": 0,
+   "epoch_syncs": 16,
+   "sec_dense": 3.76,
+   "sec_event": 10.46
+  }
  }
 }
