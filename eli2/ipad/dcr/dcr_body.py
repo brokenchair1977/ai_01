@@ -73,7 +73,7 @@ def birth(s, seed, G, N):
 
 @njit(cache=True)
 def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pres_out, cons_in, pert, plast, short, kcp, out,
-            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64), tf=np.zeros(4, np.int64), wsl=np.zeros((2, 600), np.int64)):
+            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64), tf=np.zeros(4, np.int64), wsl=np.zeros((2, 600), np.int64), lkb=np.zeros((2, 600), np.int64)):
     """one episode. cons_in: -1 = consequence follows own action; 0 preserve / 1 erase = forced (yoked / calibration).
     short=1: probe (t 0..24 only, no consequence). out: [action, mode, cnt0, cnt1, hpre, hpost, events_25_59, tie]"""
     av, aa, ba, ax, ay, ac, ae = G[0], G[1], G[2], G[3], G[4], G[5], G[6]
@@ -89,6 +89,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
     TT = 25 if short else Tn
     elg = np.zeros((2, KMAX), np.int64); dsj = np.zeros(2, np.int64); tfS = tf[0]
     fsm = tf[4] if tf.shape[0] > 5 else 0; fsp = tf[5] if tf.shape[0] > 5 else 0
+    pnn = tf[7] if tf.shape[0] > 7 else 0                  # PNN lock: 0 off, -1 permanent, N > 0 leaks after N episodes with no erase write
     sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
     for t in range(TT):
         tick += 1
@@ -115,6 +116,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
             if mode == 1 and tfS > 0:                        # ROUTE (a) (Mac pure_body): a physical erase depresses the chosen output's
                 for k in range(KMAX):                        # contacts by tfS x pre-post coincidences (ticks t<25 where cell k AND it spiked)
                     if elg[act, k] > 0:
+                        if pnn != 0: lkb[act, k] = 1                 # PNN: the erase write locks this contact (fresh)
                         if fsm != 0:                         # FAST/SLOW split: route (a) writes the SLOW weight only; fast part kept
                             fk = w[act, k] - wsl[act, k]; wsl[act, k] = clamp(wsl[act, k] - tfS * elg[act, k], 0, 65536)
                             w[act, k] = clamp(wsl[act, k] + fk, 0, 65536)
@@ -223,7 +225,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                 so = 65536 * spo[j]; yb = sc[4 + j]; cc = sc[6 + j]
                 ek = m16(ae, E[j, k]) + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, yb)) + m16(PH[2], m16(xb, yb)) + m16(PH[3], xk)
                 ek = clamp(ek, -655360, 655360); E[j, k] = ek
-                if pw and gop:
+                if pw and gop and not (pnn != 0 and lkb[j, k] > 0):     # a PNN-locked contact ignores fast plasticity
                     wk = w[j, k]
                     dw = (m16(TH[0], m16(xb, so)) + m16(TH[1], m16(xk, yb)) + m16(TH[2], m16(xb, yb)) + m16(TH[3], xk)
                           + m16(TH[4], xb) + m16(TH[5], so) + m16(TH[6], yb) + m16(TH[7], wk)
@@ -274,6 +276,12 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
             sh = tf[1] - 1
             b_ = tf[2 + j] + ((dsj[j] >> sh) if dsj[j] >= 0 else -((-dsj[j]) >> sh))
             tf[2 + j] = clamp(b_, -1048576, 1048576)
+    if pnn > 0 and short == 0:                             # PNN leak: unlock after pnn episodes with no new erase write
+        for j in range(2):
+            for k in range(KMAX):
+                if lkb[j, k] > 0:
+                    lkb[j, k] += 1
+                    if lkb[j, k] > pnn: lkb[j, k] = 0
     if fsm != 0 and short == 0:                            # w = w_slow + w_fast. 1: fast part decays each episode by Q16 factor fsp
         for j in range(2):                                 # (half-life set by the runner); 2: fast part bounded to +-fsp of w_slow
             for k in range(KMAX):
