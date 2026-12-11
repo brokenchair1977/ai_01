@@ -16,7 +16,7 @@ class Shim:
     @staticmethod
     def episode(*a):
         sl = np.zeros(2, np.int64); L.episode(*a, sl)
-        key = 'dl' if a[38] else 'tr'; ACC[key] += sl; ACC['n' + key] += 1
+        key = 'dl' if a[37] else 'tr'; ACC[key] += sl; ACC['n' + key] += 1
 
 
 R3.Q = Shim
