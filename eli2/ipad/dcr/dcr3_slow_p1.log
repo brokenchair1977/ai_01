@@ -1,35 +1,15 @@
-multiprocessing.pool.RemoteTraceback: 
-"""
-Traceback (most recent call last):
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
-    result = (True, func(*args, **kwds))
-                    ~~~~^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
-    return list(map(*args))
-  File "/home/user/ai_01/eli2/ipad/dcr/dcr3_slowlog.py", line 28, in life
-    r = R3.life(args)
-  File "/home/user/ai_01/eli2/ipad/dcr/dcr3_run.py", line 53, in life
-    counts.append(ep(t, budgets[t] if gm == 4 else 0))
-                  ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/ai_01/eli2/ipad/dcr/dcr3_run.py", line 41, in ep
-    Q.episode(s, seed, G, TH, PH, LUT, N, 0 if dl else cue, bg, role, Wc, w, U, E, sc, ctx, pres, -1, 0, plast, 0, kcp, out,
-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-              GRID['Tn'], 15, 31, 0, dwo, 0, 1, gm, 1, 1, 0, gc, X_RG, ybd, 1 if dl else 0, gst, mem, ms)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/ai_01/eli2/ipad/dcr/dcr3_slowlog.py", line 19, in episode
-    key = 'dl' if a[38] else 'tr'; ACC[key] += sl; ACC['n' + key] += 1
-                  ~^^^^
-ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
-"""
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/user/ai_01/eli2/ipad/dcr/dcr3_slowlog.py", line 46, in <module>
-    V = pool.map(life, [(s, a, seed, budgets[s] if budgets else None, base) for s in range(S)])
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 367, in map
-    return self._map_async(func, iterable, mapstar, chunksize).get()
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
-  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 774, in get
-    raise self._value
-ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+M1_LP1_none {"flips_per_ep_tr": 0.738, "flips_per_ep_dl": 0.218, "depth_per_ep_tr": 0.0, "depth_per_ep_dl": 0.0}
+M1_LP8_none {"flips_per_ep_tr": 4.418, "flips_per_ep_dl": 23.247, "depth_per_ep_tr": 0.0, "depth_per_ep_dl": 0.0}
+M1_LP64_none {"flips_per_ep_tr": 7.452, "flips_per_ep_dl": 30.396, "depth_per_ep_tr": 0.0, "depth_per_ep_dl": 0.0}
+M2_K4_none {"flips_per_ep_tr": 0.0, "flips_per_ep_dl": 0.0, "depth_per_ep_tr": 85.809, "depth_per_ep_dl": 15.961}
+M2_K8_none {"flips_per_ep_tr": 0.0, "flips_per_ep_dl": 0.0, "depth_per_ep_tr": 44.011, "depth_per_ep_dl": 4.612}
+M2_K16_none {"flips_per_ep_tr": 0.0, "flips_per_ep_dl": 0.0, "depth_per_ep_tr": 21.836, "depth_per_ep_dl": 2.406}
+M2_K64_none {"flips_per_ep_tr": 0.0, "flips_per_ep_dl": 0.0, "depth_per_ep_tr": 3.526, "depth_per_ep_dl": 1.849}
+M1_LP1_act {"flips_per_ep_tr": 0.271, "flips_per_ep_dl": 0.006, "depth_per_ep_tr": 0.0, "depth_per_ep_dl": 0.0}
+M1_LP8_act {"flips_per_ep_tr": 1.773, "flips_per_ep_dl": 34.948, "depth_per_ep_tr": 0.0, "depth_per_ep_dl": 0.0}
+M1_LP64_act {"flips_per_ep_tr": 5.643, "flips_per_ep_dl": 39.363, "depth_per_ep_tr": 0.0, "depth_per_ep_dl": 0.0}
+M2_K4_act {"flips_per_ep_tr": 0.0, "flips_per_ep_dl": 0.0, "depth_per_ep_tr": 81.866, "depth_per_ep_dl": 5.564}
+M2_K8_act {"flips_per_ep_tr": 0.0, "flips_per_ep_dl": 0.0, "depth_per_ep_tr": 43.192, "depth_per_ep_dl": 1.645}
+M2_K16_act {"flips_per_ep_tr": 0.0, "flips_per_ep_dl": 0.0, "depth_per_ep_tr": 16.545, "depth_per_ep_dl": 0.485}
+M2_K64_act {"flips_per_ep_tr": 0.0, "flips_per_ep_dl": 0.0, "depth_per_ep_tr": 1.691, "depth_per_ep_dl": 8.082}
+replay mismatches vs frozen run: 0

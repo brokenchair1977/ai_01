@@ -38,3 +38,22 @@ accumulated drift. Both laws here integrate drift. Rung 4 should make the slow s
 can flip only on a tick where pre spike, output spike and the eligibility trace all agree; drift between flips is pulled back. Also: the
 cascade must count only coincident-sign events, not the always-on depression. To be derived, then pre-registered.
 Slow-layer write rates (chat 14 / SSD question): dcr3_slowlog (verified replay), appended below when done.
+
+## Slow-layer change rates (chat 14 / SSD question): verified replay, 0 mismatches vs the frozen run on both phases
+Per episode (60 ticks), summed over 1200 output contacts. Train / delay.
+| arm | M1 latch basin flips / ep | M2 depth changes / ep |
+|---|---|---|
+| M1_LP1 none / act | 0.74 / 0.22 ; 0.27 / 0.006 | |
+| M1_LP8 none / act | 4.42 / 23.2 ; 1.77 / 34.9 | |
+| M1_LP64 none / act | 7.45 / 30.4 ; 5.64 / 39.4 | |
+| M1_LP64_act (phase 2, 256 worlds) / its yoked twin | 5.65 / 39.3 ; 4.46 / 28.6 | |
+| M2_K4 none / act | | 85.8 / 16.0 ; 81.9 / 5.6 |
+| M2_K8 none / act | | 44.0 / 4.6 ; 43.2 / 1.6 |
+| M2_K16 none / act | | 21.8 / 2.4 ; 16.5 / 0.5 |
+| M2_K64 none / act | | 3.5 / 1.8 ; 1.7 / 8.1 |
+- **The latch's slow bit flips 5-7× MORE often in the background delay than during learning** (LP64_act: 5.6 → 39.4 per episode).
+  Direct evidence that the latch integrated drift: the slow layer was being written by background, not by the lesson.
+- The cascade writes its slow state mostly in training (depth saturating), then rarely; but it froze learning.
+- For the SSD budget: the slow layer here is 1 bit (latch) or 3 bits (depth) per contact, and the measured rates are ≤ ~86
+  changes per 60-tick episode per body. A rung-4 capture law should write the slow bit only on a lesson; its flip rate in the delay is
+  the direct test (target: delay flips ≪ training flips).

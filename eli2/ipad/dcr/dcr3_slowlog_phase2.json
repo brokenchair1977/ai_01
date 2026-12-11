@@ -1,0 +1,17 @@
+{
+ "mismatches": 0,
+ "slow": {
+  "M1_LP64_act": {
+   "flips_per_ep_tr": 5.65428125,
+   "flips_per_ep_dl": 39.25162890625,
+   "depth_per_ep_tr": 0.0,
+   "depth_per_ep_dl": 0.0
+  },
+  "M1_LP64_act_yoked": {
+   "flips_per_ep_tr": 4.4573671875,
+   "flips_per_ep_dl": 28.556890190559507,
+   "depth_per_ep_tr": 0.0,
+   "depth_per_ep_dl": 0.0
+  }
+ }
+}

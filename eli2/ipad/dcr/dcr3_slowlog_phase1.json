@@ -1,0 +1,89 @@
+{
+ "mismatches": 0,
+ "slow": {
+  "M1_LP1_none": {
+   "flips_per_ep_tr": 0.738203125,
+   "flips_per_ep_dl": 0.218109375,
+   "depth_per_ep_tr": 0.0,
+   "depth_per_ep_dl": 0.0
+  },
+  "M1_LP8_none": {
+   "flips_per_ep_tr": 4.418296875,
+   "flips_per_ep_dl": 23.247015625,
+   "depth_per_ep_tr": 0.0,
+   "depth_per_ep_dl": 0.0
+  },
+  "M1_LP64_none": {
+   "flips_per_ep_tr": 7.4515,
+   "flips_per_ep_dl": 30.396140625,
+   "depth_per_ep_tr": 0.0,
+   "depth_per_ep_dl": 0.0
+  },
+  "M2_K4_none": {
+   "flips_per_ep_tr": 0.0,
+   "flips_per_ep_dl": 0.0,
+   "depth_per_ep_tr": 85.8094375,
+   "depth_per_ep_dl": 15.961203125
+  },
+  "M2_K8_none": {
+   "flips_per_ep_tr": 0.0,
+   "flips_per_ep_dl": 0.0,
+   "depth_per_ep_tr": 44.011,
+   "depth_per_ep_dl": 4.61175
+  },
+  "M2_K16_none": {
+   "flips_per_ep_tr": 0.0,
+   "flips_per_ep_dl": 0.0,
+   "depth_per_ep_tr": 21.836171875,
+   "depth_per_ep_dl": 2.405859375
+  },
+  "M2_K64_none": {
+   "flips_per_ep_tr": 0.0,
+   "flips_per_ep_dl": 0.0,
+   "depth_per_ep_tr": 3.52596875,
+   "depth_per_ep_dl": 1.849390625
+  },
+  "M1_LP1_act": {
+   "flips_per_ep_tr": 0.2705625,
+   "flips_per_ep_dl": 0.005921875,
+   "depth_per_ep_tr": 0.0,
+   "depth_per_ep_dl": 0.0
+  },
+  "M1_LP8_act": {
+   "flips_per_ep_tr": 1.77328125,
+   "flips_per_ep_dl": 34.947609375,
+   "depth_per_ep_tr": 0.0,
+   "depth_per_ep_dl": 0.0
+  },
+  "M1_LP64_act": {
+   "flips_per_ep_tr": 5.643484375,
+   "flips_per_ep_dl": 39.3628125,
+   "depth_per_ep_tr": 0.0,
+   "depth_per_ep_dl": 0.0
+  },
+  "M2_K4_act": {
+   "flips_per_ep_tr": 0.0,
+   "flips_per_ep_dl": 0.0,
+   "depth_per_ep_tr": 81.865953125,
+   "depth_per_ep_dl": 5.56428125
+  },
+  "M2_K8_act": {
+   "flips_per_ep_tr": 0.0,
+   "flips_per_ep_dl": 0.0,
+   "depth_per_ep_tr": 43.192296875,
+   "depth_per_ep_dl": 1.64484375
+  },
+  "M2_K16_act": {
+   "flips_per_ep_tr": 0.0,
+   "flips_per_ep_dl": 0.0,
+   "depth_per_ep_tr": 16.54453125,
+   "depth_per_ep_dl": 0.484609375
+  },
+  "M2_K64_act": {
+   "flips_per_ep_tr": 0.0,
+   "flips_per_ep_dl": 0.0,
+   "depth_per_ep_tr": 1.691078125,
+   "depth_per_ep_dl": 8.081703125
+  }
+ }
+}
