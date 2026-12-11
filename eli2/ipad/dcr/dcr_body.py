@@ -73,7 +73,7 @@ def birth(s, seed, G, N):
 
 @njit(cache=True)
 def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pres_out, cons_in, pert, plast, short, kcp, out,
-            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64)):
+            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64), tf=np.zeros(4, np.int64)):
     """one episode. cons_in: -1 = consequence follows own action; 0 preserve / 1 erase = forced (yoked / calibration).
     short=1: probe (t 0..24 only, no consequence). out: [action, mode, cnt0, cnt1, hpre, hpost, events_25_59, tie]"""
     av, aa, ba, ax, ay, ac, ae = G[0], G[1], G[2], G[3], G[4], G[5], G[6]
@@ -87,6 +87,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
     cnt = np.zeros(2, np.int64); drv = np.zeros(2, np.int64); spo = np.zeros(2, np.int64)
     act, mode, hpre, hpost, ev2, tie = -1, -1, 0, 0, 0, 0
     TT = 25 if short else Tn
+    elg = np.zeros((2, KMAX), np.int64); dsj = np.zeros(2, np.int64); tfS = tf[0]
     sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
     for t in range(TT):
         tick += 1
@@ -105,6 +106,9 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                     h[k] = 0; v[k] = 0; xbar[k] = 0; spl[k] = 0
                 else:                                        # PRESERVE: the same 600 writes, each writing the value already there
                     h[k] = h[k]; v[k] = v[k]; xbar[k] = xbar[k]; spl[k] = spl[k]
+            if mode == 1 and tfS > 0:                        # ROUTE (a) (Mac pure_body): a physical erase depresses the chosen output's
+                for k in range(KMAX):                        # contacts by tfS x pre-post coincidences (ticks t<25 where cell k AND it spiked)
+                    if elg[act, k] > 0: w[act, k] = clamp(w[act, k] - tfS * elg[act, k], 0, 65536)
             touched += KMAX
             if ez:
                 for k in range(KMAX): E[0, k] = 0; E[1, k] = 0
@@ -184,11 +188,15 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                 if sp[k]: uo += w[j, k]
             idx = uo >> 8
             fo = LUT[idx] if idx <= 16383 else LUT[16383] + m16(G[9], uo - (16383 << 8))
+            if tf[1] != 0: fo += tf[2 + j]                    # ROUTE (b): the output unit's own slow excitability state
             vo = m16(av, sc[j]) + fo
             s_ = 1 if vo > 65536 + sc[2 + j] else 0
             if s_: vo = 0
             sc[j] = vo; sc[2 + j] = m16(aa, sc[2 + j]) + m16(ba, s_ * 65536); spo[j] = s_
             events += s_
+            if t < 25 and s_ and tfS > 0:
+                for k in range(KMAX):
+                    if sp[k]: elg[j, k] += 1
             if t < 25: cnt[j] += s_; drv[j] += fo
             else: so2[j] += s_; dr2[j] += fo
             if 35 <= t < pstart: fr[j] += s_
@@ -219,7 +227,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                     if gmode == 4 and nw != wk:
                         if ybd[0] <= 0: nw = wk                            # hard cap: never exceed the yoked budget
                         else: ybd[0] -= 1
-                    dwo[j, wi] += nw - wk; w[j, k] = nw
+                    dwo[j, wi] += nw - wk; w[j, k] = nw; dsj[j] += nw - wk
                     if nw != wk: gcnt[2] += 1                     # ACTUAL weight updates (Codex: match update counts)
                     if mem[0] == 2 and nw != wk:                          # depth grows on K same-direction changes, falls on K opposite
                         sg = 1 if nw > wk else -1
@@ -251,6 +259,11 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
         elif drv[1] > drv[0]: act = 1
         else:
             act = 1 if rng32(seed, s, tick, 7_000_000) < 2147483648 else 0; tie = 1
+    if tf[1] != 0 and plast != 0:                          # ROUTE (b): per-output slow state integrates its own contacts' net learned change
+        for j in range(2):                                 # (population sum, one number per output unit), gain 2^-(tf[1]-1); never decays
+            sh = tf[1] - 1
+            b_ = tf[2 + j] + ((dsj[j] >> sh) if dsj[j] >= 0 else -((-dsj[j]) >> sh))
+            tf[2 + j] = clamp(b_, -1048576, 1048576)
     sc[8], sc[9], sc[10], sc[11] = apl, tick, events, touched
     out[0], out[1], out[2], out[3], out[4], out[5], out[6], out[7] = act, mode, cnt[0], cnt[1], hpre, hpost, ev2, tie
     if act >= 0:
@@ -258,7 +271,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
         out[14], out[15], out[16], out[17] = yb35[act], yb35[1 - act], fr[act], fr[1 - act]
 
 @njit(cache=True)
-def probe(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, pres_out, cleared, base_tick, nrep, res, X=np.zeros(2, np.int64)):
+def probe(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, pres_out, cleared, base_tick, nrep, res, X=np.zeros(2, np.int64), tf=np.zeros(4, np.int64)):
     """independent frozen-learning free-choice probes from a snapshot (current transient state, or cleared transient state).
     cleared: 0 = current state; 1 = transient state cleared (v, h, sp, spl, xbar, E, output/pool scalars); 2 = also dth reset
     (only learned weights and wiring remain). Each probe trial restarts from the same snapshot at a fixed tick (identical inputs
@@ -273,6 +286,6 @@ def probe(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, pres_out, 
                     U2[0, k] = 0; U2[2, k] = 0; U2[3, k] = 0; U2[4, k] = 0; U2[5, k] = 0; E2[0, k] = 0; E2[1, k] = 0
                 for i in range(9): sc2[i] = 0
             sc2[9] = base_tick + ctx * 100_000 + rep * 1000
-            episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w2, U2, E2, sc2, ctx, pres_out, 0, 0, 0, 1, kcp, out, 25, 35, 31, 0, dwo, 0, 1, 0, 1, 1, 0, np.zeros(3, np.int64), X)
+            episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w2, U2, E2, sc2, ctx, pres_out, 0, 0, 0, 1, kcp, out, 25, 35, 31, 0, dwo, 0, 1, 0, 1, 1, 0, np.zeros(3, np.int64), X, np.zeros(3, np.int64), 0, np.zeros(4, np.int64), np.zeros(3, np.int64), np.zeros((3, 2, 600), np.int64), tf)
             if out[0] == pres_out: res[ctx] += 1
             res[2 + ctx] += out[7]

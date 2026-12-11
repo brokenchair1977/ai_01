@@ -1,7 +1,8 @@
 # DCR rung 5 — route (a), erase as a third factor: PRE-REGISTRATION ONLY
 
-Status: HELD. Nothing is ported into dcr_body.py, and nothing runs until Brian decides whether
-erase-as-third-factor fits within "no reward". This file only fixes the test in advance.
+Status: RUNNING. Brian 12-11: "Try both and what wins moves on, others are notes." Route (a) and route (b) run side by side.
+The route (a) port is bit-exact to the Mac's pure_body (dcr5_check.py: 8/8 MATCH, S 64/128, plastic 1/0). The old
+port check dcr_check.py still gives 6/6 MATCH with tf off. Runner: dcr5_run.py (its header holds the final frozen grid).
 Host for any later run: cloud x86 Xeon, 4 vCPU (NOT the iPad).
 
 ## Source
@@ -42,3 +43,15 @@ Seeds are fresh: phase 1 uses 127M with S=64 worlds; phase 2 uses 128M with S=25
 - Separately reported, not part of the pass: whether the effect still holds with the RG dense fast layer
   on (the Mac predicts it inverts).
 - Fail or pass, both get reported, and the result is never shelved without Brian's OK.
+
+## Grid as frozen at launch (supersedes the grid above where they differ)
+- ROUTE (b), per-output slow state: each output unit keeps one integer b[j], added to its own drive every tick.
+  At the end of each plastic episode, b[j] += (sum over its 600 contacts of the actual learned dw) >> (tf1-1), clamped to +-2^20.
+  It never decays and reads no erase, reward or context. tf1 in {1, 4}, with the fast layer none or act.
+- A+B: S64 with b4, fast layer none or act.
+- Refs (lesions, tf = 0): fast off, none, act.
+- Phase 1: S=64, seeds 127M, every row with a quiet delay. Picks = the best A, best B and best AB row by D1000.
+- Phase 2: S=256, seeds 128M. Picks + refs; YOKED twin per pick (forced erase schedule from world (s+1)%S);
+  non-contingent delay branches p in {.05, .20, .50} from the D0 state.
+- PASS per pick: D1000 >= +.30; cont-yoked >= +.25 with the 95% bootstrap CI > 0; matching lesion ref |D1000| <= .05.
+- WINNER = the passing pick with the highest D1000. It moves on; every other row is a note.
