@@ -107,6 +107,11 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                     h[k] = 0; v[k] = 0; xbar[k] = 0; spl[k] = 0
                 else:                                        # PRESERVE: the same 600 writes, each writing the value already there
                     h[k] = h[k]; v[k] = v[k]; xbar[k] = xbar[k]; spl[k] = spl[k]
+            if mode == 1 and fsm != 0 and tf.shape[0] > 6 and tf[6] != 0:   # LOCK-IN at an erase (all contacts): 1 RESET w_fast to 0;
+                for j2 in range(2):                                          # 2 CONSOLIDATE: w_slow takes the whole weight, w_fast = 0
+                    for k in range(KMAX):
+                        if tf[6] == 1: w[j2, k] = wsl[j2, k]
+                        else: wsl[j2, k] = w[j2, k]
             if mode == 1 and tfS > 0:                        # ROUTE (a) (Mac pure_body): a physical erase depresses the chosen output's
                 for k in range(KMAX):                        # contacts by tfS x pre-post coincidences (ticks t<25 where cell k AND it spiked)
                     if elg[act, k] > 0:
