@@ -1,0 +1,8 @@
+DEP            train 0.431 (E1 551.2) | frozen B 0.418±0.015 | C 0.433±0.014  FAIL
+DEP_OTHER      train 0.943 (E1 164.5) | frozen B 0.931±0.031 | C 0.924±0.033  PASS
+DEP_PRES       train 0.982 (E1  60.0) | frozen B 0.973±0.019 | C 0.974±0.021  PASS
+DEP_BOTH       train 0.986 (E1  56.2) | frozen B 0.992±0.004 | C 0.994±0.002  PASS
+DEP_ctx        train 0.484 (E1 515.3) | frozen B 0.418±0.022 | C 0.457±0.024  FAIL
+DEP_OTHER_ctx  train 0.964 (E1  82.0) | frozen B 0.965±0.020 | C 0.962±0.024  PASS
+DEP_PRES_ctx   train 0.984 (E1  33.2) | frozen B 0.974±0.018 | C 0.979±0.015  PASS
+DEP_BOTH_ctx   train 0.981 (E1  34.6) | frozen B 0.992±0.004 | C 0.994±0.002  PASS
