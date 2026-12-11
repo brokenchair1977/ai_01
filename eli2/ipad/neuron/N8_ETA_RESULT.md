@@ -27,3 +27,10 @@ RG learning-OFF .2704.
   cuts at matched updates do not. So timing carries information only when the gate follows the body's activity, not a fixed clock.
 - My as-needed (spike|food) gate also changed WHAT is learned (memory ↔ rejection), unlike the clock. Consistent picture:
   **the Queen supplies the slots, but WHEN to consolidate must be read off the body's state**, never scripted content.
+
+## UPDATE 12-10 late (Aster, relayed): η ×.75 is NOT cleared
+- Holdout on Aster (1024 worlds, seeds 116M): passes, ≥ RG on most rows (replicates this grid).
+- EQ2: profile ≈ RG; one shift (post-reversal-early master − yoked cur +.043 → −.001).
+- **AGE BENCH (64 bodies, seeds 68M): POS aged-vs-newborn margin −.49 ± .05 vs RG −.20 ± .03 (~5 SE worse); NEG −.19 vs −.13.**
+  A slower learner wins on fresh holdout but OLD bodies relearn reversals worse than newborns.
+- Shipping η stays. Lesson for the iPad grids: fresh-body holdout alone over-rates a lower η; the age bench must be part of any η rule.
