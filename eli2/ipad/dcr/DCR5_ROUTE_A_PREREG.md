@@ -5,7 +5,7 @@ erase-as-third-factor fits within "no reward". This file only fixes the test in 
 Host for any later run: cloud x86 Xeon, 4 vCPU (NOT the iPad).
 
 ## Source
-The Mac's route (a) (from_mac/route_a/, relayed by chat 14; the files are not on this branch yet):
+The Mac's route (a) (now on this branch: eli2/mac/route_a/pure_body.py, commit 96e560a):
 the world's physical erase depresses the chosen output's contacts by S x (pre-post coincidences).
 Mac findings to replicate on the iPad body:
 - about 2 contingent erases take D0 to 96/96 in every world, and quiet D1000 stays at 96;
@@ -14,8 +14,10 @@ Mac findings to replicate on the iPad body:
 - dense fast plasticity during the delay inverts the effect.
 
 ## Rule on this body (to port exactly, once the Mac code is readable)
-At each erase event in the consequence window, for the output chosen in that episode:
-w[j,k] -= S * c[j,k], where c[j,k] is the pre-post coincidence count in the episode's eligibility span.
+Exactly as in pure_body.py: at an erase (h, v, xbar and last spike set to 0; w, claws and dth untouched),
+each contact k of the CHOSEN output is set to w[act,k] = clamp(w[act,k] - tfS*elg[act,k], 0, 65536),
+where elg = the number of ticks t<25 in which cell k AND that output both spiked. tfS = 0 means off.
+No reward, score or context is read.
 Integer arithmetic and a new fingerprint, as always. The port is checked bit-exact against
 dcr_body with route (a) off (dcr_check 6/6).
 
