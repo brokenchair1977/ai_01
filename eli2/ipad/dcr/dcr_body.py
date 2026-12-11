@@ -96,6 +96,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
             for k in range(KMAX): elg[j, k] = (elp[j, k] * etd) >> 16
     cnj = tf[11] if tf.shape[0] > 11 else 0                # CONJUNCTION SENSE (12-11): 1 -> one 6-line block per (temp ctx x RPM band) state,
                                                            # lines 6c..6c+5, c = 2 ctx + sn2 - 1 (needs sn2 1|2); 0 = separate senses (old, bit-exact)
+    apl_ = tf[12] if tf.shape[0] > 12 else 0               # ROUTE (a+) bitmask: 1 +other at erase, 2 +chosen at preserve (see erase block)
     sn2 = tf[9] if tf.shape[0] > 9 else 0                  # SECOND SENSE (machine): 1 -> lines 16-19, 2 -> lines 20-23, during t<15
     pnn = tf[7] if tf.shape[0] > 7 else 0                  # PNN lock: 0 off, -1 permanent, N > 0 leaks after N episodes with no erase write
     sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
@@ -133,6 +134,11 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                             fk = w[act, k] - wsl[act, k]; wsl[act, k] = clamp(wsl[act, k] - tfS * elg[act, k], 0, 65536)
                             w[act, k] = clamp(wsl[act, k] + fk, 0, 65536)
                         else: w[act, k] = clamp(w[act, k] - tfS * elg[act, k], 0, 65536)
+            if tfS > 0 and apl_ != 0:                        # ROUTE (a+) (12-11, c0; off = bit-exact). Same contacts, same tfS x elg[act] amount:
+                for k in range(KMAX):                        # bit 1 (+other): at an erase the UNCHOSEN output's contact k gains what the chosen lost;
+                    if elg[act, k] > 0:                      # bit 2 (+pres): at a preserve the CHOSEN output's contact k gains it (not-erased read)
+                        if mode == 1 and (apl_ & 1): w[1 - act, k] = clamp(w[1 - act, k] + tfS * elg[act, k], 0, 65536)
+                        if mode == 0 and (apl_ & 2): w[act, k] = clamp(w[act, k] + tfS * elg[act, k], 0, 65536)
             touched += KMAX
             if ez:
                 for k in range(KMAX): E[0, k] = 0; E[1, k] = 0
