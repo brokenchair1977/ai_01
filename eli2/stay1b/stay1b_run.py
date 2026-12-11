@@ -48,7 +48,7 @@ def runall(seeds, H, Hd, nproc):
     return R
 def digest(R): return hashlib.sha256(json.dumps(R, sort_keys=True).encode()).hexdigest()
 if __name__ == '__main__':
-    files = ['stay1_run.py', 'stay1_arena.py', 'stay1_seed.py']
+    files = ['stay1b_run.py', 'stay1_arena.py', 'stay1_seed.py']
     print('setup sha256', hashlib.sha256(b''.join(open(os.path.join(HERE, f), 'rb').read() for f in files)).hexdigest(), flush=True)
     os.environ['NUMBA_NUM_THREADS'] = str(GRID['threads'])
     cmd = sys.argv[1]

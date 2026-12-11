@@ -11,4 +11,4 @@ FULL RUN: ECON=3, seeds 920_000 + 11i (8), H 2M, arms FLOW, YOKED (replays seed 
 analysis as STAY1 (stay1_analyse.py). Pre-registered (with chat 13): turnover (generations), K trajectory, FLOW-vs-YOKED gene divergence;
 any dormant equilibrium is reported, not patched. Known limit (s1b_wearcheck.py): in this world income depends on w MAGNITUDE only
 (permuting w costs nothing; plasticity with income restores the level), so STAY1b can select a response level, never a memory.
-setup sha256 1c297da10d5b6d62476007e19579de6713914cc2b5859f53cabe8188ebf9fc4b
+setup sha256 a1239562ff2085ad2c9ad92b2c9af9e80b12ed28282ae8e3e158244c9a528af3 (v1.0.1: fixed the setup-hash file list, which named stay1_run.py; the first queued run exited before any simulation)
