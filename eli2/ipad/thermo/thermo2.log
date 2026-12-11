@@ -1,0 +1,6 @@
+host {"label": "unlabelled (set ELI_HOST_LABEL)", "node": "vm", "os": "Linux", "arch": "x86_64", "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz", "cores": 4, "loadavg_at_start": [0.84, 0.72, 0.31], "python": "3.13.18", "numpy": "2.5.3"}
+setup sha256 167427f723815a6d4d945e7a4663bd13c8d78b3900dccc053604cdc682a22bfd
+ref_off           train in-range 0.441 (E1 549.9) | frozen new-load B 0.431±0.031 | after idle, new-load C 0.440±0.032
+A32_off           train in-range 0.560 (E1 398.2) | frozen new-load B 0.584±0.029 | after idle, new-load C 0.575±0.026
+A32_off_tempOnly  train in-range 0.564 (E1 418.1) | frozen new-load B 0.579±0.030 | after idle, new-load C 0.617±0.029
+A32_act_H1000     train in-range 0.428 (E1 547.4) | frozen new-load B 0.461±0.033 | after idle, new-load C 0.402±0.027
