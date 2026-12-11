@@ -19,6 +19,7 @@ GRID = dict(seed=137_000_000, S=32, NTRAIN=1000, TEST=300, IDLE=1000, cue=.3, bg
 TD = lambda H: int(round(65536 * 2 ** (-1 / H)))
 ROWS = {'ref_off': (0, 0, 0, 0, 1, 0), 'A32_off_noTrace': (32, 0, 0, 0, 1, 0), 'A32_off_tr1': (32, 0, 0, 0, 1, TD(1)),
         'A32_off_tr2': (32, 0, 0, 0, 1, TD(2)), 'A32_off_tr4': (32, 0, 0, 0, 1, TD(4)), 'A32_off_tr2_tempOnly': (32, 0, 0, 0, 0, TD(2))}   # (+ trace decay)
+ROWS['A32_off_tr8'] = (32, 0, 0, 0, 1, TD(8))                                   # Mac c0: H8 arm added on chat 14's order (frozen rows unchanged)
 
 
 def life(args):
