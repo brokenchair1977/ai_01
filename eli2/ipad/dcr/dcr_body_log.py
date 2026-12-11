@@ -1,5 +1,6 @@
 # LOGGING-ONLY COPY of dcr_body.py for DCR rung 3 (chat 14 request 12-11): counts slow-layer changes into slow[0] (M1 latch basin
-# flips: sign of w - w0 changes, from learning or latch) and slow[1] (M2 depth changes). Dynamics identical; verified by replay match.
+# flips: sign of w - w0 changes, from learning or latch) and slow[1] (M2 depth changes); dwl[j, t, k] logs each tick's learned dw
+# (rung-4 viability, chat 14 / Mac). Dynamics identical; verified by replay match.
 # DCR v0 body (iPad session 12-11): a COPY of Mac STAY0c s0c_body.py (commit 4df4596) with three additions, all OFF by default
 # (bit-exact to s0c_body at X=0, gmode<=3: checked by dcr_check.py):
 #  X = [rst, gl] (Q16): the RG cell law from eli2/ipad/neuron (N4 input-reset of h, N5a plateau-gated eligibility xb + gl*h, learning only).
@@ -75,7 +76,7 @@ def birth(s, seed, G, N):
 
 @njit(cache=True)
 def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pres_out, cons_in, pert, plast, short, kcp, out,
-            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64), slow=np.zeros(2, np.int64)):
+            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64), slow=np.zeros(2, np.int64), dwl=np.zeros((2, 60, 600), np.int64)):
     """one episode. cons_in: -1 = consequence follows own action; 0 preserve / 1 erase = forced (yoked / calibration).
     short=1: probe (t 0..24 only, no consequence). out: [action, mode, cnt0, cnt1, hpre, hpost, events_25_59, tie]"""
     av, aa, ba, ax, ay, ac, ae = G[0], G[1], G[2], G[3], G[4], G[5], G[6]
@@ -221,7 +222,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                     if gmode == 4 and nw != wk:
                         if ybd[0] <= 0: nw = wk                            # hard cap: never exceed the yoked budget
                         else: ybd[0] -= 1
-                    dwo[j, wi] += nw - wk; w[j, k] = nw
+                    dwo[j, wi] += nw - wk; w[j, k] = nw; dwl[j, t, k] += nw - wk
                     if mem[0] == 1 and ((wk >= G[8]) != (nw >= G[8])): slow[0] += 1
                     if nw != wk: gcnt[2] += 1                     # ACTUAL weight updates (Codex: match update counts)
                     if mem[0] == 2 and nw != wk:                          # depth grows on K same-direction changes, falls on K opposite
