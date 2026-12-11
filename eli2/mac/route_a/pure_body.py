@@ -1,0 +1,232 @@
+# ROUTE (a) THIRD FACTOR (Mac 12-10): the world's ERASE (a physical wipe of every cell's transient state) is a rare, big, local event.
+# At an erase, each contact of the CHOSEN output is depressed by tfS * elig, elig = # ticks t<25 where that cell AND that output spiked
+# together (pre-post coincidence). tfS = gene (0 = off, bit-exact with the parent body). No reward, score or context is read.
+# cons_in == 1 now also forces an erase when cue == 0 (non-contingent erases for the robustness delay).
+# DCR gate closures (Mac 12-10), copy of Codex pure_body + Mac timing log. gmode 5 = ABSOLUTE floor: burst > apl + gq AND layer
+# rate (nsp<<16)//K > gP (gP = floor gene, Q16). gmode 6 = AFFERENT: open only if this tick's input spike count xin >= gP (gene).
+# Both content-free: no context, action, consequence or score is read.
+# STAY0c THRUM body (Mac 12-10): s0_body + a content-free plasticity GATE from outside the body (Queen/genome rhythm).
+# gmode 0 none | 1 rhythm (tick % gP) < gD | 2 random, P(open) = gq | 3 activity: open when this tick's layer fraction > recent pool avg.
+# gcnt[2] counts actual (non-zero) weight changes. The gate carries timing only; it never reads context, action, consequence or any score. gcnt[0] += open ticks while plastic.
+# STAY0a body (Mac, 12-10) = EQ3 body (commit b709405) + 2 switches, both bit-exact OFF at skipq=0, homeo=1:
+#  skipq (Q32): brownout. Each tick, layer unit k is NOT RUN with probability skipq (counter rng 7_100_000+k): no update of v/h/dth,
+#  no spike, no plasticity on its output weights. The same rule for every arm (finite budget, no reward).
+#  homeo=0: threshold homeostasis frozen (dth unchanged); the repair-disabled control uses homeo=0 with plast=0.
+# ELI2 EQ3 mechanism body (Mac, 12-10): eq_body.py from EQ2 (commit da43e9b) plus four switches that are OFF at their base values
+# (Tn=60, pstart=35, winmask=31, ez=0) -> bit-exact to EQ2 (checked by `eq3_run.py eq2check` = EQ2 smoke hash).
+#  Tn: episode length; pstart: perturbation start (15 ticks); winmask: plasticity only in windows whose bit is set
+#  (0 decision t<25 | 1 consequence 25..34 | 2 gap 35..pstart-1 | 3 perturbation pstart..pstart+14 | 4 rest); ez: eligibility E zeroed at t=25.
+#  dwo[j, win] accumulates the applied weight change of output j per window (logging only); out[8..17] = E sum chosen/unchosen at t=pstart (pre-delivery),
+#  output spikes chosen/unchosen t>=25, output drive chosen/unchosen t>=25,
+#  output trace ybar chosen/unchosen at t=pstart, FRESH output spikes chosen/unchosen in 35..pstart-1 (logging only).
+# ---- EQ2 header follows ----
+# ELI2 equal-cost test body (12-10). A COPY: the live ELI process, its state and the shared kernel are untouched.
+# Same cell law and genome as eli2_body.py E0, with four changes for this test only:
+#  - no food and no reward anywhere: the kernel reads none (the food-gated law terms are zero by construction);
+#  - two symmetric output cells (same law, separate weights/traces); EQ2: the action = whichever receives more summed drive in t 0..24
+#    (EQ1 used spike counts: 60-90% ties because without food the output cells rarely fire; tie: coin);
+#  - consequence at t=25, same immediate work for either action (600 cell-state writes, no input t 25..34):
+#      PRESERVE writes each cell's transient state back unchanged; ERASE writes h, v, xbar, last-spike to 0. Weights, claws and
+#      the threshold history dth are never touched. (Input bursts were tried first and could NOT erase the stored context:
+#      CALIBRATION_NOTES.md.) Later work differs (erase ~2.7% fewer events t25-59): logged per trial, no budget in this test;
+#  - context cue t 0..14 (one of two 8-line sets), optional perturbation t 35..49 (9 P-lines), rest to t 59.
+# Integer Q16, counter rng, bit-exact like E0.
+import numpy as np
+from numba import njit
+import sys, os
+from eli2_body import rng32, m16, clamp, load, Q32
+
+KMAX, T = 600, 60
+
+@njit(cache=True)
+def birth(s, seed, G, N):
+    fan, finh, ginh, w0 = G[11], G[12], G[14], G[8]
+    key = np.empty(N, np.int64)
+    for n in range(N): key[n] = rng32(seed, s, 0, 2_000_000 + n)
+    role = np.empty(N, np.int64); o = np.argsort(key, kind='mergesort')
+    for r in range(N): role[o[r]] = r                   # role 0-7 context 1, 8-15 context 2, 16-24 perturbation lines (index-permuted per world)
+    Wc = np.zeros((KMAX, N), np.int64); ck = np.empty(N, np.int64)
+    for k in range(KMAX):
+        for n in range(N): ck[n] = rng32(seed, s, 0, 5_000_000 + k * N + n)
+        oo = np.argsort(ck, kind='mergesort')
+        for r in range(N):
+            if r < fan: Wc[k, oo[r]] = 65536
+            elif r < fan + finh: Wc[k, oo[r]] = -ginh
+    w = np.empty((2, KMAX), np.int64)
+    for j in range(2):
+        for k in range(KMAX): w[j, k] = m16(w0, 32768 + (rng32(seed, s, 0, 4_000_000 + 1000 * j + k) >> 16))
+    U = np.zeros((6, KMAX), np.int64)                   # v, dth, h, sp, spl, xbar
+    E = np.zeros((2, KMAX), np.int64)                   # eligibility per output
+    sc = np.zeros(12, np.int64)                         # vo0 vo1 ao0 ao1 yb0 yb1 c0 c1 apl tick events touched
+    return role, Wc, w, U, E, sc
+
+@njit(cache=True)
+def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pres_out, cons_in, pert, plast, short, kcp, out,
+            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), budget=-1, schedule_salt=0, tlog=np.zeros((2, 60), np.int64), tfS=0):
+    """one episode. cons_in: -1 = consequence follows own action; 0 preserve / 1 erase = forced (yoked / calibration).
+    short=1: probe (t 0..24 only, no consequence). out: [action, mode, cnt0, cnt1, hpre, hpost, events_25_59, tie]"""
+    av, aa, ba, ax, ay, ac, ae = G[0], G[1], G[2], G[3], G[4], G[5], G[6]
+    K, thr, akc, hk, gapl = G[10], G[13], G[15], G[16], G[17]
+    gpl, ap, kih, gti, eta = G[18], G[19], G[20], G[21], G[22]
+    NT = KMAX // 10
+    v, dth, h, sp, spl, xbar = U[0], U[1], U[2], U[3], U[4], U[5]
+    apl, tick, events, touched = sc[8], sc[9], sc[10], sc[11]
+    x = np.zeros(N, np.int64); u = np.zeros(KMAX, np.int64); ti = np.zeros(NT, np.int64)
+    cnt = np.zeros(2, np.int64); drv = np.zeros(2, np.int64); spo = np.zeros(2, np.int64)
+    act, mode, hpre, hpost, ev2, tie = -1, -1, 0, 0, 0, 0
+    TT = 25 if short else Tn
+    elg = np.zeros((2, KMAX), np.int64)
+    sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
+    for t in range(TT):
+        tick += 1
+        wi = 0 if t < 25 else (1 if t < 35 else (2 if t < pstart else (3 if t < pstart + 15 else 4)))
+        pw = plast and ((winmask >> wi) & 1)
+        if t == 25 and (cue != 0 or cons_in == 1):
+            for k in range(KMAX): hpre += h[k]
+            if act < 0:
+                if drv[0] > drv[1]: act = 0
+                elif drv[1] > drv[0]: act = 1
+                else:
+                    act = 1 if rng32(seed, s, tick, 7_000_000) < 2147483648 else 0; tie = 1
+            mode = cons_in if cons_in >= 0 else (0 if act == pres_out else 1)
+            for k in range(KMAX):                            # consequence at t=25: the world writes every cell's transient state.
+                if mode == 1:                                # ERASE: plateau h, potential v, trace xbar, last spike set to 0
+                    h[k] = 0; v[k] = 0; xbar[k] = 0; spl[k] = 0
+                else:                                        # PRESERVE: the same 600 writes, each writing the value already there
+                    h[k] = h[k]; v[k] = v[k]; xbar[k] = xbar[k]; spl[k] = spl[k]
+            if mode == 1 and tfS > 0:                        # third factor: a physical erase depresses the contacts that drove the choice
+                for k in range(KMAX):
+                    if elg[act, k] > 0:
+                        nw = clamp(w[act, k] - tfS * elg[act, k], 0, 65536)
+                        if nw != w[act, k]: tlog[0, t] += 1
+                        w[act, k] = nw
+            touched += KMAX
+            if ez:
+                for k in range(KMAX): E[0, k] = 0; E[1, k] = 0
+        if t == pstart:
+            for k in range(KMAX): e35[0] += E[0, k]; e35[1] += E[1, k]
+            yb35[0] = sc[4]; yb35[1] = sc[5]
+        if t == 35:
+            for k in range(KMAX): hpost += h[k]
+        e0 = events; xin = 0
+        for n in range(N):
+            rl = role[n]
+            if 25 <= t < 35 and cue != 0:                                 # consequence: exactly 50 input spikes either way, no background
+                x[n] = 0                                         # consequence window: NO input for either action
+            else:
+                rate = bg
+                if t < 15 and ((ctx == 0 and rl < 8) or (ctx == 1 and 8 <= rl < 16)): rate += cue
+                if pert and pstart <= t < pstart + 15 and rl >= 16: rate += cue
+                x[n] = 1 if rng32(seed, s, tick, n) < rate else 0
+            events += x[n]; xin += x[n]
+        for k in range(KMAX):
+            acc = np.int64(0)
+            for n in range(N):
+                if x[n]: acc += Wc[k, n]
+            u[k] = acc
+        touched += KMAX * N
+        nsl = np.int64(0)
+        for k in range(KMAX): nsl += spl[k]
+        apl = m16(32768, apl) + (nsl << 16) // K
+        for tt in range(NT):
+            a_ = np.int64(0)
+            for j in range(10): a_ += spl[tt * 10 + j]
+            ti[tt] = (a_ << 16) // 10
+        nsp = np.int64(0)
+        for k in range(KMAX):
+            if skipq > 0 and rng32(seed, s, tick, 7_100_000 + k) < skipq:
+                sk_[k] = 1; sp[k] = 0; continue
+            sk_[k] = 0
+            tk = ti[k // 10]
+            vk = m16(akc, v[k]) + u[k] - m16(gapl, apl) + m16(thr, m16(gpl, h[k]) - m16(gti, tk))
+            f_ = 1 if (k < K and vk > thr + dth[k]) else 0
+            if f_: vk = 0
+            v[k] = vk; sp[k] = f_; nsp += f_
+            h[k] = clamp(m16(ap, h[k]) + 65536 * f_ - m16(kih, apl + tk), 0, 65536)
+            if homeo: dth[k] = clamp(dth[k] + m16(hk, f_ * 65536 - 2621), -m16(58982, thr), 20 * 65536)
+            if pstart <= t < pstart + 15 and f_: kcp[k] += 1
+        events += nsp
+        gop = 1
+        if gmode == 1: gop = 1 if ((tick + gq) % gP) < gD else 0        # gq = phase offset for the rhythm
+        elif gmode == 2: gop = 1 if rng32(seed, s, tick, 7_200_000) < gq else 0
+        elif gmode == 3: gop = 1 if ((nsp << 16) // K) > apl + gq else 0
+        elif gmode == 5: gop = 1 if (((nsp << 16) // K) > apl + gq and ((nsp << 16) // K) > gP) else 0
+        elif gmode == 6: gop = 1 if xin >= gP else 0
+        if pw or gmode >= 5: gcnt[0] += gop; gcnt[1] += 1      # modes 5/6 count open ticks even when frozen (calibration)
+        for j in range(2):
+            uo = np.int64(0)
+            for k in range(KMAX):
+                if sp[k]: uo += w[j, k]
+            idx = uo >> 8
+            fo = LUT[idx] if idx <= 16383 else LUT[16383] + m16(G[9], uo - (16383 << 8))
+            vo = m16(av, sc[j]) + fo
+            s_ = 1 if vo > 65536 + sc[2 + j] else 0
+            if s_: vo = 0
+            sc[j] = vo; sc[2 + j] = m16(aa, sc[2 + j]) + m16(ba, s_ * 65536); spo[j] = s_
+            events += s_
+            if t < 25: cnt[j] += s_; drv[j] += fo
+            if t < 25 and s_ and tfS > 0:
+                for k in range(KMAX):
+                    if sp[k]: elg[j, k] += 1
+            else: so2[j] += s_; dr2[j] += fo
+            if 35 <= t < pstart: fr[j] += s_
+        for j in range(2):
+            so = 65536 * spo[j]
+            sc[4 + j] = m16(ay, sc[4 + j]) + so
+            sc[6 + j] = m16(ac, sc[6 + j]) + (65536 - ac) * spo[j]
+        for k in range(KMAX):
+            if sk_[k]: continue
+            xk = 65536 * sp[k]
+            xb = m16(ax, xbar[k]) + xk; xbar[k] = xb
+            for j in range(2):
+                so = 65536 * spo[j]; yb = sc[4 + j]; cc = sc[6 + j]
+                ek = m16(ae, E[j, k]) + m16(PH[0], m16(xb, so)) + m16(PH[1], m16(xk, yb)) + m16(PH[2], m16(xb, yb)) + m16(PH[3], xk)
+                ek = clamp(ek, -655360, 655360); E[j, k] = ek
+                if pw and gop:                                   # Mac logging copy: gate-open contact-slots per t (rng call is counter-based, no state)
+                    if not (gmode == 4 and rng32(seed, s, tick, 12_000_000 + schedule_salt * 200_000 + 100_000 * j + k) >= gq):
+                        tlog[1, t] += 1
+                if pw and gop and (budget < 0 or gcnt[2] < budget):
+                    if gmode == 4 and rng32(seed, s, tick, 12_000_000 + schedule_salt * 200_000 + 100_000 * j + k) >= gq:
+                        continue
+                    wk = w[j, k]
+                    dw = (m16(TH[0], m16(xb, so)) + m16(TH[1], m16(xk, yb)) + m16(TH[2], m16(xb, yb)) + m16(TH[3], xk)
+                          + m16(TH[4], xb) + m16(TH[5], so) + m16(TH[6], yb) + m16(TH[7], wk)
+                          + m16(TH[8], m16(xb, cc)) + m16(TH[9], m16(m16(xb, cc), cc)) + m16(TH[15], ek))   # food terms 10-14: food = 0
+                    prod = eta * dw; dlt = prod >> 32
+                    if (prod & 0xFFFFFFFF) > rng32(seed, s, tick, 1_000_000 + 100_000 * j + k): dlt += 1
+                    nw = clamp(wk + dlt, 0, 65536); dwo[j, wi] += nw - wk; w[j, k] = nw
+                    if nw != wk:
+                        gcnt[2] += 1; tlog[0, t] += 1                     # ACTUAL weight updates (Codex: match update counts)
+        touched += KMAX
+        for k in range(KMAX): spl[k] = sp[k]
+        if t >= 25: ev2 += events - e0
+    if short and act < 0:
+        if drv[0] > drv[1]: act = 0
+        elif drv[1] > drv[0]: act = 1
+        else:
+            act = 1 if rng32(seed, s, tick, 7_000_000) < 2147483648 else 0; tie = 1
+    sc[8], sc[9], sc[10], sc[11] = apl, tick, events, touched
+    out[0], out[1], out[2], out[3], out[4], out[5], out[6], out[7] = act, mode, cnt[0], cnt[1], hpre, hpost, ev2, tie
+    if act >= 0:
+        out[8], out[9], out[10], out[11], out[12], out[13] = e35[act], e35[1 - act], so2[act], so2[1 - act], dr2[act], dr2[1 - act]
+        out[14], out[15], out[16], out[17] = yb35[act], yb35[1 - act], fr[act], fr[1 - act]
+
+@njit(cache=True)
+def probe(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, pres_out, cleared, base_tick, nrep, res):
+    """independent frozen-learning free-choice probes from a snapshot (current transient state, or cleared transient state).
+    cleared: 0 = current state; 1 = transient state cleared (v, h, sp, spl, xbar, E, output/pool scalars); 2 = also dth reset
+    (only learned weights and wiring remain). Each probe trial restarts from the same snapshot at a fixed tick (identical inputs
+    for every condition). res[ctx] = # choosing pres_out, res[2+ctx] = # ties."""
+    kcp = np.zeros(KMAX, np.int64); out = np.zeros(18, np.int64); dwo = np.zeros((2, 5), np.int64)
+    for ctx in range(2):
+        for rep in range(nrep):
+            U2 = U.copy(); E2 = E.copy(); sc2 = sc.copy(); w2 = w.copy()
+            if cleared:
+                for k in range(KMAX):
+                    if cleared == 2: U2[1, k] = 0
+                    U2[0, k] = 0; U2[2, k] = 0; U2[3, k] = 0; U2[4, k] = 0; U2[5, k] = 0; E2[0, k] = 0; E2[1, k] = 0
+                for i in range(9): sc2[i] = 0
+            sc2[9] = base_tick + ctx * 100_000 + rep * 1000
+            episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w2, U2, E2, sc2, ctx, pres_out, 0, 0, 0, 1, kcp, out, 25, 35, 31, 0, dwo, 0, 1)
+            if out[0] == pres_out: res[ctx] += 1
+            res[2 + ctx] += out[7]
