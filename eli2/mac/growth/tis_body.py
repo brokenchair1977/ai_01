@@ -2,6 +2,8 @@
 # gr[0]=0 (default) -> bit-exact to dcr_body (tis_check.py runs dcr_check + dcr5_check with this body substituted).
 # gr = [on, k_sp, s0, upkeep u, pool P (-1 = infinite: +2 each), L3 (1 PRES | 2 COIN), stab store th, stab episodes, L5 on, L6 on, w0 sprout, store cap]
 # ts[0] live, ts[1] store, ts[2] stable, ts[3] consecutive episodes with store >= th, per (output j, cell k): the contact table.
+# gr[12] (optional) stabilise mode: 0 = store >= th held gr[7] consecutive episodes | 1 = gr[7] trophic RETURNS received in total (tag-and-capture count)
+# gr[13] (optional) eligibility: 0 = elg (pre AND output spiked, t<25) | 1 = pre cell spiked in t<25 onto the CHOSEN output (the target that acted)
 # tsc = [erase history bits (last 10 world episodes), L6 timer, erases, sprouts, prunes, -, -, -]
 # Readout and route (a) see LIVE contacts only. Laws run at episode end (not in probes). All integer, counter rng.
 # DCR v0 body (iPad session 12-11): a COPY of Mac STAY0c s0c_body.py (commit 4df4596) with three additions, all OFF by default
@@ -104,7 +106,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                                                            # lines 6c..6c+5, c = 2 ctx + sn2 - 1 (needs sn2 1|2); 0 = separate senses (old, bit-exact)
     sn2 = tf[9] if tf.shape[0] > 9 else 0                  # SECOND SENSE (machine): 1 -> lines 16-19, 2 -> lines 20-23, during t<15
     pnn = tf[7] if tf.shape[0] > 7 else 0                  # PNN lock: 0 off, -1 permanent, N > 0 leaks after N episodes with no erase write
-    sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
+    pk_ = np.zeros(KMAX, np.int64); sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
     for t in range(TT):
         tick += 1
         wi = 0 if t < 25 else (1 if t < 35 else (2 if t < pstart else (3 if t < pstart + 15 else 4)))
@@ -286,6 +288,8 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
         if gmode == 4 and pw != 0 and gop != 0: ybd[1] += gcnt[2] - u0; ybd[2] += 1
         touched += KMAX
         for k in range(KMAX): spl[k] = sp[k]
+        if t < 25:
+            for k in range(KMAX): pk_[k] += sp[k]
         if rcn != 0 and t < 25:
             for k in range(KMAX):
                 if sp[k]: pak[k] = 1
@@ -320,7 +324,8 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
             el = np.zeros((2, KMAX), np.int64); nel = 0
             for j in range(2):                             # L3 eligibility: live contact whose pre AND post spiked together (t<25)
                 for k in range(KMAX):
-                    if ts[0, j, k] != 0 and elg[j, k] > 0 and (gr[5] == 2 or (mode == 0 and j == act)):
+                    em = gr.shape[0] > 13 and gr[13] == 1
+                    if ts[0, j, k] != 0 and ((pk_[k] > 0 and j == act) if em else elg[j, k] > 0) and (gr[5] == 2 or (mode == 0 and j == act)):
                         el[j, k] = 1; nel += 1
             if nel > 0:                                    # L3 trophic return: a fixed pool split among the eligible (competition)
                 q = gr[4] // nel if gr[4] >= 0 else 2; r = gr[4] % nel if gr[4] >= 0 else 0
@@ -329,9 +334,10 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                         if el[j, k]:
                             g_ = q + (1 if r > 0 else 0); r -= 1 if r > 0 else 0
                             ts[1, j, k] = min(ts[1, j, k] + g_, gr[11])
+                            if gr.shape[0] > 12 and gr[12] == 1 and g_ > 0: ts[3, j, k] += 1
             if gr[5] == 2 and mode == 1:                   # COIN: an erase costs the chosen output's coincident contacts 2 store
                 for k in range(KMAX):
-                    if ts[0, act, k] != 0 and elg[act, k] > 0: ts[1, act, k] = max(ts[1, act, k] - 2, 0)
+                    if ts[0, act, k] != 0 and ((pk_[k] > 0) if (gr.shape[0] > 13 and gr[13] == 1) else elg[act, k] > 0): ts[1, act, k] = max(ts[1, act, k] - 2, 0)
             hb = ((tsc[0] << 1) | (1 if mode == 1 else 0)) & 1023; tsc[0] = hb
             if mode == 1:
                 tsc[2] += 1
@@ -345,7 +351,7 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
                     if ts[1, j, k] <= 0:
                         ts[0, j, k] = 0; ts[1, j, k] = 0; ts[3, j, k] = 0; tsc[4] += 1
                     elif gr[8] != 0:
-                        ts[3, j, k] = ts[3, j, k] + 1 if ts[1, j, k] >= gr[6] else 0
+                        if not (gr.shape[0] > 12 and gr[12] == 1): ts[3, j, k] = ts[3, j, k] + 1 if ts[1, j, k] >= gr[6] else 0
                         if ts[3, j, k] >= gr[7]: ts[2, j, k] = 1
         kk = gr[1] * (4 if tsc[1] > 0 else 1)          # L1 sprout at counter-rng DEAD sites (4 tries per candidate)
         for qq in range(kk):

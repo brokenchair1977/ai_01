@@ -11,9 +11,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); IP = os.path.join(HERE, '..',
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(IP, 'dcr')); sys.path.insert(0, os.path.join(IP, 'machine'))
 import tis_body as Q
 from dcr_run import genome, X_RG
-GRID = dict(seed=138_000_000, seed2=139_000_000, S=32, NTRAIN=1000, rep=10, cue=.3, bg=.02, N=25, Tn=60, PS=(.05, .20), DQ=(1000, 10000), DN=10000, NFLIP=1000,
+GRID = dict(seed=140_000_000, seed2=141_000_000, S=32, NTRAIN=1000, rep=10, cue=.3, bg=.02, N=25, Tn=60, PS=(.05, .20), DQ=(1000, 10000), DN=10000, NFLIP=1000,
             TMIN=60, TMAX=80, TMID=70, COOL=(2, 8), IDLE=1000, START=.05)
-BASE = dict(on=1, ksp=6, s0=8, u=1, P=24, L3=1, th=32, nst=50, L5=1, L6=1, w0=None, cap=64)
+BASE = dict(on=1, ksp=6, s0=8, u=1, P=24, L3=1, th=32, nst=10, L5=1, L6=1, w0=None, cap=64, smode=1, elig=1)   # v2 (frozen 12-11, picked on smoke seeds 999M)
 def arm(**kw): d = dict(BASE); d.update(kw); return d
 ARMS = {'FIXED': None}
 for L3, nm in ((1, 'PRES'), (2, 'COIN')):
@@ -21,14 +21,14 @@ for L3, nm in ((1, 'PRES'), (2, 'COIN')):
     ARMS[f'{nm}_noComp'] = arm(L3=L3, P=-1); ARMS[f'{nm}_noInjury'] = arm(L3=L3, L6=0)
 def setup(s, seed, a, G):
     N = GRID['N']; role, Wc, w, U, E, sc = Q.birth(s, seed, G, N); g = ARMS[a]
-    gr = np.zeros(12, np.int64); ts = np.zeros((4, 2, Q.KMAX), np.int64); tsc = np.zeros(8, np.int64)
+    gr = np.zeros(14, np.int64); ts = np.zeros((4, 2, Q.KMAX), np.int64); tsc = np.zeros(8, np.int64)
     if g is not None:
-        gr[:] = [g['on'], g['ksp'], g['s0'], g['u'], g['P'], g['L3'], g['th'], g['nst'], g['L5'], g['L6'], G[8], g['cap']]
+        gr[:] = [g['on'], g['ksp'], g['s0'], g['u'], g['P'], g['L3'], g['th'], g['nst'], g['L5'], g['L6'], G[8], g['cap'], g['smode'], g['elig']]
         key = np.array([Q.rng32(seed, s, 0, 9_400_000 + i) for i in range(2 * Q.KMAX)], np.int64)
         for i in np.argsort(key, kind='mergesort')[:int(GRID['START'] * 2 * Q.KMAX)]:
             j, k = divmod(int(i), Q.KMAX); ts[0, j, k] = 1; ts[1, j, k] = gr[2]; w[j, k] = G[8]
     return role, Wc, [w, U, E, sc, ts, tsc], gr
-def stat(st): ts = st[4]; lv = int(ts[0].sum()); return [lv, int((ts[0] * ts[2]).sum()), lv * 8]
+def stat(st): ts = st[4]; lv = int(ts[0].sum()); return [lv, int((ts[0] * ts[2]).sum()), lv * 8, int(ts[1].max()), int(ts[3].max())]
 def w1(args):
     s, a, seed = args; G, TH, PH, LUT = genome(1.0); N = GRID['N']; cue, bg = Q.Q32(GRID['cue']), Q.Q32(GRID['bg'])
     role, Wc, st, gr = setup(s, seed, a, G); pres0 = s % 2; tf = np.array([32, 0, 0, 0], np.int64)
