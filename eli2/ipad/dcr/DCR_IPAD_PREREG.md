@@ -36,5 +36,5 @@ updates per arm, residual. Host named.
   worlds with BIAS(0) > 0 (n+), max flush, max residual. A yoked leftover deficit is flushed with logged extra delay episodes (≤200),
   probed before (D=1000, same episode count as the others) and after the flush.
 - Smoke with dly delay (mechanics only, no BIAS looked at): totals EXACT, residual 0, flush 0 on both worlds.
-- Added prediction P6: act_off_delay retention(1000) ≈ 0 (frozen weights; the cleared probe sees only w + wiring + dth), so any loss in
+- Added prediction P6: act_off_delay retention(1000) ≈ 0 (frozen weights; only dth homeostasis still moves, and the cleared probe keeps dth), so any loss in
   the plastic arms during the delay is erosion by background learning.
