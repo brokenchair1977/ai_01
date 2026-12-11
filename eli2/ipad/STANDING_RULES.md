@@ -12,3 +12,6 @@ Also: derive first, then test small, then evolve bigger; if it's one vs the othe
 8. (12-11) Hive design: ELI is a hive of neurons, and possibly a hive within a hive (fractal tiles). Plan for EMBODIMENT now:
    ELI will live IN the computer (camera, fans, computer control, robot arms). Senses and actions are machine streams,
    not just words. The LLM is a library or sense (it speaks machine languages too); it is never the controller.
+9. (12-11, relayed) This cloud container is for notes and memory only. Compute runs on Brian's Mac mini (M5 Pro, 24 GB), session
+   "ajmacmini-c0". To run: push a frozen grid and script with "RUN ON MAC" in the commit message. The Mac pulls it, runs it and
+   pushes back the results JSON and *_RESULT.md. No new heavy runs here.
