@@ -1,0 +1,6 @@
+host {"label": "unlabelled (set ELI_HOST_LABEL)", "node": "vm", "os": "Linux", "arch": "x86_64", "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz", "cores": 4, "loadavg_at_start": [0.08, 0.02, 0.01], "python": "3.13.18", "numpy": "2.5.3"}
+setup sha256 75ff1e79c03daeea20190f15be636ec40825d9f978520c247f05ec4f7031c76e
+ref_off         in-range 0.523  E1  518.3  D0 +0.011±0.038  D1000 +0.003±0.043
+A32_off         in-range 1.000  E1    3.4  D0 +0.480±0.005  D1000 +0.497±0.002  PASS
+A32_act_H1000   in-range 0.942  E1  122.3  D0 +0.272±0.016  D1000 +0.377±0.036  FAIL
+A32_act_PNN     in-range 0.953  E1   75.2  D0 +0.286±0.023  D1000 +0.311±0.023  FAIL
