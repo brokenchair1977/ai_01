@@ -27,3 +27,14 @@ updates per arm, residual. Host named.
 - P3: off ≈ 0 at every D (no learning, no recall).
 - P4: eta_matched < activity at BIAS(0) (Mac: .042 vs .103).
 - P5 (honest risk): the RG law may change the picture: gl keeps held units eligible, so timing may matter less here than on E0.
+
+## Edits 12-11 (chat 14 / Mac, accepted by Aster; adopted here BEFORE any score)
+- Delay episode = `dly=1`: bg .02 on ALL lines, no ctx cue, NO consequence window (no preserve/erase, no zero-input t25-34, no action).
+  Port check still bit-exact (dly=0 default). Yoked budget covers the delay too.
+- 256 fresh worlds (seeds 120M). BIRTH probe (before training). New arm act_off_delay: activity gate in training, learning off in delay.
+- Reported per arm: updates, open ticks (train/delay), BIRTH, BIAS(0), BIAS(200), BIAS(1000), retention(1000), BIAS(1000)/BIAS(0) on
+  worlds with BIAS(0) > 0 (n+), max flush, max residual. A yoked leftover deficit is flushed with logged extra delay episodes (≤200),
+  probed before (D=1000, same episode count as the others) and after the flush.
+- Smoke with dly delay (mechanics only, no BIAS looked at): totals EXACT, residual 0, flush 0 on both worlds.
+- Added prediction P6: act_off_delay retention(1000) ≈ 0 (frozen weights; the cleared probe sees only w + wiring + dth), so any loss in
+  the plastic arms during the delay is erosion by background learning.
