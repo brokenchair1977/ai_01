@@ -73,7 +73,7 @@ def birth(s, seed, G, N):
 
 @njit(cache=True)
 def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pres_out, cons_in, pert, plast, short, kcp, out,
-            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64), tf=np.zeros(4, np.int64), wsl=np.zeros((2, 600), np.int64), lkb=np.zeros((2, 600), np.int64)):
+            Tn, pstart, winmask, ez, dwo, skipq, homeo, gmode=0, gP=1, gD=1, gq=0, gcnt=np.zeros(3, np.int64), X=np.zeros(2, np.int64), ybd=np.zeros(3, np.int64), dly=0, gst=np.zeros(4, np.int64), mem=np.zeros(3, np.int64), ms=np.zeros((3, 2, 600), np.int64), tf=np.zeros(4, np.int64), wsl=np.zeros((2, 600), np.int64), lkb=np.zeros((2, 600), np.int64), elp=np.zeros((2, 600), np.int64)):
     """one episode. cons_in: -1 = consequence follows own action; 0 preserve / 1 erase = forced (yoked / calibration).
     short=1: probe (t 0..24 only, no consequence). out: [action, mode, cnt0, cnt1, hpre, hpost, events_25_59, tie]"""
     av, aa, ba, ax, ay, ac, ae = G[0], G[1], G[2], G[3], G[4], G[5], G[6]
@@ -90,6 +90,10 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
     elg = np.zeros((2, KMAX), np.int64); dsj = np.zeros(2, np.int64); tfS = tf[0]
     fsm = tf[4] if tf.shape[0] > 5 else 0; fsp = tf[5] if tf.shape[0] > 5 else 0
     rcn = tf[8] if tf.shape[0] > 8 else 0; pak = np.zeros(KMAX, np.int64)   # RECONSOLIDATION: reactivated locked contacts go labile at an erase
+    etd = tf[10] if tf.shape[0] > 10 else 0                # ELIGIBILITY TRACE across episodes: elg starts as etd (Q16) x last episode's elg
+    if etd != 0 and short == 0:
+        for j in range(2):
+            for k in range(KMAX): elg[j, k] = (elp[j, k] * etd) >> 16
     sn2 = tf[9] if tf.shape[0] > 9 else 0                  # SECOND SENSE (machine): 1 -> lines 16-19, 2 -> lines 20-23, during t<15
     pnn = tf[7] if tf.shape[0] > 7 else 0                  # PNN lock: 0 off, -1 permanent, N > 0 leaks after N episodes with no erase write
     sk_ = np.zeros(KMAX, np.int64); e35 = np.zeros(2, np.int64); yb35 = np.zeros(2, np.int64); fr = np.zeros(2, np.int64); so2 = np.zeros(2, np.int64); dr2 = np.zeros(2, np.int64)
@@ -286,6 +290,9 @@ def episode(s, seed, G, TH, PH, LUT, N, cue, bg, role, Wc, w, U, E, sc, ctx, pre
             sh = tf[1] - 1
             b_ = tf[2 + j] + ((dsj[j] >> sh) if dsj[j] >= 0 else -((-dsj[j]) >> sh))
             tf[2 + j] = clamp(b_, -1048576, 1048576)
+    if etd != 0 and short == 0:
+        for j in range(2):
+            for k in range(KMAX): elp[j, k] = elg[j, k]
     if pnn > 0 and short == 0:                             # PNN leak: unlock after pnn episodes with no new erase write
         for j in range(2):
             for k in range(KMAX):
