@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 import p1f_law as B
 
 V, NTR, S, K = int(os.environ.get('V', 256)), int(os.environ.get('NTR', 100000)), int(os.environ.get('S', 16)), int(os.environ.get('K', 800))
-FAN, CLAW, MODE = int(os.environ.get('FAN', 6)), os.environ.get('CLAW', 'uni'), 1 + 4 * int(os.environ.get('DELTA', 0)); NTE = 2000; TAG = os.environ.get('TAG', f'V{V}_N{NTR}')
+FAN, CLAW, MODE = int(os.environ.get('FAN', 6)), os.environ.get('CLAW', 'uni'), 1 + 4 * int(os.environ.get('DELTA', 0)) + 8 * int(os.environ.get('WORDRO', 0)); TRC = 2 if int(os.environ.get('H2DL', 0)) else 1; NTE = 2000; TAG = os.environ.get('TAG', f'V{V}_N{NTR}')
 z = np.load(os.path.join(HERE, '..', '..', 'aster', 'hybrid', 'data', f'ts_V{V}.npz')); SEQ = z['seq'].astype(np.int64); CODE = z['code'].astype(np.int64); L = CODE.shape[1]
 cut = int(.9 * len(SEQ)); rng0 = np.random.default_rng(1_480_000)
 TR, TE, TRs = [], [], []
@@ -54,7 +54,7 @@ FI, FW, W0 = np.array(FI), np.array(FW), np.array(W0); nspr = max(1, round(6 * L
 for body in os.environ.get('ARMS', 'tissue,simple').split(','):
     for wn in ('true', 'shuf'):
         RES = np.zeros((S, NTE, 4), np.int64)
-        B.batch(TR if wn == 'true' else TRs, TE, CODES, FI, FW, W0, MODE, 1, 1 if body == 'tissue' else 0, nspr, RES)
+        B.batch(TR if wn == 'true' else TRs, TE, CODES, FI, FW, W0, MODE, TRC, 1 if body == 'tissue' else 0, nspr, RES)
         R1, R5 = RES[:, 3:NTE, 0], RES[:, 3:NTE, 1]
         d = dict(top1=float(R1.mean()), top5=float(R5.mean()), top1_known=float(R1[known[:, :R1.shape[1]]].mean()), sd_seed=float(R1.mean(1).std()),
                  live=float(RES[:, 0, 0].mean() / (L * K)), stable=float(RES[:, 0, 1].mean() / (L * K)), sprouts=float(RES[:, 0, 2].mean()), prunes=float(RES[:, 0, 3].mean()))

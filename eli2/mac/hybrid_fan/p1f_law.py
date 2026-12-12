@@ -57,13 +57,18 @@ def run(seqtr, seqte, code, fi, fw, w0, mode, trace, tis, nspr, sd, res):
             for k in range(K):
                 if np.random.random() >= START: live[l, k] = 0
     hb = 0; inj = 0; ep = 0
+    wv = np.zeros((V if mode & 8 else 1, K), np.int64)
+    if mode & 8:
+        for v in range(V):
+            for k in range(K): wv[v, k] = 26214 + np.random.randint(13108)
     for ph in range(2):
         seq = seqtr if ph == 0 else seqte
         for t in range(seq.shape[0] - 1):
             wd = seq[t]
             for l in range(L):
                 x[l] = 65536 * code[wd, l]
-                if trace: tr[l] = (tr[l] * 46341 >> 16) + x[l]; x[L + l] = tr[l] - x[l]
+                if trace == 2: x[L + l] = 65536 * code[seq[t - 1], l] if t > 0 else 0   # delay-line H2: exact previous-word code
+                elif trace: tr[l] = (tr[l] * 46341 >> 16) + x[l]; x[L + l] = tr[l] - x[l]
                 else: x[L + l] = 0
             for k in range(K):
                 a = np.int64(0)
@@ -73,6 +78,26 @@ def run(seqtr, seqte, code, fi, fw, w0, mode, trace, tis, nspr, sd, res):
             for k in range(K): act[k] = 0
             for q in range(KW): act[o[q]] = 1
             nx = seq[t + 1]
+            if mode & 8:                                  # word-cell readout: one output cell per word, same local predict/surprise law
+                if ph == 0:
+                    for v in range(V):
+                        d = np.int64(0)
+                        for q in range(KW): d += wv[v, o[q]]
+                        pr = 1 if 2 * d > MX else 0; ob = 1 if v == nx else 0; sg = 0
+                        if pr == 1 and ob == 0: sg = -1
+                        elif pr == 0 and ob == 1 and (mode & 1): sg = 1
+                        elif pr == 1 and ob == 1 and (mode & 2): sg = 1
+                        if sg != 0:
+                            for q in range(KW): wv[v, o[q]] = min(max(wv[v, o[q]] + sg * ETA, 0), 65536)
+                else:
+                    dv = np.zeros(V, np.int64)
+                    for v in range(V):
+                        for q in range(KW): dv[v] += wv[v, o[q]]
+                    r = 0
+                    for v in range(V):
+                        if v != nx and dv[v] >= dv[nx]: r += 1
+                    res[1 + t, 0] = 1 if r == 0 else 0; res[1 + t, 1] = 1 if r < 5 else 0
+                continue
             if ph == 0:
                 anyer = 0
                 for l in range(L):
