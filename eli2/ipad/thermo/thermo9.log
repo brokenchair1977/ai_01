@@ -1,0 +1,8 @@
+host {"label": "unlabelled (set ELI_HOST_LABEL)", "node": "Brians-Mac-Mini.local", "os": "Darwin", "arch": "arm64", "cpu": "Apple M5 Pro", "cores": 15, "loadavg_at_start": [4.2, 4.36, 3.81], "python": "3.13.18", "numpy": "2.5.5"}
+setup sha256 d53f8eb0f247cebad2dcc1d4e3b7348947e61fb0f2b832a16487dcfa6dfabee0
+ref_off           train in-range 0.443 (E1 561.8) | frozen new-load B 0.451±0.021 | after idle, new-load C 0.440±0.019
+A48_other_tr2     train in-range 0.950 (E1  78.3) | frozen new-load B 0.925±0.022 | after idle, new-load C 0.935±0.021  PASS
+A48_other_tr1     train in-range 0.909 (E1 134.1) | frozen new-load B 0.911±0.023 | after idle, new-load C 0.907±0.024  PASS
+A48_other_tr4     train in-range 0.949 (E1  93.8) | frozen new-load B 0.915±0.025 | after idle, new-load C 0.923±0.024  PASS
+A48_other_tr8     train in-range 0.946 (E1 107.5) | frozen new-load B 0.897±0.025 | after idle, new-load C 0.921±0.023
+A32_other_tr2     train in-range 0.932 (E1  95.1) | frozen new-load B 0.942±0.015 | after idle, new-load C 0.963±0.012  PASS
