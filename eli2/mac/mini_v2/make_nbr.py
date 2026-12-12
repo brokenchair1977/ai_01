@@ -1,7 +1,7 @@
 # For each UNSEEN probe (subject h, held-out fact "<pr> t"), find NEIGHBOURS: other subjects h' whose lesson taught the SAME relation+target
 # ("... is a tool") and their lesson index; similarity = organ-code overlap |ON[h] & ON[h']| (of 64 on). Used for unseen-by-similarity.
 import os, gzip, json, numpy as np
-BIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ai_01_push', 'eli2', 'aster', 'eli_big')
+BIG = os.environ.get('BIG') or next(p for p in (os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ai_01_push', 'eli2', 'aster', 'eli_big'), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'aster', 'eli_big')) if os.path.exists(p))
 Z = np.load(os.path.join(BIG, 'organ.npz')); IX = {w: i for i, w in enumerate(Z['words'])}; ON = Z['on']
 LES = gzip.open(os.path.join(BIG, 'lessons.txt.gz'), 'rt').read().split('\n'); P = json.load(open(os.path.join(BIG, 'probes.json')))
 def subj(pr):

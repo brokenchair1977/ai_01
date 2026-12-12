@@ -18,14 +18,31 @@
 #   env SLOW = separate slow store (second word-cell matrix, starts 0), written ONLY on lesson lines (rate ETA*SLOW), read added to the fast one.
 #   env SLEEP= every SLEEP steps replay SLEEPN random already-taught lesson lines through the slow store only (not counted as steps/measured).
 #   env PEVERY=1 = lessons only (no stories).
+# BRAIN-EVOLUTION LADDER (chat 14 / Brian 12-12: "a structure issue... look at brain evolution"). Input z = [current word lines,
+# normalised short trace of past words] (2L). All stores are graded word cells (dw = rate*(arrived - own drive)).
+#   mb  (L2 insect mushroom body): ONE big Kenyon layer (K cells, FAN claws each drawn at random from BOTH halves of z), APL-like
+#       global inhibition = kWTA keeping KW active (sweep KW: sparsity). Output contacts DA-gated: rate = ETA * DA, DA = GAIN on lesson lines.
+#   hip (L3): DG = sparse Kenyon-like separator (KDG, KWDG) -> CA3 (K3 cells, claws on DG, + Hebbian recurrent completion, one pass)
+#       -> FAST word cells written only on lesson lines (rate ETAF). SLOW word cells on the DG code: online at ETA on every line
+#       (interleaved) + sleep replay of taught lesson lines (SLEEP/SLEEPN). Readout = fast + slow.
+#   cls (L4, complementary learning systems): as hip, but the SLOW store reads a separate dense CORTEX layer (KC cells, KWC active,
+#       overlapping codes) - the slow interleaved learner where transfer should come from.
+#   env QUIZ = PRESSURE: every QUIZ steps the body is quizzed QN times on probe-type prompts from lessons already taught (never a probe
+#       fact). It answers its top word; DA = 1 if right -> potentiate that answer's active contacts; no reward -> depress them (the cost).
+#       The right word is never shown in a quiz (reward only). Replay of lesson TEXT in sleep is a stand-in for hippocampal reactivation.
 # Tissue laws are OFF in all arms (first pass, honest simplification). Measurement only (never fed back): story next-word rank among SAY
 # words (every 8th step), and the concept probes (probes.json: 'seen' = taught by a lesson already reached, 'unseen' = never taught).
 import os, sys, re, gzip, json, time, numpy as np, torch
-HERE = os.path.dirname(os.path.abspath(__file__)); BIG = os.path.join(HERE, '..', 'ai_01_push', 'eli2', 'aster', 'eli_big')
+HERE = os.path.dirname(os.path.abspath(__file__)); BIG = os.environ.get('BIG') or next((p for p in (os.path.join(HERE, '..', 'ai_01_push', 'eli2', 'aster', 'eli_big'),     # Mac layout
+       os.path.join(HERE, '..', '..', 'aster', 'eli_big')) if os.path.exists(p)), None)                                           # repo layout
+LIB = os.environ.get('LIB', os.path.join(HERE, 'lib', 'TinyStories-train-head.txt'))  # first 300 MB of TinyStories train
 ARM = os.environ.get('ARM', 'v2'); K = int(os.environ.get('K', 48000)); KW = int(os.environ.get('KW', 96)); FAN = 6
 STEPS = int(os.environ.get('STEPS', 1_000_000)); LOGS = int(os.environ.get('LOGS', 20000)); PROBE_EVERY = int(os.environ.get('PROBE_EVERY', 100000))
 PEVERY = int(os.environ.get('PEVERY', 2)); REPLAY = float(os.environ.get('REPLAY', 0.5)); ETA = float(os.environ.get('ETA', 1 / 16)); GAIN = float(os.environ.get('GAIN', 1)); SLOW = float(os.environ.get('SLOW', 0))
 SLEEP = int(os.environ.get('SLEEP', 0)); SLEEPN = int(os.environ.get('SLEEPN', 200)); BAGD = float(os.environ.get('BAGD', 0.7)); SEED = int(os.environ.get('SEED', 0))
+QUIZ = int(os.environ.get('QUIZ', 0)); QN = int(os.environ.get('QN', 20)); QG = float(os.environ.get('QG', 1)); ETAF = float(os.environ.get('ETAF', 0.5))
+KDG = int(os.environ.get('KDG', 48000)); KWDG = int(os.environ.get('KWDG', 48)); K3 = int(os.environ.get('K3', 8000)); KW3 = int(os.environ.get('KW3', 80))
+KC = int(os.environ.get('KC', 48000)); KWC = int(os.environ.get('KWC', 1536)); BETA = float(os.environ.get('BETA', 0.5)); FANE = int(os.environ.get('FANE', 6))
 LD = sys.argv[1]; os.makedirs(LD, exist_ok=True); torch.set_num_threads(int(os.environ.get('NT', 3))); torch.manual_seed(SEED)
 TOK = re.compile(r"[a-z']+|[.!?]")
 def tokens(text): return ['.' if t in '.!?' else t for t in TOK.findall(text.lower().replace('<|endoftext|>', ' . '))]
@@ -35,6 +52,49 @@ SAYPOS = {int(v): i for i, v in enumerate(Z['say'])}
 CS = torch.zeros((NS, L)); CS[torch.arange(NS)[:, None], ON[SAY]] = 1
 def lines(i): v = torch.zeros(L); v[ON[i]] = 1.0; return v
 
+class Expand:                               # Kenyon-like expansion: random claws on BOTH halves of z, kWTA (APL-like global inhibition)
+    def __init__(s, k, kw, g):
+        s.k, s.kw = k, kw; s.fi = torch.randint(0, 2 * L, (k, FANE), generator=g); s.fw = 0.5 + 0.5 * torch.rand((k, FANE), generator=g)
+    def __call__(s, z): return torch.topk((z[s.fi] * s.fw).sum(1), s.kw).indices
+class WordCells:                            # graded word cells over a cell population
+    def __init__(s, k, g, zero=False): s.w = torch.zeros((NS, k)) if zero else 0.4 + 0.2 * torch.rand((NS, k), generator=g)
+    def read(s, act): s.act = act; s.D = s.w[:, act]; return s.D.sum(1) / len(act)
+    def learn(s, t, rate): p = s.D.sum(1) / len(s.act); s.w[:, s.act] = (s.D + rate * (t - p)[:, None]).clamp(0, 1)
+    def reinforce(s, a, da, rate):          # reward-only: no target shown
+        d = s.w[a, s.act]; s.w[a, s.act] = (d + rate * ((1 - d) if da else -d)).clamp(0, 1)
+def onehot(nxt_say):
+    t = torch.zeros(NS)
+    if nxt_say >= 0: t[nxt_say] = 1.0
+    return t
+class MB:                                   # L2 mushroom body
+    def __init__(s):
+        g = torch.Generator().manual_seed(SEED); s.kc = Expand(K, KW, g); s.out = WordCells(K, g); s.reset()
+    def reset(s): s.tr = torch.zeros(L); s.lt = torch.zeros(L)
+    def hear(s, x):
+        z = torch.cat([x, s.tr]); s.tr = s.tr * 0.70711 + 0.29289 * x; return s.out.read(s.kc(z))
+    def learn(s, nxt, nxt_say, fast=True): s.out.learn(onehot(nxt_say), ETA * (GAIN if LESSON else 1.0))
+    def reinforce(s, a, da): s.out.reinforce(a, da, ETA * QG)
+    def scores(s, p): return p
+class HIP:                                  # L3 hippocampus (+ L4 cortex when cortex=True)
+    def __init__(s, cortex):
+        g = torch.Generator().manual_seed(SEED); s.dg = Expand(KDG, KWDG, g)
+        s.fi3 = torch.randint(0, KDG, (K3, 60), generator=g); s.rec = torch.zeros((K3, K3), dtype=torch.float16)
+        s.fast = WordCells(K3, g, zero=True); s.cx = Expand(KC, KWC, g) if cortex else None
+        s.slow = WordCells(KC if cortex else KDG, g); s.reset()
+    def reset(s): s.tr = torch.zeros(L); s.lt = torch.zeros(L)
+    def hear(s, x):
+        z = torch.cat([x, s.tr]); s.tr = s.tr * 0.70711 + 0.29289 * x
+        dga = s.dg(z); v = torch.zeros(KDG); v[dga] = 1; u3 = v[s.fi3].sum(1) + 1e-3 * torch.rand(K3)
+        a3 = torch.topk(u3, KW3).indices; u3 = u3 + BETA * s.rec[:, a3].float().sum(1) / KW3 * u3.max()   # CA3 recurrent completion (one pass)
+        s.a3 = torch.topk(u3, KW3).indices
+        return s.fast.read(s.a3) + s.slow.read(s.cx(z) if s.cx is not None else dga)
+    def learn(s, nxt, nxt_say, fast=True):
+        t = onehot(nxt_say)
+        if fast and LESSON:                 # one-shot-ish episodic write + CA3 auto-association
+            s.fast.learn(t, ETAF); i = s.a3; s.rec[i[:, None], i[None, :]] = 1
+        s.slow.learn(t, ETA * (GAIN if LESSON else 1.0))
+    def reinforce(s, a, da): s.fast.reinforce(a, da, ETA * QG); s.slow.reinforce(a, da, ETA * QG)
+    def scores(s, p): return p
 LESSON = False                              # True while the current line is a parent's lesson (set by the world loop)
 class Count:                                # CONTROL oracles: count tables over the word stream
     def __init__(s, bag): s.bag = bag; s.rows = {}; s.reset()
@@ -107,7 +167,7 @@ class V2:
             ps = s.DS.sum(1) / s.n; s.ws[:, s.act] = (s.DS + ETA * SLOW * (t - ps)[:, None]).clamp(0, 1)
     def scores(s, p): return p
 
-B = V0() if ARM == 'v0' else Count('prefix' if ARM == 'prefix' else ARM == 'bag') if ARM in ('bigram', 'bag', 'prefix') else V2({'v2': ['cur', 'short', 'long'], 'v2nolong': ['cur', 'short'], 'v2mix': ['cur', 'short', 'mix']}[ARM])
+B = MB() if ARM == 'mb' else HIP(ARM == 'cls') if ARM in ('hip', 'cls') else V0() if ARM == 'v0' else Count('prefix' if ARM == 'prefix' else ARM == 'bag') if ARM in ('bigram', 'bag', 'prefix') else V2({'v2': ['cur', 'short', 'long'], 'v2nolong': ['cur', 'short'], 'v2mix': ['cur', 'short', 'mix']}[ARM])
 def hear(i): return B.hearw(i) if isinstance(B, Count) else B.hear(lines(i))
 def learn(i): return B.learn(None if isinstance(B, Count) else lines(i), SAYPOS.get(i, -1))
 def rank(p, tgt):                           # ties count half (an all-zero / blank answer is NOT a hit)
@@ -138,14 +198,36 @@ def probe():
     if isinstance(B, Count): B.tr = keep[0]; B.key = ()
     else: B.tr, B.lt = keep
     return res
+QREL = (' is a', ' is the opposite of', ' is used for', ' is', ' has a', ' is part of a')
+PFACT = {(pr, t) for v in PROBES.values() for pr, t, li in v}; QB = None
+def quiz():                                 # PRESSURE: answer probe-type prompts from taught lessons; DA = reward only
+    global QB, LESSON
+    if QB is None:
+        QB = []
+        for li, line in enumerate(LES[:200000]):
+            for st in line.split(' . '):
+                w = st.strip(' .').split()
+                if len(w) < 3 or w[-1] not in IX or IX[w[-1]] not in SAYPOS: continue
+                pr = ' '.join(w[:-1])
+                if any(pr.endswith(r) for r in QREL) and (pr, w[-1]) not in PFACT: QB.append((li, pr, IX[w[-1]]))
+        QB.sort(); print('quiz bank', len(QB), flush=True)
+    import bisect
+    n = bisect.bisect_left(QB, (lno,)); keep = (B.tr.clone(), B.lt.clone(), LESSON); LESSON = False; hit = 0
+    if n == 0: LESSON = keep[2]; return 0.0
+    for _ in range(QN):
+        li, pr, tg = QB[int(n * RNG.random())]; B.reset()
+        for w in [IX[t] for t in tokens(pr) if t in IX]: p = hear(w)
+        a = int(torch.argmax(B.scores(p))); da = a == SAYPOS[tg]; hit += da; B.reinforce(a, da)
+    B.tr, B.lt, LESSON = keep; return hit / QN
+QACC = []
 def sleep():                                # replay taught lesson lines through the slow store only
     global LESSON
-    keep = (B.tr.clone(), B.lt.clone()); LESSON = True
+    keep = (B.tr.clone(), B.lt.clone(), LESSON); LESSON = True
     for _ in range(SLEEPN):
         ws = [IX[t] for t in tokens(LES[int(lno * RNG.random())]) if t in IX]; B.reset()
         for a, b in zip(ws, ws[1:]): B.hear(lines(a)); B.learn(lines(b), SAYPOS.get(b, -1), fast=False)
-    B.tr, B.lt = keep
-f = open(os.path.join(HERE, 'lib', 'TinyStories-train-head.txt'), 'rb'); RNG = np.random.default_rng(SEED)
+    B.tr, B.lt, LESSON = keep
+f = open(LIB, 'rb'); RNG = np.random.default_rng(SEED)
 log = open(os.path.join(LD, 'life.jsonl'), 'w'); T0 = time.time(); step = 0; nline = 0; prev = None; r1 = r5 = rn = 0
 while step < STEPS:
     nline += 1; LESSON = bool(PEVERY and nline % PEVERY == 0)
@@ -161,9 +243,10 @@ while step < STEPS:
             if step % 8 == 0 and w in SAYPOS: rk = rank(p, w); r1 += rk == 0; r5 += rk < 5; rn += 1
             learn(w); step += 1
             if SLEEP and lno > 0 and step % SLEEP == 0: sleep()
+            if QUIZ and step % QUIZ == 0: QACC.append(quiz())
             if step % LOGS == 0:
-                rec = dict(step=step, lessons=lno, acc1=round(r1 / max(rn, 1), 4), acc5=round(r5 / max(rn, 1), 4), sec=round(time.time() - T0, 1))
+                rec = dict(step=step, lessons=lno, quiz=round(float(np.mean(QACC)), 3) if QACC else None, acc1=round(r1 / max(rn, 1), 4), acc5=round(r5 / max(rn, 1), 4), sec=round(time.time() - T0, 1))
                 if step % PROBE_EVERY == 0: rec.update(probe())
-                log.write(json.dumps(rec) + '\n'); log.flush(); print(ARM, json.dumps(rec), flush=True); r1 = r5 = rn = 0
+                log.write(json.dumps(rec) + '\n'); log.flush(); print(ARM, json.dumps(rec), flush=True); r1 = r5 = rn = 0; QACC.clear()
         prev = w
 log.write(json.dumps(dict(stopped=step)) + '\n')
