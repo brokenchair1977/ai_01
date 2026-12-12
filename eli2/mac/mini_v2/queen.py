@@ -18,20 +18,21 @@ def fit(d):
     h = n = 0
     for l in open(os.path.join(d, 'life.jsonl')):
         r = json.loads(l)
-        if r.get('step') in (STEPS // 2, STEPS) and 'unseen_n_lo' in r:
-            for b in ('lo', 'hi'): h += r['unseen_top5_' + b] * r['unseen_n_' + b]; n += r['unseen_n_' + b]
+        if r.get('step') in (STEPS // 2, STEPS) and 'unseen_n_lo_evo' in r:
+            for b in ('lo_evo', 'hi_evo'): h += r['unseen_top5_' + b] * r['unseen_n_' + b]; n += r['unseen_n_' + b]
     return h / max(n, 1), n
 os.makedirs(QD, exist_ok=True); pop = [rand() for _ in range(POP)]; hist = []
 for gen in range(GENS):
     procs = []
     for i, g in enumerate(pop):
-        d = os.path.join(QD, f'g{gen}_{i}'); env = dict(os.environ, STEPS=str(STEPS), NT='2', SLEEP='20000', **{k: str(v) for k, v in g.items()})
+        d = os.path.join(QD, f'g{gen}_{i}'); env = dict(os.environ, STEPS=str(STEPS), NT=os.environ.get('QNT','1'), SLEEP='20000', **{k: str(v) for k, v in g.items()})
         procs.append((g, d, subprocess.Popen([PY, '-u', os.path.join(HERE, 'mini_life.py'), d], env=env, stdout=open(d + '.out', 'w'), stderr=subprocess.STDOUT)))
     for _, _, p in procs: p.wait()
     scored = []
     for g, d, p in procs:
         try: f, n = fit(d)
         except Exception as e: f, n = -1, 0
+        if n == 0: print('LIFE FAILED', d, flush=True)
         scored.append((f, n, g, d)); hist.append(dict(gen=gen, fit=f, n=n, genome=g, dir=os.path.basename(d)))
     scored.sort(key=lambda x: -x[0]); json.dump(hist, open(os.path.join(QD, 'queen.json'), 'w'), indent=1)
     print('gen', gen, [(round(f, 3), n, g) for f, n, g, _ in scored], flush=True)
