@@ -1,0 +1,40 @@
+V16 table o 1 {'top1': 0.7742074162081042, 'top5': 1.0}
+V16 table o 2 {'top1': 0.8537443693693699, 'top5': 1.0}
+V16 simple dep true {"top1": 0.319, "top5": 0.658, "sd_seed": 0.09, "top1_det": 0.442, "top1_ord2": 0.152, "top1_amb": 0.102, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 2s
+V16 simple both true {"top1": 0.765, "top5": 0.942, "sd_seed": 0.012, "top1_det": 1.0, "top1_ord2": 0.5, "top1_amb": 0.316, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 2s
+V16 simple other true {"top1": 0.768, "top5": 0.851, "sd_seed": 0.009, "top1_det": 1.0, "top1_ord2": 0.455, "top1_amb": 0.355, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 3s
+V16 simple other_tr2 true {"top1": 0.849, "top5": 0.923, "sd_seed": 0.009, "top1_det": 0.997, "top1_ord2": 1.0, "top1_amb": 0.364, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 3s
+V16 simple other_tr2 shuf {"top1": 0.758, "top5": 0.899, "sd_seed": 0.022, "top1_det": 0.998, "top1_ord2": 0.431, "top1_amb": 0.336, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 3s
+V16 tissue dep true {"top1": 0.319, "top5": 0.658, "sd_seed": 0.09, "top1_det": 0.442, "top1_ord2": 0.152, "top1_amb": 0.102, "live": 1.0, "stable": 0.035, "sprouts": 0.0, "prunes": 0.0} 4s
+V16 tissue both true {"top1": 0.763, "top5": 0.937, "sd_seed": 0.014, "top1_det": 1.0, "top1_ord2": 0.506, "top1_amb": 0.303, "live": 0.852, "stable": 0.391, "sprouts": 88.125, "prunes": 829.719} 4s
+V16 tissue other true {"top1": 0.755, "top5": 0.879, "sd_seed": 0.019, "top1_det": 1.0, "top1_ord2": 0.461, "top1_amb": 0.295, "live": 0.951, "stable": 0.398, "sprouts": 24.062, "prunes": 268.875} 4s
+V16 tissue other_tr2 true {"top1": 0.848, "top5": 0.925, "sd_seed": 0.01, "top1_det": 0.998, "top1_ord2": 0.999, "top1_amb": 0.359, "live": 0.97, "stable": 0.423, "sprouts": 11.719, "prunes": 163.031} 5s
+V16 tissue other_tr2 shuf {"top1": 0.756, "top5": 0.903, "sd_seed": 0.025, "top1_det": 0.998, "top1_ord2": 0.436, "top1_amb": 0.323, "live": 0.96, "stable": 0.447, "sprouts": 16.016, "prunes": 217.125} 5s
+V16 classfrac {'det': 0.61694507007007, 'ord2': 0.14749124124124124, 'amb': 0.23556368868868868}
+V16long table o 1 {'top1': 0.7740589044522261, 'top5': 1.0}
+V16long table o 2 {'top1': 0.854213588588589, 'top5': 1.0}
+V16long simple dep true {"top1": 0.307, "top5": 0.67, "sd_seed": 0.076, "top1_det": 0.412, "top1_ord2": 0.219, "top1_amb": 0.085, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 16s
+V16long simple both true {"top1": 0.765, "top5": 0.939, "sd_seed": 0.015, "top1_det": 0.999, "top1_ord2": 0.501, "top1_amb": 0.314, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 17s
+V16long simple other true {"top1": 0.768, "top5": 0.858, "sd_seed": 0.008, "top1_det": 1.0, "top1_ord2": 0.454, "top1_amb": 0.355, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 19s
+V16long simple other_tr2 true {"top1": 0.852, "top5": 0.932, "sd_seed": 0.008, "top1_det": 0.999, "top1_ord2": 0.999, "top1_amb": 0.372, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 21s
+V16long simple other_tr2 shuf {"top1": 0.76, "top5": 0.909, "sd_seed": 0.026, "top1_det": 0.997, "top1_ord2": 0.443, "top1_amb": 0.331, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 23s
+V16long tissue dep true {"top1": 0.095, "top5": 0.42, "sd_seed": 0.064, "top1_det": 0.123, "top1_ord2": 0.058, "top1_amb": 0.045, "live": 0.071, "stable": 0.031, "sprouts": 562.875, "prunes": 5206.484} 25s
+V16long tissue both true {"top1": 0.763, "top5": 0.949, "sd_seed": 0.018, "top1_det": 0.999, "top1_ord2": 0.5, "top1_amb": 0.305, "live": 0.531, "stable": 0.411, "sprouts": 2437.953, "prunes": 4781.688} 28s
+V16long tissue other true {"top1": 0.767, "top5": 0.974, "sd_seed": 0.01, "top1_det": 1.0, "top1_ord2": 0.454, "top1_amb": 0.35, "live": 0.544, "stable": 0.413, "sprouts": 2129.219, "prunes": 4406.922} 30s
+V16long tissue other_tr2 true {"top1": 0.852, "top5": 0.953, "sd_seed": 0.007, "top1_det": 0.999, "top1_ord2": 1.0, "top1_amb": 0.372, "live": 0.544, "stable": 0.428, "sprouts": 1888.828, "prunes": 4169.625} 34s
+V16long tissue other_tr2 shuf {"top1": 0.763, "top5": 0.931, "sd_seed": 0.03, "top1_det": 0.998, "top1_ord2": 0.459, "top1_amb": 0.332, "live": 0.577, "stable": 0.449, "sprouts": 2166.219, "prunes": 4279.891} 38s
+V16long classfrac {'det': 0.6184700325325325, 'ord2': 0.14691253753753752, 'amb': 0.23461742992992993}
+V128 table o 1 {'top1': 0.5323677463731866, 'top5': 0.8083104052026014}
+V128 table o 2 {'top1': 0.7691128628628627, 'top5': 0.8521724849849852}
+V128 simple dep true {"top1": 0.046, "top5": 0.106, "sd_seed": 0.014, "top1_det": 0.078, "top1_ord2": 0.033, "top1_amb": 0.023, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 59s
+V128 simple both true {"top1": 0.512, "top5": 0.652, "sd_seed": 0.013, "top1_det": 1.0, "top1_ord2": 0.329, "top1_amb": 0.165, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 68s
+V128 simple other true {"top1": 0.492, "top5": 0.596, "sd_seed": 0.017, "top1_det": 1.0, "top1_ord2": 0.283, "top1_amb": 0.145, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 77s
+V128 simple other_tr2 true {"top1": 0.742, "top5": 0.81, "sd_seed": 0.009, "top1_det": 0.993, "top1_ord2": 0.93, "top1_amb": 0.356, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 88s
+V128 simple other_tr2 shuf {"top1": 0.49, "top5": 0.648, "sd_seed": 0.014, "top1_det": 0.985, "top1_ord2": 0.29, "top1_amb": 0.149, "live": 1.0, "stable": 0.0, "sprouts": 0.0, "prunes": 0.0} 98s
+V128 tissue dep true {"top1": 0.019, "top5": 0.07, "sd_seed": 0.01, "top1_det": 0.037, "top1_ord2": 0.009, "top1_amb": 0.008, "live": 0.045, "stable": 0.005, "sprouts": 5852.297, "prunes": 54732.781} 108s
+V128 tissue both true {"top1": 0.479, "top5": 0.595, "sd_seed": 0.015, "top1_det": 1.0, "top1_ord2": 0.264, "top1_amb": 0.122, "live": 0.456, "stable": 0.337, "sprouts": 27043.891, "prunes": 54880.719} 124s
+V128 tissue other true {"top1": 0.475, "top5": 0.611, "sd_seed": 0.015, "top1_det": 1.0, "top1_ord2": 0.236, "top1_amb": 0.131, "live": 0.474, "stable": 0.343, "sprouts": 25972.891, "prunes": 52893.391} 139s
+V128 tissue other_tr2 true {"top1": 0.634, "top5": 0.732, "sd_seed": 0.016, "top1_det": 0.895, "top1_ord2": 0.76, "top1_amb": 0.283, "live": 0.474, "stable": 0.346, "sprouts": 25921.359, "prunes": 52872.203} 155s
+V128 tissue other_tr2 shuf {"top1": 0.33, "top5": 0.455, "sd_seed": 0.024, "top1_det": 0.754, "top1_ord2": 0.108, "top1_amb": 0.074, "live": 0.365, "stable": 0.226, "sprouts": 27298.859, "prunes": 59820.219} 171s
+V128 classfrac {'det': 0.3628081206206206, 'ord2': 0.2693005505505506, 'amb': 0.36789132882882886}
+DONE 171s
