@@ -1,0 +1,101 @@
+{"step": 20000, "lessons": 104, "acc1": 0.341, "acc5": 0.6111, "sec": 97.8}
+{"step": 40000, "lessons": 243, "acc1": 0.3659, "acc5": 0.6115, "sec": 196.2}
+{"step": 60000, "lessons": 379, "acc1": 0.3494, "acc5": 0.5906, "sec": 295.4}
+{"step": 80000, "lessons": 517, "acc1": 0.363, "acc5": 0.6053, "sec": 392.4}
+{"step": 100000, "lessons": 645, "acc1": 0.3531, "acc5": 0.5893, "sec": 490.4, "unseen_top1": 0.0, "unseen_top5": 0.0, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.015, "seen_n": 203}
+{"step": 120000, "lessons": 764, "acc1": 0.3424, "acc5": 0.6193, "sec": 598.1}
+{"step": 140000, "lessons": 913, "acc1": 0.3547, "acc5": 0.5918, "sec": 695.9}
+{"step": 160000, "lessons": 1051, "acc1": 0.3321, "acc5": 0.5616, "sec": 791.6}
+{"step": 180000, "lessons": 1199, "acc1": 0.3698, "acc5": 0.5925, "sec": 889.6}
+{"step": 200000, "lessons": 1352, "acc1": 0.3395, "acc5": 0.5792, "sec": 987.6, "unseen_top1": 0.0, "unseen_top5": 0.0, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.014, "seen_n": 361}
+{"step": 220000, "lessons": 1520, "acc1": 0.3336, "acc5": 0.5743, "sec": 1095.3}
+{"step": 240000, "lessons": 1691, "acc1": 0.3319, "acc5": 0.5636, "sec": 1194.0}
+{"step": 260000, "lessons": 1852, "acc1": 0.3422, "acc5": 0.5835, "sec": 1292.1}
+{"step": 280000, "lessons": 1998, "acc1": 0.3422, "acc5": 0.5671, "sec": 1390.6}
+{"step": 300000, "lessons": 2140, "acc1": 0.3424, "acc5": 0.5778, "sec": 1488.7, "unseen_top1": 0.0, "unseen_top5": 0.007, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.013, "seen_n": 400}
+{"step": 320000, "lessons": 2279, "acc1": 0.3433, "acc5": 0.5754, "sec": 1601.3}
+{"step": 340000, "lessons": 2440, "acc1": 0.3353, "acc5": 0.5727, "sec": 1703.7}
+{"step": 360000, "lessons": 2585, "acc1": 0.3591, "acc5": 0.5955, "sec": 1802.7}
+{"step": 380000, "lessons": 2730, "acc1": 0.3332, "acc5": 0.5786, "sec": 1903.6}
+{"step": 400000, "lessons": 2871, "acc1": 0.3251, "acc5": 0.5786, "sec": 2003.3, "unseen_top1": 0.0, "unseen_top5": 0.007, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.02, "seen_n": 400}
+{"step": 420000, "lessons": 3018, "acc1": 0.3448, "acc5": 0.5915, "sec": 2115.6}
+{"step": 440000, "lessons": 3176, "acc1": 0.335, "acc5": 0.5669, "sec": 2214.7}
+{"step": 460000, "lessons": 3353, "acc1": 0.3353, "acc5": 0.5736, "sec": 2312.7}
+{"step": 480000, "lessons": 3504, "acc1": 0.3394, "acc5": 0.5835, "sec": 2409.7}
+{"step": 500000, "lessons": 3636, "acc1": 0.3515, "acc5": 0.6067, "sec": 2508.3, "unseen_top1": 0.0, "unseen_top5": 0.003, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.013, "seen_n": 400}
+{"step": 520000, "lessons": 3774, "acc1": 0.3422, "acc5": 0.5783, "sec": 2619.8}
+{"step": 540000, "lessons": 3934, "acc1": 0.3392, "acc5": 0.5734, "sec": 2716.8}
+{"step": 560000, "lessons": 4106, "acc1": 0.335, "acc5": 0.5768, "sec": 2811.6}
+{"step": 580000, "lessons": 4286, "acc1": 0.3328, "acc5": 0.5658, "sec": 2909.9}
+{"step": 600000, "lessons": 4422, "acc1": 0.3436, "acc5": 0.5951, "sec": 3008.7, "unseen_top1": 0.0, "unseen_top5": 0.0, "unseen_n": 400, "seen_top1": 0.01, "seen_top5": 0.018, "seen_n": 400}
+{"step": 620000, "lessons": 4573, "acc1": 0.3262, "acc5": 0.5613, "sec": 3118.0}
+{"step": 640000, "lessons": 4741, "acc1": 0.3318, "acc5": 0.5677, "sec": 3216.3}
+{"step": 660000, "lessons": 4890, "acc1": 0.3253, "acc5": 0.5533, "sec": 3310.1}
+{"step": 680000, "lessons": 5042, "acc1": 0.3252, "acc5": 0.5706, "sec": 3395.6}
+{"step": 700000, "lessons": 5202, "acc1": 0.3282, "acc5": 0.5682, "sec": 3483.1, "unseen_top1": 0.0, "unseen_top5": 0.007, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.007, "seen_n": 400}
+{"step": 720000, "lessons": 5364, "acc1": 0.3429, "acc5": 0.5878, "sec": 3582.3}
+{"step": 740000, "lessons": 5547, "acc1": 0.3226, "acc5": 0.5556, "sec": 3668.2}
+{"step": 760000, "lessons": 5701, "acc1": 0.3516, "acc5": 0.5729, "sec": 3754.8}
+{"step": 780000, "lessons": 5845, "acc1": 0.3536, "acc5": 0.5866, "sec": 3841.0}
+{"step": 800000, "lessons": 6018, "acc1": 0.3221, "acc5": 0.5543, "sec": 3926.4, "unseen_top1": 0.0, "unseen_top5": 0.005, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.018, "seen_n": 400}
+{"step": 820000, "lessons": 6214, "acc1": 0.3205, "acc5": 0.5384, "sec": 4024.4}
+{"step": 840000, "lessons": 6419, "acc1": 0.3401, "acc5": 0.5609, "sec": 4110.2}
+{"step": 860000, "lessons": 6606, "acc1": 0.341, "acc5": 0.5574, "sec": 4195.7}
+{"step": 880000, "lessons": 6757, "acc1": 0.3427, "acc5": 0.5621, "sec": 4283.8}
+{"step": 900000, "lessons": 6949, "acc1": 0.3446, "acc5": 0.5769, "sec": 4370.9, "unseen_top1": 0.0, "unseen_top5": 0.0, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.007, "seen_n": 400}
+{"step": 920000, "lessons": 7137, "acc1": 0.3417, "acc5": 0.5692, "sec": 4468.8}
+{"step": 940000, "lessons": 7284, "acc1": 0.3372, "acc5": 0.5708, "sec": 4554.8}
+{"step": 960000, "lessons": 7461, "acc1": 0.3251, "acc5": 0.5714, "sec": 4637.8}
+{"step": 980000, "lessons": 7614, "acc1": 0.3315, "acc5": 0.5807, "sec": 4724.0}
+{"step": 1000000, "lessons": 7771, "acc1": 0.359, "acc5": 0.5834, "sec": 4809.5, "unseen_top1": 0.0, "unseen_top5": 0.005, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.02, "seen_n": 400}
+{"step": 1020000, "lessons": 7922, "acc1": 0.33, "acc5": 0.5564, "sec": 4907.8}
+{"step": 1040000, "lessons": 8065, "acc1": 0.3077, "acc5": 0.5461, "sec": 4993.8}
+{"step": 1060000, "lessons": 8225, "acc1": 0.336, "acc5": 0.5843, "sec": 5078.9}
+{"step": 1080000, "lessons": 8383, "acc1": 0.3333, "acc5": 0.5712, "sec": 5165.4}
+{"step": 1100000, "lessons": 8531, "acc1": 0.3361, "acc5": 0.559, "sec": 5250.6, "unseen_top1": 0.0, "unseen_top5": 0.003, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.013, "seen_n": 400}
+{"step": 1120000, "lessons": 8671, "acc1": 0.3423, "acc5": 0.5647, "sec": 5344.5}
+{"step": 1140000, "lessons": 8827, "acc1": 0.3554, "acc5": 0.575, "sec": 5431.0}
+{"step": 1160000, "lessons": 8995, "acc1": 0.34, "acc5": 0.582, "sec": 5516.6}
+{"step": 1180000, "lessons": 9171, "acc1": 0.3594, "acc5": 0.5757, "sec": 5592.8}
+{"step": 1200000, "lessons": 9353, "acc1": 0.3658, "acc5": 0.5833, "sec": 5679.0, "unseen_top1": 0.0, "unseen_top5": 0.0, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.007, "seen_n": 400}
+{"step": 1220000, "lessons": 9545, "acc1": 0.3535, "acc5": 0.5608, "sec": 5787.7}
+{"step": 1240000, "lessons": 9738, "acc1": 0.3399, "acc5": 0.5843, "sec": 5893.2}
+{"step": 1260000, "lessons": 9943, "acc1": 0.349, "acc5": 0.5824, "sec": 6029.4}
+{"step": 1280000, "lessons": 10124, "acc1": 0.3497, "acc5": 0.5876, "sec": 6148.2}
+{"step": 1300000, "lessons": 10264, "acc1": 0.3371, "acc5": 0.5725, "sec": 6278.2, "unseen_top1": 0.0, "unseen_top5": 0.01, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.022, "seen_n": 400}
+{"step": 1320000, "lessons": 10404, "acc1": 0.3388, "acc5": 0.5761, "sec": 6386.6}
+{"step": 1340000, "lessons": 10544, "acc1": 0.3497, "acc5": 0.5704, "sec": 6467.6}
+{"step": 1360000, "lessons": 10719, "acc1": 0.3428, "acc5": 0.5786, "sec": 6551.2}
+{"step": 1380000, "lessons": 10873, "acc1": 0.3256, "acc5": 0.5609, "sec": 6627.8}
+{"step": 1400000, "lessons": 11036, "acc1": 0.3473, "acc5": 0.5857, "sec": 6703.3, "unseen_top1": 0.0, "unseen_top5": 0.007, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.01, "seen_n": 400}
+{"step": 1420000, "lessons": 11186, "acc1": 0.3515, "acc5": 0.5866, "sec": 6771.6}
+{"step": 1440000, "lessons": 11361, "acc1": 0.3351, "acc5": 0.5669, "sec": 6828.7}
+{"step": 1460000, "lessons": 11544, "acc1": 0.3492, "acc5": 0.5793, "sec": 6885.6}
+{"step": 1480000, "lessons": 11715, "acc1": 0.3449, "acc5": 0.5608, "sec": 6942.7}
+{"step": 1500000, "lessons": 11876, "acc1": 0.3603, "acc5": 0.5994, "sec": 6999.6, "unseen_top1": 0.0, "unseen_top5": 0.013, "unseen_n": 400, "seen_top1": 0.003, "seen_top5": 0.03, "seen_n": 400}
+{"step": 1520000, "lessons": 12053, "acc1": 0.3101, "acc5": 0.5514, "sec": 7062.7}
+{"step": 1540000, "lessons": 12213, "acc1": 0.3518, "acc5": 0.5764, "sec": 7119.6}
+{"step": 1560000, "lessons": 12383, "acc1": 0.3435, "acc5": 0.5724, "sec": 7176.6}
+{"step": 1580000, "lessons": 12570, "acc1": 0.321, "acc5": 0.5686, "sec": 7233.7}
+{"step": 1600000, "lessons": 12770, "acc1": 0.3556, "acc5": 0.5858, "sec": 7290.7, "unseen_top1": 0.0, "unseen_top5": 0.0, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.007, "seen_n": 400}
+{"step": 1620000, "lessons": 12955, "acc1": 0.3407, "acc5": 0.5745, "sec": 7353.6}
+{"step": 1640000, "lessons": 13134, "acc1": 0.3231, "acc5": 0.5569, "sec": 7410.7}
+{"step": 1660000, "lessons": 13335, "acc1": 0.3413, "acc5": 0.5675, "sec": 7467.6}
+{"step": 1680000, "lessons": 13495, "acc1": 0.3476, "acc5": 0.5615, "sec": 7524.6}
+{"step": 1700000, "lessons": 13660, "acc1": 0.3381, "acc5": 0.5587, "sec": 7581.7, "unseen_top1": 0.0, "unseen_top5": 0.0, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.007, "seen_n": 400}
+{"step": 1720000, "lessons": 13820, "acc1": 0.3357, "acc5": 0.5516, "sec": 7644.6}
+{"step": 1740000, "lessons": 13957, "acc1": 0.357, "acc5": 0.5828, "sec": 7701.7}
+{"step": 1760000, "lessons": 14113, "acc1": 0.3375, "acc5": 0.5645, "sec": 7759.3}
+{"step": 1780000, "lessons": 14281, "acc1": 0.3464, "acc5": 0.5771, "sec": 7816.7}
+{"step": 1800000, "lessons": 14471, "acc1": 0.3261, "acc5": 0.5695, "sec": 7873.9, "unseen_top1": 0.0, "unseen_top5": 0.007, "unseen_n": 400, "seen_top1": 0.003, "seen_top5": 0.01, "seen_n": 400}
+{"step": 1820000, "lessons": 14660, "acc1": 0.3375, "acc5": 0.5651, "sec": 7937.3}
+{"step": 1840000, "lessons": 14836, "acc1": 0.3289, "acc5": 0.5555, "sec": 7994.6}
+{"step": 1860000, "lessons": 14984, "acc1": 0.3374, "acc5": 0.5637, "sec": 8052.1}
+{"step": 1880000, "lessons": 15172, "acc1": 0.3282, "acc5": 0.5746, "sec": 8109.3}
+{"step": 1900000, "lessons": 15334, "acc1": 0.3517, "acc5": 0.5686, "sec": 8166.8, "unseen_top1": 0.0, "unseen_top5": 0.007, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.015, "seen_n": 400}
+{"step": 1920000, "lessons": 15492, "acc1": 0.3214, "acc5": 0.5515, "sec": 8230.0}
+{"step": 1940000, "lessons": 15690, "acc1": 0.3077, "acc5": 0.5383, "sec": 8287.4}
+{"step": 1960000, "lessons": 15847, "acc1": 0.3506, "acc5": 0.5673, "sec": 8344.6}
+{"step": 1980000, "lessons": 16037, "acc1": 0.3296, "acc5": 0.5496, "sec": 8402.1}
+{"step": 2000000, "lessons": 16206, "acc1": 0.3301, "acc5": 0.5562, "sec": 8459.2, "unseen_top1": 0.0, "unseen_top5": 0.0, "unseen_n": 400, "seen_top1": 0.0, "seen_top5": 0.005, "seen_n": 400}
+{"stopped": 2000018}

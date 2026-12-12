@@ -1,0 +1,45 @@
+calibration idle [52.192554, 54.087776] full [75.210938, 75.951744] -> shared CEIL 64.36
+40 T 82.3 events eli 17 yoked 19
+80 T 84.0 events eli 20 yoked 21
+120 T 82.4 events eli 21 yoked 20
+160 T 83.0 events eli 20 yoked 20
+200 T 79.0 events eli 20 yoked 21
+240 T 79.2 events eli 21 yoked 20
+280 T 84.2 events eli 21 yoked 21
+320 T 80.8 events eli 20 yoked 20
+360 T 84.1 events eli 21 yoked 21
+400 T 84.2 events eli 20 yoked 20
+440 T 78.6 events eli 20 yoked 20
+480 T 80.3 events eli 20 yoked 21
+520 T 82.9 events eli 21 yoked 20
+560 T 81.1 events eli 20 yoked 20
+600 T 83.1 events eli 21 yoked 20
+640 T 80.2 events eli 20 yoked 21
+680 T 80.4 events eli 20 yoked 20
+720 T 84.8 events eli 21 yoked 21
+760 T 83.2 events eli 20 yoked 20
+800 T 83.4 events eli 21 yoked 21
+840 T 85.4 events eli 22 yoked 22
+880 T 83.3 events eli 21 yoked 20
+920 T 78.4 events eli 20 yoked 20
+960 T 79.5 events eli 20 yoked 20
+1000 T 80.0 events eli 21 yoked 21
+1040 T 82.0 events eli 21 yoked 20
+1080 T 76.7 events eli 20 yoked 20
+1120 T 81.6 events eli 20 yoked 20
+1160 T 78.5 events eli 20 yoked 20
+1200 T 76.6 events eli 20 yoked 20
+1240 T 81.8 events eli 21 yoked 21
+1280 T 76.1 events eli 20 yoked 20
+1320 T 79.5 events eli 20 yoked 20
+1360 T 85.6 events eli 21 yoked 21
+1400 T 83.2 events eli 21 yoked 21
+1440 T 78.6 events eli 20 yoked 20
+1480 T 81.9 events eli 21 yoked 20
+1520 T 80.5 events eli 21 yoked 21
+1560 T 84.5 events eli 22 yoked 22
+1600 T 77.3 events eli 20 yoked 20
+quarter 1: event rate eli 1.005 yoked 1.015 | mean T 81.5
+quarter 2: event rate eli 1.020 yoked 1.020 | mean T 81.9
+quarter 3: event rate eli 1.025 yoked 1.015 | mean T 81.5
+quarter 4: event rate eli 1.035 yoked 1.030 | mean T 81.4

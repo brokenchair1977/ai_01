@@ -1,0 +1,51 @@
+{"step": 20000, "lessons": 104, "acc1": 0.3026, "acc5": 0.4156, "sec": 0.2}
+{"step": 40000, "lessons": 243, "acc1": 0.325, "acc5": 0.4411, "sec": 0.3}
+{"step": 60000, "lessons": 379, "acc1": 0.3062, "acc5": 0.4216, "sec": 0.5}
+{"step": 80000, "lessons": 517, "acc1": 0.3158, "acc5": 0.4234, "sec": 0.6}
+{"step": 100000, "lessons": 645, "acc1": 0.3239, "acc5": 0.4432, "sec": 0.8, "unseen_top5_none": 0.006, "unseen_n_none": 326, "unseen_top5_lo": 0.0, "unseen_n_lo": 62, "unseen_top5_hi": 0.0, "unseen_n_hi": 12, "unseen_top1": 0.0, "unseen_top5": 0.005, "unseen_n": 400, "seen_top1": 0.305, "seen_top5": 0.931, "seen_n": 203}
+{"step": 120000, "lessons": 764, "acc1": 0.344, "acc5": 0.4665, "sec": 0.9}
+{"step": 140000, "lessons": 913, "acc1": 0.3501, "acc5": 0.4576, "sec": 1.1}
+{"step": 160000, "lessons": 1051, "acc1": 0.3047, "acc5": 0.4035, "sec": 1.3}
+{"step": 180000, "lessons": 1199, "acc1": 0.3262, "acc5": 0.4411, "sec": 1.5}
+{"step": 200000, "lessons": 1352, "acc1": 0.2739, "acc5": 0.3746, "sec": 1.7, "unseen_top5_none": 0.0, "unseen_n_none": 298, "unseen_top5_lo": 0.027, "unseen_n_lo": 73, "unseen_top5_hi": 0.0, "unseen_n_hi": 29, "unseen_top1": 0.0, "unseen_top5": 0.005, "unseen_n": 400, "seen_top1": 0.366, "seen_top5": 0.964, "seen_n": 361}
+{"step": 220000, "lessons": 1520, "acc1": 0.2923, "acc5": 0.4116, "sec": 1.8}
+{"step": 240000, "lessons": 1691, "acc1": 0.2928, "acc5": 0.3927, "sec": 2.0}
+{"step": 260000, "lessons": 1852, "acc1": 0.3023, "acc5": 0.3991, "sec": 2.2}
+{"step": 280000, "lessons": 1998, "acc1": 0.2929, "acc5": 0.3902, "sec": 2.4}
+{"step": 300000, "lessons": 2140, "acc1": 0.3156, "acc5": 0.4235, "sec": 2.5, "unseen_top5_none": 0.007, "unseen_n_none": 286, "unseen_top5_lo": 0.037, "unseen_n_lo": 80, "unseen_top5_hi": 0.0, "unseen_n_hi": 34, "unseen_top1": 0.005, "unseen_top5": 0.013, "unseen_n": 400, "seen_top1": 0.37, "seen_top5": 0.968, "seen_n": 400}
+{"step": 320000, "lessons": 2279, "acc1": 0.2846, "acc5": 0.3954, "sec": 2.7}
+{"step": 340000, "lessons": 2440, "acc1": 0.2648, "acc5": 0.3668, "sec": 2.9}
+{"step": 360000, "lessons": 2585, "acc1": 0.293, "acc5": 0.4228, "sec": 3.1}
+{"step": 380000, "lessons": 2730, "acc1": 0.2819, "acc5": 0.4069, "sec": 3.3}
+{"step": 400000, "lessons": 2871, "acc1": 0.292, "acc5": 0.39, "sec": 3.5, "unseen_top5_none": 0.014, "unseen_n_none": 278, "unseen_top5_lo": 0.036, "unseen_n_lo": 84, "unseen_top5_hi": 0.0, "unseen_n_hi": 38, "unseen_top1": 0.005, "unseen_top5": 0.018, "unseen_n": 400, "seen_top1": 0.37, "seen_top5": 0.968, "seen_n": 400}
+{"step": 420000, "lessons": 3018, "acc1": 0.2953, "acc5": 0.3943, "sec": 3.7}
+{"step": 440000, "lessons": 3176, "acc1": 0.2739, "acc5": 0.3878, "sec": 3.8}
+{"step": 460000, "lessons": 3353, "acc1": 0.2936, "acc5": 0.4153, "sec": 4.0}
+{"step": 480000, "lessons": 3504, "acc1": 0.332, "acc5": 0.4534, "sec": 4.2}
+{"step": 500000, "lessons": 3636, "acc1": 0.3337, "acc5": 0.4773, "sec": 4.3, "unseen_top5_none": 0.019, "unseen_n_none": 266, "unseen_top5_lo": 0.032, "unseen_n_lo": 93, "unseen_top5_hi": 0.0, "unseen_n_hi": 41, "unseen_top1": 0.005, "unseen_top5": 0.02, "unseen_n": 400, "seen_top1": 0.37, "seen_top5": 0.968, "seen_n": 400}
+{"step": 520000, "lessons": 3774, "acc1": 0.3206, "acc5": 0.442, "sec": 4.5}
+{"step": 540000, "lessons": 3934, "acc1": 0.2964, "acc5": 0.4007, "sec": 4.7}
+{"step": 560000, "lessons": 4106, "acc1": 0.2987, "acc5": 0.4108, "sec": 4.8}
+{"step": 580000, "lessons": 4286, "acc1": 0.2849, "acc5": 0.3724, "sec": 5.0}
+{"step": 600000, "lessons": 4422, "acc1": 0.3489, "acc5": 0.4646, "sec": 5.2, "unseen_top5_none": 0.019, "unseen_n_none": 258, "unseen_top5_lo": 0.031, "unseen_n_lo": 98, "unseen_top5_hi": 0.0, "unseen_n_hi": 44, "unseen_top1": 0.005, "unseen_top5": 0.02, "unseen_n": 400, "seen_top1": 0.37, "seen_top5": 0.968, "seen_n": 400}
+{"step": 620000, "lessons": 4573, "acc1": 0.2868, "acc5": 0.4007, "sec": 5.4}
+{"step": 640000, "lessons": 4741, "acc1": 0.2895, "acc5": 0.4078, "sec": 5.6}
+{"step": 660000, "lessons": 4890, "acc1": 0.2988, "acc5": 0.3995, "sec": 5.8}
+{"step": 680000, "lessons": 5042, "acc1": 0.2683, "acc5": 0.3754, "sec": 5.9}
+{"step": 700000, "lessons": 5202, "acc1": 0.297, "acc5": 0.4068, "sec": 6.1, "unseen_top5_none": 0.016, "unseen_n_none": 252, "unseen_top5_lo": 0.042, "unseen_n_lo": 96, "unseen_top5_hi": 0.058, "unseen_n_hi": 52, "unseen_top1": 0.005, "unseen_top5": 0.028, "unseen_n": 400, "seen_top1": 0.37, "seen_top5": 0.968, "seen_n": 400}
+{"step": 720000, "lessons": 5364, "acc1": 0.3184, "acc5": 0.4288, "sec": 6.3}
+{"step": 740000, "lessons": 5547, "acc1": 0.278, "acc5": 0.3852, "sec": 6.5}
+{"step": 760000, "lessons": 5701, "acc1": 0.3261, "acc5": 0.4405, "sec": 6.7}
+{"step": 780000, "lessons": 5845, "acc1": 0.3299, "acc5": 0.4346, "sec": 6.9}
+{"step": 800000, "lessons": 6018, "acc1": 0.2938, "acc5": 0.3949, "sec": 7.1, "unseen_top5_none": 0.024, "unseen_n_none": 247, "unseen_top5_lo": 0.051, "unseen_n_lo": 99, "unseen_top5_hi": 0.056, "unseen_n_hi": 54, "unseen_top1": 0.01, "unseen_top5": 0.035, "unseen_n": 400, "seen_top1": 0.37, "seen_top5": 0.968, "seen_n": 400}
+{"step": 820000, "lessons": 6214, "acc1": 0.2918, "acc5": 0.3869, "sec": 7.3}
+{"step": 840000, "lessons": 6419, "acc1": 0.2828, "acc5": 0.3944, "sec": 7.4}
+{"step": 860000, "lessons": 6606, "acc1": 0.294, "acc5": 0.398, "sec": 7.6}
+{"step": 880000, "lessons": 6757, "acc1": 0.3008, "acc5": 0.409, "sec": 7.8}
+{"step": 900000, "lessons": 6949, "acc1": 0.3134, "acc5": 0.4231, "sec": 8.0, "unseen_top5_none": 0.013, "unseen_n_none": 233, "unseen_top5_lo": 0.074, "unseen_n_lo": 108, "unseen_top5_hi": 0.051, "unseen_n_hi": 59, "unseen_top1": 0.01, "unseen_top5": 0.035, "unseen_n": 400, "seen_top1": 0.37, "seen_top5": 0.968, "seen_n": 400}
+{"step": 920000, "lessons": 7137, "acc1": 0.3246, "acc5": 0.4396, "sec": 8.2}
+{"step": 940000, "lessons": 7284, "acc1": 0.3024, "acc5": 0.4167, "sec": 8.3}
+{"step": 960000, "lessons": 7461, "acc1": 0.3084, "acc5": 0.4253, "sec": 8.5}
+{"step": 980000, "lessons": 7614, "acc1": 0.305, "acc5": 0.44, "sec": 8.7}
+{"step": 1000000, "lessons": 7771, "acc1": 0.2977, "acc5": 0.4253, "sec": 8.9, "unseen_top5_none": 0.013, "unseen_n_none": 227, "unseen_top5_lo": 0.064, "unseen_n_lo": 109, "unseen_top5_hi": 0.062, "unseen_n_hi": 64, "unseen_top1": 0.01, "unseen_top5": 0.035, "unseen_n": 400, "seen_top1": 0.37, "seen_top5": 0.968, "seen_n": 400}
+{"stopped": 1000004}
