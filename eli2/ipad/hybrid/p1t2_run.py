@@ -11,7 +11,7 @@
 import sys, os, json, time, numpy as np
 from numba import njit, prange
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAN, KW, ETA, W0SPR = 6, 20, 4096, 1235
+FAN, KW, ETA, W0SPR = 6, int(os.environ.get('KW', 20)), 4096, 1235
 POOL, START, UPK, SUPK, CAP, STO0, NRET, COIN = int(os.environ.get('POOL',24)), 1.0, int(os.environ.get('UPK',1024)), 256, 64, 8, 10, int(os.environ.get('COIN',2))
 W0SPR = int(os.environ.get('W0SPR', 1235))
 
