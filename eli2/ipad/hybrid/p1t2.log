@@ -1,0 +1,18 @@
+== base COIN=2 POOL=24 UPK=1024 W0SPR=1235
+V128 tissue other_tr2 true {"top1": 0.634, "top5": 0.732, "sd_seed": 0.016, "top1_det": 0.895, "top1_ord2": 0.76, "top1_amb": 0.283, "live": 0.474, "stable": 0.346, "sprouts": 25921.359, "prunes": 52872.203} 31s
+DONE 31s
+== coin0 COIN=0 POOL=24 UPK=1024 W0SPR=1235
+V128 tissue other_tr2 true {"top1": 0.738, "top5": 0.815, "sd_seed": 0.009, "top1_det": 0.99, "top1_ord2": 0.921, "top1_amb": 0.354, "live": 0.742, "stable": 0.599, "sprouts": 13631.281, "prunes": 26817.078} 29s
+DONE 29s
+== pool96 COIN=2 POOL=96 UPK=1024 W0SPR=1235
+V128 tissue other_tr2 true {"top1": 0.743, "top5": 0.814, "sd_seed": 0.009, "top1_det": 0.994, "top1_ord2": 0.934, "top1_amb": 0.357, "live": 0.897, "stable": 0.828, "sprouts": 4058.875, "prunes": 9344.266} 29s
+DONE 29s
+== upk4096 COIN=2 POOL=24 UPK=4096 W0SPR=1235
+V128 tissue other_tr2 true {"top1": 0.644, "top5": 0.733, "sd_seed": 0.016, "top1_det": 0.907, "top1_ord2": 0.775, "top1_amb": 0.287, "live": 0.436, "stable": 0.349, "sprouts": 5757.188, "prunes": 34635.656} 31s
+DONE 31s
+== w0mid COIN=2 POOL=24 UPK=1024 W0SPR=32768
+V128 tissue other_tr2 true {"top1": 0.638, "top5": 0.732, "sd_seed": 0.016, "top1_det": 0.901, "top1_ord2": 0.767, "top1_amb": 0.284, "live": 0.461, "stable": 0.347, "sprouts": 26034.438, "prunes": 53647.453} 31s
+DONE 31s
+== coin0_pool96 COIN=0 POOL=96 UPK=1024 W0SPR=1235
+V128 tissue other_tr2 true {"top1": 0.742, "top5": 0.812, "sd_seed": 0.009, "top1_det": 0.993, "top1_ord2": 0.932, "top1_amb": 0.356, "live": 0.965, "stable": 0.904, "sprouts": 2002.281, "prunes": 3814.688} 30s
+DONE 30s
