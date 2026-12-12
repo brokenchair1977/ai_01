@@ -15,7 +15,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FAN, KW, ETA, W0SPR = 6, int(os.environ.get('KW', 20)), 4096, 1235
 POOL, START, UPK, SUPK, CAP, STO0, NRET, COIN = int(os.environ.get('POOL',24)), 1.0, int(os.environ.get('UPK',1024)), 256, 64, 8, 10, int(os.environ.get('COIN',2))
 W0SPR = int(os.environ.get('W0SPR', 1235))
-POOLPC = int(os.environ.get('POOLPC', 0))   # Mac: fixed return per eligible contact on a fired line (0 = split POOL)
+POOLPC = int(os.environ.get('POOLPC', 0))
+DSH = int(os.environ.get('DSH', 4))   # word-cell delta step = error >> DSH   # Mac: fixed return per eligible contact on a fired line (0 = split POOL)
 
 def grammar(V):
     if V == 16: return [[[0], [1], [2], [3], [4], [5]], [[6], [7], [2], [8], [9], [10]], [[11], [12], [13], [14, 5], [15]]]
@@ -68,13 +69,19 @@ def run(seqtr, seqte, code, fi, fw, w0, mode, trace, tis, nspr, sd, res):
             for l in range(L):
                 x[l] = 65536 * code[wd, l]
                 if trace == 2: x[L + l] = 65536 * code[seq[t - 1], l] if t > 0 else 0   # delay-line H2: exact previous-word code
+                elif trace == 3: x[L + l] = tr[l]; tr[l] = (tr[l] * 46341 >> 16) + (x[l] * 19195 >> 16)   # normalised history trace (x(1-decay)), past words only
                 elif trace: tr[l] = (tr[l] * 46341 >> 16) + x[l]; x[L + l] = tr[l] - x[l]
                 else: x[L + l] = 0
             for k in range(K):
                 a = np.int64(0)
                 for q in range(fi.shape[1]): a += fw[k, q] * x[fi[k, q]] >> 16
                 u[k] = a
-            o = np.argsort(-u)
+            if mode & 16:                                 # two pools (Mac 12-12): cells 0..K/2-1 see only current-word lines, rest only trace lines; kWTA KW/2 in each
+                h = K // 2; o = np.empty(K, np.int64); o1 = np.argsort(-u[:h]); o2 = np.argsort(-u[h:]) + h
+                for q in range(KW // 2): o[q] = o1[q]
+                for q in range(KW - KW // 2): o[KW // 2 + q] = o2[q]
+                for q in range(KW, K): o[q] = 0
+            else: o = np.argsort(-u)
             for k in range(K): act[k] = 0
             for q in range(KW): act[o[q]] = 1
             nx = seq[t + 1]
@@ -84,6 +91,10 @@ def run(seqtr, seqte, code, fi, fw, w0, mode, trace, tis, nspr, sd, res):
                         d = np.int64(0)
                         for q in range(KW): d += wv[v, o[q]]
                         pr = 1 if 2 * d > MX else 0; ob = 1 if v == nx else 0; sg = 0
+                        if mode & 4:                      # graded delta on the word cell (local: own drive vs own word's arrival)
+                            g = ((ob * MX - d) // KW) >> DSH
+                            for q in range(KW): wv[v, o[q]] = min(max(wv[v, o[q]] + g, 0), 65536)
+                            continue
                         if pr == 1 and ob == 0: sg = -1
                         elif pr == 0 and ob == 1 and (mode & 1): sg = 1
                         elif pr == 1 and ob == 1 and (mode & 2): sg = 1

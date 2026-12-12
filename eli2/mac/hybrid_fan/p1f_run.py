@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 import p1f_law as B
 
 V, NTR, S, K = int(os.environ.get('V', 256)), int(os.environ.get('NTR', 100000)), int(os.environ.get('S', 16)), int(os.environ.get('K', 800))
-FAN, CLAW, MODE = int(os.environ.get('FAN', 6)), os.environ.get('CLAW', 'uni'), 1 + 4 * int(os.environ.get('DELTA', 0)) + 8 * int(os.environ.get('WORDRO', 0)); TRC = 2 if int(os.environ.get('H2DL', 0)) else 1; NTE = 2000; TAG = os.environ.get('TAG', f'V{V}_N{NTR}')
+FAN, CLAW, MODE = int(os.environ.get('FAN', 6)), os.environ.get('CLAW', 'uni'), 1 + 4 * int(os.environ.get('DELTA', 0)) + 8 * int(os.environ.get('WORDRO', 0)) + 2 * int(os.environ.get('BOTH', 0)) + 16 * int(os.environ.get('POOLS', 0)); TRC = 2 if int(os.environ.get('H2DL', 0)) else (3 if int(os.environ.get('TRN', 0)) else 1); NTE = 2000; TAG = os.environ.get('TAG', f'V{V}_N{NTR}')
 z = np.load(os.path.join(HERE, '..', '..', 'aster', 'hybrid', 'data', f'ts_V{V}.npz')); SEQ = z['seq'].astype(np.int64); CODE = z['code'].astype(np.int64); L = CODE.shape[1]
 cut = int(.9 * len(SEQ)); rng0 = np.random.default_rng(1_480_000)
 TR, TE, TRs = [], [], []
@@ -46,7 +46,8 @@ CODES = np.repeat(CODE[None], S, 0)
 FI, FW, W0 = [], [], []
 for s in range(S):
     rg = np.random.default_rng(1_495_000 + s)
-    if CLAW == 'half': FI.append(np.array([np.r_[rg.choice(L, FAN // 2, replace=False), L + rg.choice(L, FAN - FAN // 2, replace=False)] for _ in range(K)], np.int64))
+    if os.environ.get('POOLS', '0') == '1': FI.append(np.array([rg.choice(L, FAN, replace=False) + (0 if k < K // 2 else L) for k in range(K)], np.int64))
+    elif CLAW == 'half': FI.append(np.array([np.r_[rg.choice(L, FAN // 2, replace=False), L + rg.choice(L, FAN - FAN // 2, replace=False)] for _ in range(K)], np.int64))
     else: FI.append(np.array([rg.choice(2 * L, FAN, replace=False) for _ in range(K)], np.int64))
     FW.append(rg.integers(32768, 65537, (K, FAN)))
     W0.append(rg.integers(26214, 39322, (L, K)))
